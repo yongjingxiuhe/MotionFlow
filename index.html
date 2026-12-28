@@ -17,18 +17,21 @@
   --text-sub: #9aa7b8;
   --text-muted: #6e7b8b;
   --accent: #3b82f6;
-  --accent-bg: rgba(59, 130, 246, 0.16);
-  --accent-border: rgba(59, 130, 246, 0.55);
+  --accent-bg: rgba(59, 130, 246, 0.18);
+  --accent-border: rgba(59, 130, 246, 0.6);
+  --purple: #a855f7;
+  --purple-bg: rgba(168, 85, 247, 0.16);
+  --purple-border: rgba(168, 85, 247, 0.55);
   --success: #22c55e;
   --success-bg: rgba(34, 197, 94, 0.15);
   --warn: #f59e0b;
   --warn-bg: rgba(245, 158, 11, 0.15);
   --danger: #ef4444;
   --danger-bg: rgba(239, 68, 68, 0.16);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --tab-bar-h: 64px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 11px;
+  --tab-bar-h: 56px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -43,7 +46,7 @@ html {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.4;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -69,15 +72,15 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: calc(var(--tab-bar-h) + var(--safe-bottom) + 16px);
+  padding-bottom: calc(var(--tab-bar-h) + var(--safe-bottom) + 12px);
 }
 
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 9px 12px;
   background: var(--bg-elev);
   border-bottom: 1px solid var(--border);
 }
@@ -85,50 +88,52 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   background: var(--accent);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 13px;
   flex-shrink: 0;
 }
 
 .brand-title {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .brand-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  color: #93c5fd;
   background: var(--accent-bg);
   border: 1px solid var(--accent-border);
-  border-radius: 999px;
-  padding: 2px 8px;
+  border-radius: 6px;
+  padding: 1px 6px;
 }
 
 .header-meta {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-sub);
   text-align: right;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Views */
 .tab-view {
   display: none;
-  padding: 12px 14px 20px;
+  padding: 8px 10px 14px;
   flex: 1;
 }
 
@@ -136,49 +141,51 @@ body {
   display: block;
 }
 
-/* Cards */
+/* Cards (SceneFlow .panel compact density) */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 11px;
+  margin-bottom: 9px;
 }
 
 .card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 6px;
+  margin-bottom: 7px;
 }
 
 .card-title {
-  font-size: 14px;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text);
   margin: 0;
 }
 
 .card-sub {
-  font-size: 12px;
+  font-size: 0.72rem;
   color: var(--text-sub);
+  white-space: nowrap;
 }
 
 /* Accordion */
 .accordion-trigger {
   width: 100%;
-  min-height: 44px;
+  min-height: 32px;
   background: transparent;
   border: none;
   color: var(--text);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   padding: 0;
-  font-size: 14px;
+  font-size: 0.82rem;
   font-weight: 700;
+  font-family: inherit;
   cursor: pointer;
   text-align: left;
 }
@@ -188,15 +195,15 @@ body {
 }
 
 .accordion-chevron {
-  font-size: 12px;
+  font-size: 0.72rem;
   color: var(--text-sub);
   flex-shrink: 0;
 }
 
 .accordion-body {
   display: none;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 
@@ -204,24 +211,24 @@ body {
   display: block;
 }
 
-/* Buttons (no transition/animation per Android Chrome rules) */
+/* Buttons (SceneFlow compact, zero transition/animation) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-elev);
   color: var(--text);
-  font-size: 14px;
+  font-size: 0.76rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   text-decoration: none;
-  line-height: 1.25;
+  line-height: 1.2;
   text-align: center;
 }
 
@@ -238,6 +245,12 @@ body {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+.btn-purple {
+  background: var(--purple-bg);
+  border-color: var(--purple-border);
+  color: #e9d5ff;
 }
 
 .btn-success {
@@ -269,42 +282,41 @@ body {
 }
 
 .btn-sm {
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 0.74rem;
+}
+
+.btn-cta {
+  width: 100%;
   min-height: 44px;
-  padding: 6px 10px;
-  font-size: 13px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
 }
 
 .btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .btn-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
-/* Spinner (only allowed button animation) */
-.btn-mini-spinner {
-  width: 15px;
-  height: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  display: inline-block;
-  animation: mf-spin 0.8s linear infinite;
-  flex-shrink: 0;
+.btn-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
 }
 
-@keyframes mf-spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Pills & Segments */
+/* Fields & Equal-Width 1-Row Segments (SceneFlow .segment-2 style) */
 .field-group {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .field-group:last-child {
@@ -315,51 +327,90 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-sub);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
-.pill-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.seg-group {
+  display: grid;
+  gap: 5px;
+  width: 100%;
 }
 
-.pill-btn {
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 999px;
+.seg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.seg-btn {
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
   color: var(--text-sub);
-  font-size: 13px;
+  font-size: 0.75rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
-.pill-btn:active {
+.seg-5 .seg-btn {
+  font-size: 0.72rem;
+  padding: 6px 2px;
+}
+
+.seg-btn:active {
   opacity: 0.72;
 }
 
-.pill-btn.active {
+.seg-btn.active {
   background: var(--accent-bg);
   border-color: var(--accent);
   color: #dbeafe;
 }
 
-.pill-btn-chip {
-  flex: 0 1 auto;
-  padding: 8px 12px;
-  font-size: 13px;
+/* Compact Chips (Motion chips & Tags) */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip-btn {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-sub);
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-btn:active {
+  opacity: 0.72;
+}
+
+.chip-btn.active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: #dbeafe;
 }
 
 /* Toggle Switch Row */
@@ -367,9 +418,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 6px 0;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 0;
 }
 
 .toggle-text {
@@ -377,26 +428,27 @@ body {
 }
 
 .toggle-title {
-  font-size: 14px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .toggle-note {
-  font-size: 12px;
+  font-size: 0.7rem;
   color: var(--text-muted);
-  margin-top: 2px;
+  line-height: 1.3;
+  margin-top: 1px;
 }
 
 .toggle-btn {
-  min-width: 72px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
+  min-width: 56px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
   color: var(--text-sub);
-  font-size: 13px;
+  font-size: 0.74rem;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -413,7 +465,7 @@ body {
   color: #fff;
 }
 
-/* Inputs (16px+ to prevent Android/iOS auto-zoom) */
+/* Inputs (SceneFlow .form-input / .form-textarea density) */
 .text-input,
 .text-area {
   width: 100%;
@@ -421,10 +473,10 @@ body {
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 16px;
+  padding: 7px 9px;
+  font-size: 0.84rem;
   font-family: inherit;
-  line-height: 1.45;
+  line-height: 1.4;
   outline: none;
 }
 
@@ -434,13 +486,13 @@ body {
 }
 
 .text-area {
-  min-height: 108px;
+  min-height: 82px;
   resize: vertical;
 }
 
 .input-with-btn {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: stretch;
 }
 
@@ -452,8 +504,8 @@ body {
 .frame-preview-box {
   position: relative;
   width: 100%;
-  min-height: 180px;
-  max-height: 300px;
+  min-height: 136px;
+  max-height: 240px;
   background: var(--bg-input);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
@@ -461,7 +513,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .frame-preview-box.has-image {
@@ -472,7 +524,7 @@ body {
 .frame-preview-img {
   display: block;
   max-width: 100%;
-  max-height: 298px;
+  max-height: 238px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -480,47 +532,121 @@ body {
 
 .frame-empty {
   text-align: center;
-  padding: 24px 16px;
+  padding: 16px 12px;
   color: var(--text-sub);
-  font-size: 13px;
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 
 .frame-badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  background: rgba(13, 17, 23, 0.86);
+  top: 6px;
+  left: 6px;
+  background: rgba(13, 17, 23, 0.88);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
   font-weight: 600;
+}
+
+.muted-note {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.35;
 }
 
 /* Motion chip section */
 .chip-group-label {
-  font-size: 12px;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-sub);
-  margin: 10px 0 6px;
+  margin: 7px 0 4px;
 }
 
 .chip-group-label:first-child {
   margin-top: 0;
 }
 
-/* Generate CTA */
-.cta-card {
-  background: var(--bg-elev);
-  border: 1px solid var(--accent-border);
+/* AI Suggestion Cards */
+.ai-suggest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ai-suggest-card {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 8px 9px;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ai-suggest-card:active {
+  opacity: 0.72;
+}
+
+.ai-suggest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.ai-suggest-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ai-type-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.ai-type-subtle { border-color: rgba(34, 197, 94, 0.5); color: #86efac; background: var(--success-bg); }
+.ai-type-expressive { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; background: var(--warn-bg); }
+.ai-type-cinematic { border-color: var(--purple-border); color: #e9d5ff; background: var(--purple-bg); }
+
+.ai-suggest-summary {
+  font-size: 0.73rem;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.ai-suggest-en {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+/* Generate CTA (Single clean block, no double border) */
+.cta-wrap {
+  margin-top: 6px;
+  margin-bottom: 4px;
 }
 
 .cost-subline {
-  font-size: 12px;
+  font-size: 0.71rem;
   color: var(--text-sub);
-  margin-top: 8px;
+  margin-top: 5px;
   text-align: center;
+  line-height: 1.35;
 }
 
 /* Queue & Vault Cards */
@@ -529,12 +655,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  margin-bottom: 12px;
-  font-size: 13px;
+  margin-bottom: 9px;
+  font-size: 0.76rem;
   color: var(--text-sub);
 }
 
@@ -542,20 +668,20 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 12px;
-  margin-bottom: 12px;
+  padding: 10px;
+  margin-bottom: 9px;
 }
 
 .job-top {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .job-thumb {
-  width: 84px;
-  height: 108px;
+  width: 72px;
+  height: 92px;
   border-radius: var(--radius-sm);
   background: var(--bg-input);
   border: 1px solid var(--border);
@@ -565,8 +691,8 @@ body {
 }
 
 .job-thumb-placeholder {
-  width: 84px;
-  height: 108px;
+  width: 72px;
+  height: 92px;
   border-radius: var(--radius-sm);
   background: var(--bg-input);
   border: 1px solid var(--border);
@@ -574,7 +700,7 @@ body {
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 0.72rem;
   flex-shrink: 0;
 }
 
@@ -587,17 +713,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   flex-wrap: wrap;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 12px;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
@@ -627,20 +753,20 @@ body {
 
 .elapsed-badge {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .job-meta-line {
-  font-size: 12px;
+  font-size: 0.72rem;
   color: var(--text-sub);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   word-break: break-word;
 }
 
 .job-prompt-snippet {
-  font-size: 13px;
+  font-size: 0.76rem;
   color: var(--text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -653,57 +779,54 @@ body {
   background: var(--danger-bg);
   border: 1px solid rgba(239, 68, 68, 0.45);
   border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  margin-bottom: 10px;
-  font-size: 12px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+  font-size: 0.73rem;
   color: #fecaca;
   word-break: break-word;
 }
 
 .job-note-inline {
-  font-size: 11px;
+  font-size: 0.69rem;
   color: var(--text-muted);
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
 .empty-state {
   text-align: center;
-  padding: 36px 18px;
+  padding: 28px 14px;
   color: var(--text-sub);
   background: var(--bg-card);
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
-  font-size: 14px;
+  font-size: 0.8rem;
 }
 
 /* Vault Subtabs */
 .subtab-bar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
 }
 
 .prompt-vault-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px;
-  margin-bottom: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
 }
 
 .prompt-vault-title {
-  font-size: 14px;
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .prompt-vault-body {
-  font-size: 13px;
+  font-size: 0.76rem;
   color: var(--text-sub);
   white-space: pre-wrap;
   word-break: break-word;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 /* Stepper */
@@ -711,35 +834,35 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   background: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 8px;
+  padding: 5px 7px;
 }
 
 .stepper-val {
-  font-size: 20px;
+  font-size: 1rem;
   font-weight: 800;
   text-align: center;
-  min-width: 72px;
+  min-width: 60px;
   color: var(--text);
 }
 
 .stepper-btns {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .stepper-btn {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 10px;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 0 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text);
-  font-size: 14px;
+  font-size: 0.78rem;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -751,10 +874,10 @@ body {
 
 /* Health Result */
 .health-result {
-  margin-top: 10px;
-  padding: 10px 12px;
+  margin-top: 8px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 0.74rem;
   word-break: break-word;
   white-space: pre-wrap;
   display: none;
@@ -806,7 +929,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   font-size: 11px;
   font-weight: 700;
   font-family: inherit;
@@ -823,21 +946,21 @@ body {
 }
 
 .tab-icon {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1;
 }
 
 .tab-badge {
   position: absolute;
-  top: 6px;
+  top: 4px;
   right: 16%;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   display: none;
   align-items: center;
@@ -848,15 +971,15 @@ body {
   display: inline-flex;
 }
 
-/* Modals (Clear z-index hierarchy: Prompt 200 < Confirm 300 < Video 400 < Toast 500) */
+/* Modals (z-index hierarchy: Prompt 200 < Confirm 300 < Video 400 < Toast 500) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 8, 13, 0.82);
+  background: rgba(5, 8, 13, 0.84);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
 }
 
 .modal-backdrop.open {
@@ -870,36 +993,36 @@ body {
 .modal-panel {
   width: 100%;
   max-width: 520px;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 24px);
   overflow-y: auto;
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 13px;
 }
 
 .modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .modal-title {
-  font-size: 16px;
+  font-size: 0.92rem;
   font-weight: 700;
   margin: 0;
 }
 
 .modal-close-btn {
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 999px;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -915,8 +1038,8 @@ body {
 .confirm-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 10px 0 14px;
-  font-size: 13px;
+  margin: 6px 0 10px;
+  font-size: 0.76rem;
 }
 
 .confirm-table tr {
@@ -927,15 +1050,15 @@ body {
   text-align: left;
   color: var(--text-sub);
   font-weight: 600;
-  padding: 7px 6px 7px 0;
-  width: 42%;
+  padding: 5px 6px 5px 0;
+  width: 40%;
 }
 
 .confirm-table td {
   text-align: right;
   color: var(--text);
   font-weight: 700;
-  padding: 7px 0 7px 6px;
+  padding: 5px 0 5px 6px;
   word-break: break-word;
 }
 
@@ -944,7 +1067,7 @@ body {
   background: #000;
   border-radius: var(--radius-md);
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -960,15 +1083,15 @@ body {
 /* Toast (z-index: 500, no transform animations) */
 #toastContainer {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: calc(var(--tab-bar-h) + var(--safe-bottom) + 12px);
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--tab-bar-h) + var(--safe-bottom) + 10px);
   z-index: 500;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   pointer-events: none;
-  max-width: 616px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
@@ -978,8 +1101,8 @@ body {
   border: 1px solid var(--border-strong);
   border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
-  padding: 11px 14px;
-  font-size: 13px;
+  padding: 9px 11px;
+  font-size: 0.78rem;
   font-weight: 600;
   pointer-events: auto;
   word-break: break-word;
@@ -996,32 +1119,32 @@ body {
 .tag-pill-scroll {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 5px;
+  margin-top: 6px;
 }
 
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .stat-box {
   background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 7px 9px;
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: 0.69rem;
   color: var(--text-sub);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .stat-val {
-  font-size: 18px;
+  font-size: 0.96rem;
   font-weight: 800;
   color: var(--text);
 }
@@ -1033,7 +1156,7 @@ body {
     <div class="brand">
       <div class="brand-mark">M</div>
       <span class="brand-title">MotionFlow</span>
-      <span class="brand-badge">Phase 1</span>
+      <span class="brand-badge">Phase 2</span>
     </div>
     <div class="header-meta" id="headerProviderMeta">Wan 3.0 / CN</div>
   </header>
@@ -1066,6 +1189,7 @@ body {
         <span id="lastFrameAccLabel">2. 終了画像（Last Frame・任意）</span>
         <span class="accordion-chevron" id="lastFrameAccChevron">開く ▼</span>
       </button>
+      <div id="lastFrameUnsupportedNote" class="muted-note" style="display:none;">※Grok 1.5は終了フレーム非対応（開始画像のみで生成されます）</div>
       <div class="accordion-body" id="lastFrameAccBody">
         <div class="frame-preview-box" id="lastFrameBox">
           <div class="frame-empty" id="lastFrameEmpty">2枚目を設定すると開始〜終了の間を自然補間します</div>
@@ -1076,7 +1200,7 @@ body {
           <button type="button" class="btn" id="lastPickBtn">アルバム選択</button>
           <button type="button" class="btn" id="lastPasteBtn">クリップボード貼付</button>
         </div>
-        <div style="margin-top:8px;">
+        <div style="margin-top:6px;">
           <button type="button" class="btn btn-ghost btn-block" id="lastClearBtn">終了画像をクリア</button>
         </div>
         <input type="file" accept="image/*" id="lastFileInput" class="hidden-file-input">
@@ -1086,61 +1210,84 @@ body {
     <!-- Parameters -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">3. 生成パラメータ（Wan 3.0）</h2>
-        <span class="card-sub">Alibaba Cloud</span>
+        <h2 class="card-title">3. 生成パラメータ</h2>
+        <span class="card-sub" id="paramProviderBadge">Alibaba Wan 3.0</span>
       </div>
 
       <div class="field-group">
-        <div class="field-label"><span>モデル</span></div>
-        <div class="pill-group" id="modelPills">
-          <button type="button" class="pill-btn active" data-val="wan3.0-video">wan3.0-video（標準）</button>
-          <button type="button" class="pill-btn" data-val="wan3.0-video-prime">wan3.0-video-prime（高速）</button>
+        <div class="field-label"><span>プロバイダ</span></div>
+        <div class="seg-group seg-2" id="providerPills">
+          <button type="button" class="seg-btn active" data-val="alibaba">Alibaba Wan 3.0</button>
+          <button type="button" class="seg-btn" data-val="fal">fal.ai</button>
         </div>
       </div>
 
       <div class="field-group">
-        <div class="field-label"><span>解像度</span></div>
-        <div class="pill-group" id="resolutionPills">
-          <button type="button" class="pill-btn active" data-val="480P">480P（下書き）</button>
-          <button type="button" class="pill-btn" data-val="720P">720P（本番）</button>
-          <button type="button" class="pill-btn" data-val="1080P">1080P（高精細）</button>
+        <div class="field-label"><span>モデル</span></div>
+        <div class="seg-group seg-2" id="modelPills"></div>
+      </div>
+
+      <div class="field-group" id="resolutionFieldGroup">
+        <div class="field-label"><span>解像度</span><span class="card-sub">480P下書き / 720P本番</span></div>
+        <div class="seg-group seg-3" id="resolutionPills">
+          <button type="button" class="seg-btn active" data-val="480P">480P</button>
+          <button type="button" class="seg-btn" data-val="720P">720P</button>
+          <button type="button" class="seg-btn" data-val="1080P">1080P</button>
         </div>
       </div>
 
       <div class="field-group">
         <div class="field-label"><span>秒数</span></div>
-        <div class="pill-group" id="durationPills">
-          <button type="button" class="pill-btn active" data-val="5">5s</button>
-          <button type="button" class="pill-btn" data-val="8">8s</button>
-          <button type="button" class="pill-btn" data-val="10">10s</button>
-        </div>
+        <div class="seg-group seg-3" id="durationPills"></div>
       </div>
 
-      <div class="field-group">
+      <div class="field-group" id="ratioFieldGroup">
         <div class="field-label"><span>アスペクト比率</span></div>
-        <div class="pill-group" id="ratioPills">
-          <button type="button" class="pill-btn active" data-val="adaptive">adaptive</button>
-          <button type="button" class="pill-btn" data-val="9:16">9:16</button>
-          <button type="button" class="pill-btn" data-val="16:9">16:9</button>
-          <button type="button" class="pill-btn" data-val="3:4">3:4</button>
-          <button type="button" class="pill-btn" data-val="1:1">1:1</button>
+        <div class="seg-group seg-5" id="ratioPills">
+          <button type="button" class="seg-btn active" data-val="adaptive">adaptive</button>
+          <button type="button" class="seg-btn" data-val="9:16">9:16</button>
+          <button type="button" class="seg-btn" data-val="16:9">16:9</button>
+          <button type="button" class="seg-btn" data-val="3:4">3:4</button>
+          <button type="button" class="seg-btn" data-val="1:1">1:1</button>
         </div>
       </div>
 
-      <div class="toggle-row">
+      <div class="toggle-row" id="audioToggleRow">
         <div class="toggle-text">
           <div class="toggle-title">音声生成</div>
-          <div class="toggle-note">音声有無による秒単価の変動なし</div>
+          <div class="toggle-note" id="audioToggleNote">音声有無による秒単価の変動なし</div>
         </div>
         <button type="button" class="toggle-btn" id="audioToggleBtn" aria-pressed="false">OFF</button>
       </div>
 
-      <div class="toggle-row">
+      <div class="toggle-row" id="promptExtendToggleRow">
         <div class="toggle-text">
           <div class="toggle-title">プロンプト自動拡張（OFF推奨）</div>
           <div class="toggle-note">※ONにすると意図しないカット割りが入る場合があります</div>
         </div>
         <button type="button" class="toggle-btn" id="promptExtendToggleBtn" aria-pressed="false">OFF</button>
+      </div>
+    </section>
+
+    <!-- AI Motion Prompt Suggestion (Collapsible, Default Closed) -->
+    <section class="card">
+      <button type="button" class="accordion-trigger" id="aiSuggestAccBtn" aria-expanded="false">
+        <span>✨ AIモーション提案（画像から3案生成）</span>
+        <span class="accordion-chevron" id="aiSuggestAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="aiSuggestAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>使用Visionモデル</span></div>
+          <div class="seg-group seg-2" id="aiVisionPills">
+            <button type="button" class="seg-btn active" data-val="qwen">Qwen-VL（標準）</button>
+            <button type="button" class="seg-btn" data-val="gemini">Gemini Vision</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <input type="text" id="aiSuggestMemoInput" class="text-input" placeholder="希望メモ（任意）例：振り返って笑顔で少し話す">
+        </div>
+        <button type="button" class="btn btn-purple btn-block" id="aiSuggestRunBtn">開始画像から3案を提案</button>
+        <div id="aiSuggestResults" class="ai-suggest-list"></div>
       </div>
     </section>
 
@@ -1151,21 +1298,21 @@ body {
         <span class="card-sub">動作・カメラ重視</span>
       </div>
       <textarea id="promptInput" class="text-area" placeholder="外見は書き直さず、動作・表情・カメラだけ書くのがコツ（例：ゆっくり振り返り、カメラを見て微笑む。髪が風に揺れる）"></textarea>
-      <div class="btn-grid-2" style="margin-top:8px;">
+      <div class="btn-grid-2" style="margin-top:6px;">
         <button type="button" class="btn btn-ghost" id="promptClearBtn">クリア</button>
         <button type="button" class="btn" id="promptSaveVaultBtn">Vaultへ保存</button>
       </div>
 
-      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
         <button type="button" class="accordion-trigger" id="motionChipsAccBtn" aria-expanded="false">
           <span>動作・カメラチップ（タップで追記）</span>
           <span class="accordion-chevron" id="motionChipsAccChevron">開く ▼</span>
         </button>
         <div class="accordion-body" id="motionChipsAccBody">
           <div class="chip-group-label">カメラワーク</div>
-          <div class="pill-group" id="cameraChips"></div>
+          <div class="chip-group" id="cameraChips"></div>
           <div class="chip-group-label">人物動作</div>
-          <div class="pill-group" id="actionChips"></div>
+          <div class="chip-group" id="actionChips"></div>
         </div>
       </div>
     </section>
@@ -1180,13 +1327,13 @@ body {
       <div class="tag-pill-scroll" id="projectTagPills"></div>
     </section>
 
-    <!-- Cost & Execute -->
-    <section class="card cta-card">
-      <button type="button" class="btn btn-primary btn-block" id="generateBtn" style="min-height:52px; font-size:15px;">
+    <!-- Cost & Execute (Single clean block) -->
+    <div class="cta-wrap">
+      <button type="button" class="btn btn-primary btn-cta" id="generateBtn">
         動画生成を開始（概算 約33円 / 480P・5秒）
       </button>
       <div class="cost-subline" id="costSubline">概算単価: $0.041/秒 × 5秒 × 162円/USD（確定前に確認モーダルが表示されます）</div>
-    </section>
+    </div>
   </main>
 
   <!-- ==================== TAB 2: QUEUE ==================== -->
@@ -1200,9 +1347,9 @@ body {
 
   <!-- ==================== TAB 3: VAULT ==================== -->
   <section id="viewVault" class="tab-view">
-    <div class="subtab-bar">
-      <button type="button" class="pill-btn active" id="vaultSubClipsBtn">クリップ一覧（編集連携用）</button>
-      <button type="button" class="pill-btn" id="vaultSubPromptsBtn">モーションプロンプト集</button>
+    <div class="seg-group seg-2 subtab-bar">
+      <button type="button" class="seg-btn active" id="vaultSubClipsBtn">クリップ一覧（編集連携用）</button>
+      <button type="button" class="seg-btn" id="vaultSubPromptsBtn">モーションプロンプト集</button>
     </div>
 
     <!-- Vault Clips -->
@@ -1212,14 +1359,14 @@ body {
           <h2 class="card-title">プロジェクト絞り込み</h2>
           <span class="card-sub" id="vaultClipStats">0件 / 0.0 MB</span>
         </div>
-        <div class="pill-group" id="vaultTagFilterPills"></div>
+        <div class="chip-group" id="vaultTagFilterPills"></div>
       </div>
       <div id="vaultClipList"></div>
     </div>
 
     <!-- Vault Prompts -->
     <div id="vaultPromptsPane" style="display:none;">
-      <div style="margin-bottom:12px;">
+      <div style="margin-bottom:8px;">
         <button type="button" class="btn btn-primary btn-block" id="addVaultPromptBtn">＋ 新規モーションプロンプトを追加</button>
       </div>
       <div id="vaultPromptList"></div>
@@ -1228,17 +1375,16 @@ body {
 
   <!-- ==================== TAB 4: SETTINGS ==================== -->
   <section id="viewSettings" class="tab-view">
+    <!-- 1. Relay Settings -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">Relay &amp; API設定</h2>
+        <h2 class="card-title">1. Relay設定</h2>
         <span class="card-sub">Cloudflare Worker</span>
       </div>
-
       <div class="field-group">
         <div class="field-label"><span>Worker URL</span></div>
         <input type="url" id="settingWorkerUrl" class="text-input" placeholder="https://motionflow-relay.yongjingxiuhe.workers.dev" autocomplete="off">
       </div>
-
       <div class="field-group">
         <div class="field-label"><span>X-Relay-Token</span></div>
         <div class="input-with-btn">
@@ -1246,15 +1392,23 @@ body {
           <button type="button" class="btn btn-sm" id="toggleRelayTokenBtn">表示</button>
         </div>
       </div>
+      <button type="button" class="btn btn-primary btn-block" id="testHealthBtn">Worker接続テスト（GET /health）</button>
+      <div id="healthResultBox" class="health-result"></div>
+    </section>
 
+    <!-- 2. Alibaba Cloud Settings -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">2. Alibaba Cloud設定</h2>
+        <span class="card-sub">Wan 3.0 / Qwen-VL</span>
+      </div>
       <div class="field-group">
-        <div class="field-label"><span>Alibaba Cloud リージョン（X-Ali-Region）</span></div>
-        <div class="pill-group" id="regionPills">
-          <button type="button" class="pill-btn active" data-val="cn">cn（中国北京）</button>
-          <button type="button" class="pill-btn" data-val="intl">intl（シンガポール）</button>
+        <div class="field-label"><span>リージョン（X-Ali-Region）</span></div>
+        <div class="seg-group seg-2" id="regionPills">
+          <button type="button" class="seg-btn active" data-val="cn">cn（中国北京）</button>
+          <button type="button" class="seg-btn" data-val="intl">intl（シンガポール）</button>
         </div>
       </div>
-
       <div class="field-group">
         <div class="field-label"><span>DashScope API Key</span></div>
         <div class="input-with-btn">
@@ -1262,15 +1416,74 @@ body {
           <button type="button" class="btn btn-sm" id="toggleApiKeyBtn">表示</button>
         </div>
       </div>
-
-      <button type="button" class="btn btn-primary btn-block" id="testHealthBtn">Worker接続テスト（GET /health）</button>
-      <div id="healthResultBox" class="health-result"></div>
+      <div class="field-group">
+        <div class="field-label"><span>Qwen-VLモデル名（AI提案用）</span></div>
+        <input type="text" id="settingQwenVlModel" class="text-input" placeholder="qwen-vl-max" autocomplete="off">
+      </div>
     </section>
 
+    <!-- 3. fal.ai Settings -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">コスト＆為替レート設定</h2>
-        <span class="card-sub">JPY / USD</span>
+        <h2 class="card-title">3. fal.ai設定</h2>
+        <span class="card-sub">Kling / MiniMax / Grok</span>
+      </div>
+      <div class="field-group">
+        <div class="field-label"><span>fal.ai API Key</span></div>
+        <div class="input-with-btn">
+          <input type="password" id="settingFalApiKey" class="text-input" placeholder="fal key..." autocomplete="off">
+          <button type="button" class="btn btn-sm" id="toggleFalApiKeyBtn">表示</button>
+        </div>
+      </div>
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+        <button type="button" class="accordion-trigger" id="falEndpointsAccBtn" aria-expanded="false">
+          <span>fal.ai エンドポイント設定（上級者向け）</span>
+          <span class="accordion-chevron" id="falEndpointsAccChevron">開く ▼</span>
+        </button>
+        <div class="accordion-body" id="falEndpointsAccBody">
+          <div class="field-group">
+            <div class="field-label"><span>Kling 3.0 Standard</span></div>
+            <input type="text" id="settingEpKling" class="text-input" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span>MiniMax H3 / Hailuo</span></div>
+            <input type="text" id="settingEpMinimax" class="text-input" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span>Grok Imagine 1.5</span></div>
+            <input type="text" id="settingEpGrok" class="text-input" autocomplete="off">
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" id="resetFalEndpointsBtn">エンドポイントを初期値に戻す</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Gemini Settings (Optional, Collapsible) -->
+    <section class="card">
+      <button type="button" class="accordion-trigger" id="geminiSettingsAccBtn" aria-expanded="false">
+        <span>4. Gemini設定（任意・AI提案用）</span>
+        <span class="accordion-chevron" id="geminiSettingsAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="geminiSettingsAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>Gemini API Key</span></div>
+          <div class="input-with-btn">
+            <input type="password" id="settingGeminiApiKey" class="text-input" placeholder="AIza..." autocomplete="off">
+            <button type="button" class="btn btn-sm" id="toggleGeminiApiKeyBtn">表示</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>Geminiモデル名</span></div>
+          <input type="text" id="settingGeminiModel" class="text-input" placeholder="gemini-2.5-flash" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Cost, Backup & Storage -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">5. コスト・バックアップ・ストレージ</h2>
+        <span class="card-sub">flow_bridge_db</span>
       </div>
 
       <div class="field-group">
@@ -1298,16 +1511,9 @@ body {
           <div class="stat-val" id="totalJobsDisplay">0件</div>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost btn-block" id="resetCostBtn">累計コストをリセット</button>
-    </section>
+      <button type="button" class="btn btn-ghost btn-block" id="resetCostBtn" style="margin-bottom:10px;">累計コストをリセット</button>
 
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">バックアップ＆ストレージ管理</h2>
-        <span class="card-sub">flow_bridge_db</span>
-      </div>
-
-      <div class="toggle-row" style="margin-bottom:8px;">
+      <div class="toggle-row" style="margin-bottom:6px; padding-top:8px; border-top:1px solid var(--border);">
         <div class="toggle-text">
           <div class="toggle-title">エクスポートにAPIキー・トークンを含める</div>
           <div class="toggle-note">安全のためデフォルトOFF（必要時のみON）</div>
@@ -1315,7 +1521,7 @@ body {
         <button type="button" class="toggle-btn" id="exportSecretsToggleBtn" aria-pressed="false">OFF</button>
       </div>
 
-      <div class="btn-grid-2" style="margin-bottom:14px;">
+      <div class="btn-grid-2" style="margin-bottom:10px;">
         <button type="button" class="btn" id="exportJsonBtn">JSONエクスポート</button>
         <button type="button" class="btn" id="importJsonBtn">JSONインポート</button>
       </div>
@@ -1389,7 +1595,7 @@ body {
       <button type="button" class="modal-close-btn" id="confirmModalCloseBtn" aria-label="閉じる">×</button>
     </div>
     <div id="confirmModalBody"></div>
-    <div id="confirmModalActions" class="btn-row" style="margin-top:14px;"></div>
+    <div id="confirmModalActions" class="btn-row" style="margin-top:10px;"></div>
   </div>
 </div>
 
@@ -1403,7 +1609,7 @@ body {
     <div class="video-player-wrap">
       <video id="playerVideo" controls playsinline preload="metadata"></video>
     </div>
-    <div id="videoModalMeta" class="job-meta-line" style="margin-bottom:10px;"></div>
+    <div id="videoModalMeta" class="job-meta-line" style="margin-bottom:8px;"></div>
     <div class="btn-row" style="flex-direction:column;">
       <button type="button" class="btn btn-primary btn-block" id="captureFrameToStudioBtn">現在の停止コマを次の開始画像にする</button>
       <div class="btn-grid-2">
@@ -1429,7 +1635,18 @@ body {
   const MAX_CONCURRENT_JOBS = 6;
   const MAX_IMAGE_EDGE = 1280;
   const I2V_JPEG_QUALITY = 0.88;
+  const VISION_IMAGE_EDGE = 768;
+  const VISION_JPEG_QUALITY = 0.82;
   const WORKER_BODY_LIMIT_BYTES = 5.4 * 1024 * 1024;
+
+  const DEFAULT_FAL_ENDPOINTS = {
+    fal_kling3: 'fal-ai/kling-video/v3/standard/image-to-video',
+    fal_minimax: 'fal-ai/minimax/hailuo-02/standard/image-to-video',
+    fal_grok: 'xai/grok-imagine-video/image-to-video'
+  };
+
+  const DEFAULT_QWEN_VL_MODEL = 'qwen-vl-max';
+  const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 
   const LS_KEYS = {
     settings: 'mf_settings_v1',
@@ -1439,6 +1656,52 @@ body {
     tags: 'mf_recent_tags_v1',
     studioDraft: 'mf_studio_draft_v1'
   };
+
+  const ALIBABA_MODELS = [
+    { id: 'wan3.0-video', shortLabel: 'wan3.0-video', fullLabel: 'wan3.0-video（標準）' },
+    { id: 'wan3.0-video-prime', shortLabel: 'wan3.0-prime', fullLabel: 'wan3.0-video-prime（高速）' }
+  ];
+
+  const FAL_MODELS = {
+    fal_kling3: {
+      id: 'fal_kling3',
+      shortLabel: 'Kling 3.0',
+      fullLabel: 'Kling 3.0 Standard',
+      durations: [5, 10],
+      defaultDuration: 5,
+      supportsAudio: true,
+      supportsLastFrame: true,
+      supportsRatio: true,
+      usdPerSec: (audio) => (audio ? 0.126 : 0.084),
+      audioNote: '無音 $0.084/秒・音声ON $0.126/秒'
+    },
+    fal_minimax: {
+      id: 'fal_minimax',
+      shortLabel: 'MiniMax H3',
+      fullLabel: 'MiniMax H3 / Hailuo',
+      durations: [6, 10],
+      defaultDuration: 6,
+      supportsAudio: false,
+      supportsLastFrame: true,
+      supportsRatio: false,
+      usdPerSec: () => 0.080,
+      audioNote: '音声生成非対応'
+    },
+    fal_grok: {
+      id: 'fal_grok',
+      shortLabel: 'Grok 1.5',
+      fullLabel: 'Grok Imagine 1.5',
+      durations: [5, 8, 10],
+      defaultDuration: 5,
+      supportsAudio: true,
+      supportsLastFrame: false,
+      supportsRatio: true,
+      usdPerSec: () => 0.070,
+      audioNote: '音声生成対応（$0.070/秒）'
+    }
+  };
+
+  const FAL_MODEL_LIST = [FAL_MODELS.fal_kling3, FAL_MODELS.fal_minimax, FAL_MODELS.fal_grok];
 
   const MOTION_CHIPS = {
     camera: [
@@ -1479,6 +1742,21 @@ body {
       createdAt: 1766900000003
     }
   ];
+
+  const VISION_SYSTEM_PROMPT = [
+    'You are an expert Image-to-Video (I2V) motion director.',
+    'Analyze the provided starting image (and ending image if provided) and output STRICTLY a single valid JSON object with NO markdown fences and NO extra commentary.',
+    'CRITICAL RULES:',
+    '1. NEVER re-describe the subject\'s face, hair color/style, clothing, accessories, or body shape from the image (prevents identity drift and safety false positives).',
+    '2. Describe ONLY motion: subtle head/neck angle changes, facial expression transitions, eye gaze/blinking, slight mouth movement, gentle natural environmental/fabric motion, and camera movement.',
+    '3. Every promptEn MUST be concise, natural English I2V motion instructions and MUST end with "continuous single shot, no scene cuts".',
+    '4. Return exactly 3 suggestions in the "suggestions" array with types: "subtle", "expressive", "cinematic":',
+    '   - subtle: identity-preserving calm expression, gaze shift, gentle micro-motion, subtle push-in.',
+    '   - expressive: clear head turn, angle change, warm smile or light speaking/gesturing motion.',
+    '   - cinematic: dynamic camera choreography such as slow dolly, gentle orbit, or pull-back reveal.',
+    'JSON SCHEMA:',
+    '{"suggestions":[{"type":"subtle","titleJa":"短い日本語タイトル","summaryJa":"動きの日本語要約(1行)","promptEn":"English motion prompt, continuous single shot, no scene cuts"}]}'
+  ].join('\n');
 
   /* ============================================================
    * Safe LocalStorage Helpers
@@ -1563,26 +1841,48 @@ body {
   window.addEventListener('pagehide', () => UrlPool.revokeAll());
 
   /* ============================================================
-   * Provider Adapter Structure (Phase 1: Alibaba Wan 3.0)
-   * Designed so Phase 2 (fal.ai) / Phase 3 (RunPod ComfyUI) plug in cleanly.
+   * Provider Adapter Structure (Phase 1: Alibaba Wan 3.0 + Phase 2: fal.ai)
    * ============================================================ */
+  function resolveNearestKlingRatio(width, height) {
+    if (!width || !height) return '9:16';
+    const r = width / height;
+    const candidates = [
+      { label: '16:9', val: 16 / 9 },
+      { label: '9:16', val: 9 / 16 },
+      { label: '1:1', val: 1 }
+    ];
+    let best = candidates[0];
+    let minDiff = Math.abs(r - best.val);
+    for (let i = 1; i < candidates.length; i++) {
+      const d = Math.abs(r - candidates[i].val);
+      if (d < minDiff) {
+        minDiff = d;
+        best = candidates[i];
+      }
+    }
+    return best.label;
+  }
+
   const PROVIDERS = {
     alibaba: {
       id: 'alibaba',
-      label: 'Alibaba Cloud Model Studio (Wan 3.0)',
+      label: 'Alibaba Wan 3.0',
       usdPerSec: {
         '480P': 0.041,
         '720P': 0.083,
         '1080P': 0.165
       },
+      getUnitUsd(params) {
+        return this.usdPerSec[params.resolution] || 0.041;
+      },
       estimateCostJpy(params, fxRate) {
-        const rate = this.usdPerSec[params.resolution] || 0.041;
+        const rate = this.getUnitUsd(params);
         const dur = Number(params.duration) || 5;
         const fx = Number(fxRate) || 162;
         return Math.round(rate * dur * fx);
       },
       estimateCostUsd(params) {
-        const rate = this.usdPerSec[params.resolution] || 0.041;
+        const rate = this.getUnitUsd(params);
         const dur = Number(params.duration) || 5;
         return Number((rate * dur).toFixed(3));
       },
@@ -1639,11 +1939,11 @@ body {
         if (!taskId) {
           throw new Error('レスポンスに output.task_id が含まれていません');
         }
-        return { taskId: String(taskId), raw: data };
+        return { taskId: String(taskId), statusUrl: '', responseUrl: '', raw: data };
       },
-      async poll(taskId, settings) {
+      async poll(job, settings) {
         const workerUrl = normalizeWorkerUrl(settings.workerUrl);
-        const res = await fetch(workerUrl + '/ali/video/status/' + encodeURIComponent(taskId), {
+        const res = await fetch(workerUrl + '/ali/video/status/' + encodeURIComponent(job.taskId), {
           method: 'GET',
           headers: {
             'X-Relay-Token': settings.relayToken.trim(),
@@ -1679,8 +1979,8 @@ body {
           }
           return { status: 'SUCCEEDED', videoUrl: videoUrl, raw: data };
         }
-        const code = out.code || data.code || status;
-        const message = out.message || data.message || '動画生成に失敗しました';
+        const code = out.code || (data && data.code) || status;
+        const message = out.message || (data && data.message) || '動画生成に失敗しました';
         return {
           status: 'FAILED',
           code: String(code),
@@ -1700,6 +2000,202 @@ body {
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
           throw new Error('MP4取得に失敗しました (HTTP ' + res.status + ') ' + errText.slice(0, 120));
+        }
+        const blob = await res.blob();
+        if (!blob || blob.size === 0) {
+          throw new Error('取得したMP4が空データでした');
+        }
+        return blob.type === 'video/mp4' ? blob : new Blob([blob], { type: 'video/mp4' });
+      }
+    },
+
+    fal: {
+      id: 'fal',
+      label: 'fal.ai',
+      getUnitUsd(params) {
+        const m = FAL_MODELS[params.model] || FAL_MODELS.fal_kling3;
+        return m.usdPerSec(Boolean(params.audio));
+      },
+      estimateCostJpy(params, fxRate) {
+        const rate = this.getUnitUsd(params);
+        const dur = Number(params.duration) || 5;
+        const fx = Number(fxRate) || 162;
+        return Math.round(rate * dur * fx);
+      },
+      estimateCostUsd(params) {
+        const rate = this.getUnitUsd(params);
+        const dur = Number(params.duration) || 5;
+        return Number((rate * dur).toFixed(3));
+      },
+      async submit(jobParams, mediaDataUrls, settings) {
+        const workerUrl = normalizeWorkerUrl(settings.workerUrl);
+        const endpoints = Object.assign({}, DEFAULT_FAL_ENDPOINTS, settings.falEndpoints || {});
+        const endpointSlug = String(endpoints[jobParams.model] || DEFAULT_FAL_ENDPOINTS.fal_kling3).trim();
+
+        let payload = null;
+        if (jobParams.model === 'fal_kling3') {
+          const klingRatio = jobParams.ratio === 'adaptive'
+            ? resolveNearestKlingRatio(mediaDataUrls.firstWidth, mediaDataUrls.firstHeight)
+            : (['16:9', '9:16', '1:1'].includes(jobParams.ratio)
+                ? jobParams.ratio
+                : resolveNearestKlingRatio(mediaDataUrls.firstWidth, mediaDataUrls.firstHeight));
+          payload = {
+            prompt: jobParams.prompt,
+            image_url: mediaDataUrls.firstFrameDataUrl,
+            duration: String(jobParams.duration),
+            aspect_ratio: klingRatio,
+            generate_audio: Boolean(jobParams.audio)
+          };
+          if (mediaDataUrls.lastFrameDataUrl) {
+            payload.tail_image_url = mediaDataUrls.lastFrameDataUrl;
+          }
+        } else if (jobParams.model === 'fal_minimax') {
+          payload = {
+            prompt: jobParams.prompt,
+            image_url: mediaDataUrls.firstFrameDataUrl,
+            duration: String(jobParams.duration),
+            prompt_optimizer: false
+          };
+          if (mediaDataUrls.lastFrameDataUrl) {
+            payload.end_image_url = mediaDataUrls.lastFrameDataUrl;
+          }
+        } else {
+          // fal_grok
+          payload = {
+            prompt: jobParams.prompt,
+            image_url: mediaDataUrls.firstFrameDataUrl,
+            duration: Number(jobParams.duration),
+            aspect_ratio: jobParams.ratio === 'adaptive' ? 'auto' : jobParams.ratio,
+            generate_audio: Boolean(jobParams.audio)
+          };
+        }
+
+        const res = await fetch(workerUrl + '/fal/video/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Relay-Token': settings.relayToken.trim(),
+            'Authorization': 'Key ' + settings.falApiKey.trim(),
+            'X-Fal-Endpoint': endpointSlug
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let data = null;
+        const text = await res.text();
+        try { data = JSON.parse(text); } catch (e) {}
+
+        if (!res.ok) {
+          const msg = (data && (data.detail || data.message || data.error)) || text || ('HTTP ' + res.status);
+          throw new Error('fal送信エラー (HTTP ' + res.status + '): ' + (typeof msg === 'string' ? msg : JSON.stringify(msg)));
+        }
+
+        const requestId = data && data.request_id;
+        const statusUrl = data && data.status_url;
+        const responseUrl = data && data.response_url;
+        if (!requestId || !statusUrl || !responseUrl) {
+          throw new Error('falレスポンスに request_id / status_url / response_url が不足しています');
+        }
+        return {
+          taskId: String(requestId),
+          statusUrl: String(statusUrl),
+          responseUrl: String(responseUrl),
+          raw: data
+        };
+      },
+      async poll(job, settings) {
+        const workerUrl = normalizeWorkerUrl(settings.workerUrl);
+        if (!job.statusUrl || !job.responseUrl) {
+          return {
+            status: 'FAILED',
+            code: 'MISSING_FAL_URLS',
+            message: 'status_url または response_url が保存されていません'
+          };
+        }
+
+        const res = await fetch(workerUrl + '/fal/video/status?url=' + encodeURIComponent(job.statusUrl), {
+          method: 'GET',
+          headers: {
+            'X-Relay-Token': settings.relayToken.trim(),
+            'Authorization': 'Key ' + settings.falApiKey.trim()
+          }
+        });
+
+        let data = null;
+        const text = await res.text();
+        try { data = JSON.parse(text); } catch (e) {}
+
+        if (!res.ok) {
+          const msg = (data && (data.detail || data.message || data.error)) || text || ('HTTP ' + res.status);
+          throw new Error('falステータス取得エラー (HTTP ' + res.status + '): ' + msg);
+        }
+
+        const st = String((data && data.status) || '').toUpperCase();
+        if (st === 'IN_QUEUE') {
+          return { status: 'PENDING', raw: data };
+        }
+        if (st === 'IN_PROGRESS') {
+          return { status: 'RUNNING', raw: data };
+        }
+        if (st === 'COMPLETED') {
+          const resultRes = await fetch(workerUrl + '/fal/video/result?url=' + encodeURIComponent(job.responseUrl), {
+            method: 'GET',
+            headers: {
+              'X-Relay-Token': settings.relayToken.trim(),
+              'Authorization': 'Key ' + settings.falApiKey.trim()
+            }
+          });
+          let resData = null;
+          const resText = await resultRes.text();
+          try { resData = JSON.parse(resText); } catch (e) {}
+
+          if (!resultRes.ok) {
+            const rMsg = (resData && (resData.detail || resData.message || resData.error)) || resText || ('HTTP ' + resultRes.status);
+            return {
+              status: 'FAILED',
+              code: 'FAL_RESULT_HTTP_' + resultRes.status,
+              message: typeof rMsg === 'string' ? rMsg : JSON.stringify(rMsg),
+              raw: resData
+            };
+          }
+
+          const videoUrl =
+            (resData && resData.video && resData.video.url) ||
+            (resData && resData.data && resData.data.video && resData.data.video.url) ||
+            (resData && resData.output && resData.output.video_url) ||
+            '';
+
+          if (!videoUrl) {
+            return {
+              status: 'FAILED',
+              code: 'NO_VIDEO_URL',
+              message: 'fal完了レスポンスから動画URLを抽出できませんでした',
+              raw: resData
+            };
+          }
+          return { status: 'SUCCEEDED', videoUrl: String(videoUrl), raw: resData };
+        }
+
+        const errMsg = (data && (data.error || data.message || data.detail)) || 'fal生成が失敗またはキャンセルされました';
+        return {
+          status: 'FAILED',
+          code: st || 'FAL_FAILED',
+          message: typeof errMsg === 'string' ? errMsg : JSON.stringify(errMsg),
+          raw: data
+        };
+      },
+      async fetchMedia(videoUrl, settings) {
+        const workerUrl = normalizeWorkerUrl(settings.workerUrl);
+        // /fal/media uses X-Relay-Token ONLY (no Authorization header)
+        const res = await fetch(workerUrl + '/fal/media?url=' + encodeURIComponent(videoUrl), {
+          method: 'GET',
+          headers: {
+            'X-Relay-Token': settings.relayToken.trim()
+          }
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error('fal MP4取得に失敗しました (HTTP ' + res.status + ') ' + errText.slice(0, 120));
         }
         const blob = await res.blob();
         if (!blob || blob.size === 0) {
@@ -1828,21 +2324,34 @@ body {
     relayToken: '',
     aliRegion: 'cn',
     dashscopeApiKey: '',
+    qwenVlModel: DEFAULT_QWEN_VL_MODEL,
+    falApiKey: '',
+    falEndpoints: Object.assign({}, DEFAULT_FAL_ENDPOINTS),
+    geminiApiKey: '',
+    geminiModel: DEFAULT_GEMINI_MODEL,
     fxRate: 162,
     exportIncludeSecrets: false
   };
+
+  function loadInitialSettings() {
+    const saved = safeGetLS(LS_KEYS.settings, {}) || {};
+    const merged = Object.assign({}, defaultSettings, saved);
+    merged.falEndpoints = Object.assign({}, DEFAULT_FAL_ENDPOINTS, saved.falEndpoints || {});
+    return merged;
+  }
 
   const state = {
     activeTab: 'studio',
     vaultSubTab: 'clips',
     vaultTagFilter: 'ALL',
-    settings: Object.assign({}, defaultSettings, safeGetLS(LS_KEYS.settings, {})),
+    settings: loadInitialSettings(),
     stats: Object.assign({ totalJpy: 0, successCount: 0 }, safeGetLS(LS_KEYS.stats, {})),
     recentTags: safeGetLS(LS_KEYS.tags, ['default']),
     vaultPrompts: loadInitialVaultPrompts(),
     queue: safeGetLS(LS_KEYS.queue, []),
     clipsCache: [],
     studio: {
+      provider: 'alibaba',
       firstFrame: null, // { blob, width, height, aspectText }
       lastFrame: null,  // { blob, width, height, aspectText }
       model: 'wan3.0-video',
@@ -1852,7 +2361,9 @@ body {
       audio: false,
       promptExtend: false,
       prompt: '',
-      projectTag: 'default'
+      projectTag: 'default',
+      aiVisionProvider: 'qwen',
+      aiSuggestions: []
     },
     editingPromptId: null,
     activeVideoClip: null,
@@ -1871,18 +2382,29 @@ body {
   function restoreStudioDraft() {
     const draft = safeGetLS(LS_KEYS.studioDraft, null);
     if (!draft || typeof draft !== 'object') return;
-    if (draft.model === 'wan3.0-video' || draft.model === 'wan3.0-video-prime') state.studio.model = draft.model;
+    if (draft.provider === 'alibaba' || draft.provider === 'fal') state.studio.provider = draft.provider;
+    if (state.studio.provider === 'alibaba') {
+      if (draft.model === 'wan3.0-video' || draft.model === 'wan3.0-video-prime') state.studio.model = draft.model;
+      else state.studio.model = 'wan3.0-video';
+    } else {
+      if (FAL_MODELS[draft.model]) state.studio.model = draft.model;
+      else state.studio.model = 'fal_kling3';
+    }
     if (['480P', '720P', '1080P'].includes(draft.resolution)) state.studio.resolution = draft.resolution;
-    if ([5, 8, 10].includes(Number(draft.duration))) state.studio.duration = Number(draft.duration);
+    const validDurs = getAllowedDurations(state.studio.provider, state.studio.model);
+    if (validDurs.includes(Number(draft.duration))) state.studio.duration = Number(draft.duration);
+    else state.studio.duration = validDurs[0];
     if (['adaptive', '9:16', '16:9', '3:4', '1:1'].includes(draft.ratio)) state.studio.ratio = draft.ratio;
     state.studio.audio = Boolean(draft.audio);
     state.studio.promptExtend = Boolean(draft.promptExtend);
     if (typeof draft.prompt === 'string') state.studio.prompt = draft.prompt;
     if (typeof draft.projectTag === 'string' && draft.projectTag.trim()) state.studio.projectTag = draft.projectTag.trim();
+    if (draft.aiVisionProvider === 'qwen' || draft.aiVisionProvider === 'gemini') state.studio.aiVisionProvider = draft.aiVisionProvider;
   }
 
   function saveStudioDraft() {
     safeSetLS(LS_KEYS.studioDraft, {
+      provider: state.studio.provider,
       model: state.studio.model,
       resolution: state.studio.resolution,
       duration: state.studio.duration,
@@ -1890,7 +2412,8 @@ body {
       audio: state.studio.audio,
       promptExtend: state.studio.promptExtend,
       prompt: state.studio.prompt,
-      projectTag: state.studio.projectTag
+      projectTag: state.studio.projectTag,
+      aiVisionProvider: state.studio.aiVisionProvider
     });
   }
 
@@ -1985,6 +2508,23 @@ body {
     return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
   }
 
+  function getAllowedDurations(provider, model) {
+    if (provider === 'fal') {
+      const m = FAL_MODELS[model] || FAL_MODELS.fal_kling3;
+      return m.durations;
+    }
+    return [5, 8, 10];
+  }
+
+  function getModelDisplayName(provider, modelId) {
+    if (provider === 'fal') {
+      const m = FAL_MODELS[modelId];
+      return m ? m.fullLabel : String(modelId || 'fal');
+    }
+    const found = ALIBABA_MODELS.find((m) => m.id === modelId);
+    return found ? found.shortLabel : String(modelId || 'wan3.0-video');
+  }
+
   /* ============================================================
    * Toast & Centralized Modal Scroll Lock
    * ============================================================ */
@@ -2019,7 +2559,7 @@ body {
     }
 
     titleEl.textContent = options.title || '確認';
-    bodyEl.innerHTML = options.html || ('<p style="margin:0; font-size:14px; color:var(--text-sub);">' + escapeHtml(options.message || '') + '</p>');
+    bodyEl.innerHTML = options.html || ('<p style="margin:0; font-size:0.8rem; color:var(--text-sub);">' + escapeHtml(options.message || '') + '</p>');
     actionsEl.innerHTML = '';
 
     return new Promise((resolve) => {
@@ -2053,7 +2593,7 @@ body {
   }
 
   /* ============================================================
-   * Image Loading & Canvas Optimization (I2V)
+   * Image Loading & Canvas Optimization (I2V & Vision)
    * ============================================================ */
   function loadImageFromBlob(blob) {
     return new Promise((resolve, reject) => {
@@ -2113,7 +2653,6 @@ body {
         dataUrl = canvas.toDataURL('image/jpeg', quality);
       }
 
-      // Lightweight thumbnail Data URL for localStorage queue preview
       const thumbCanvas = document.createElement('canvas');
       let thumbDataUrl = '';
       try {
@@ -2128,6 +2667,38 @@ body {
       }
 
       return { dataUrl, thumbDataUrl, width: dstW, height: dstH };
+    } finally {
+      UrlPool.revoke(url);
+      releaseCanvas(canvas);
+    }
+  }
+
+  async function compressImageForVision(blob) {
+    const url = UrlPool.create('temp', blob);
+    const canvas = document.createElement('canvas');
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error('Vision用画像のデコードに失敗しました'));
+        el.src = url;
+      });
+      const srcW = img.naturalWidth || img.width;
+      const srcH = img.naturalHeight || img.height;
+      const scale = Math.min(1, VISION_IMAGE_EDGE / Math.max(srcW, srcH));
+      const dstW = Math.max(1, Math.round(srcW * scale));
+      const dstH = Math.max(1, Math.round(srcH * scale));
+
+      canvas.width = dstW;
+      canvas.height = dstH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, dstW, dstH);
+      ctx.drawImage(img, 0, 0, dstW, dstH);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', VISION_JPEG_QUALITY);
+      const base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, '');
+      return { dataUrl, base64, mimeType: 'image/jpeg' };
     } finally {
       UrlPool.revoke(url);
       releaseCanvas(canvas);
@@ -2251,13 +2822,212 @@ body {
   }
 
   /* ============================================================
-   * Studio UI & Actions
+   * AI Motion Prompt Suggestion (Vision 1-Call JSON)
    * ============================================================ */
-  function setActivePill(containerId, value) {
+  function safeParseSuggestionJson(rawText) {
+    let cleaned = String(rawText || '').trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
+      cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    }
+    const parsed = JSON.parse(cleaned);
+    const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.suggestions) ? parsed.suggestions : []);
+    return arr
+      .filter((item) => item && typeof item.promptEn === 'string' && item.promptEn.trim())
+      .slice(0, 3)
+      .map((item, idx) => {
+        let pEn = item.promptEn.trim();
+        if (!/continuous single shot/i.test(pEn)) {
+          pEn = pEn.replace(/[.\s]+$/, '') + ', continuous single shot, no scene cuts';
+        }
+        return {
+          type: item.type || ['subtle', 'expressive', 'cinematic'][idx] || 'subtle',
+          titleJa: String(item.titleJa || ['自然・安定案', '演技・角度案', 'カメラ演出案'][idx]),
+          summaryJa: String(item.summaryJa || ''),
+          promptEn: pEn
+        };
+      });
+  }
+
+  async function runAiMotionSuggestion() {
+    if (!state.studio.firstFrame || !state.studio.firstFrame.blob) {
+      showToast('先に開始画像（First Frame）を選択してください', 'warn');
+      return;
+    }
+
+    const visionMode = state.studio.aiVisionProvider || 'qwen';
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    if (!workerUrl || !state.settings.relayToken.trim()) {
+      showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
+      switchTab('settings');
+      return;
+    }
+    if (visionMode === 'qwen' && !state.settings.dashscopeApiKey.trim()) {
+      showToast('Settingsタブで DashScope API Key を設定してください', 'warn');
+      switchTab('settings');
+      return;
+    }
+    if (visionMode === 'gemini' && !state.settings.geminiApiKey.trim()) {
+      showToast('Settingsタブで Gemini API Key を設定してください', 'warn');
+      switchTab('settings');
+      return;
+    }
+
+    const btn = document.getElementById('aiSuggestRunBtn');
+    const memo = document.getElementById('aiSuggestMemoInput').value.trim();
+    btn.disabled = true;
+    btn.textContent = '⏳ 画像を解析して3案を生成中...';
+
+    try {
+      const firstImg = await compressImageForVision(state.studio.firstFrame.blob);
+      let lastImg = null;
+      if (state.studio.lastFrame && state.studio.lastFrame.blob) {
+        lastImg = await compressImageForVision(state.studio.lastFrame.blob);
+      }
+
+      const userInstruction = [
+        lastImg
+          ? 'Analyze both the starting image (first) and ending image (second) and propose 3 I2V motion prompts that naturally bridge them.'
+          : 'Analyze the starting image and propose 3 I2V motion prompts (subtle, expressive, cinematic).',
+        memo ? ('User preference note: ' + memo) : 'No extra note; choose natural, appealing motions.',
+        'Remember: do NOT describe face, hair, clothes, or body appearance. Return strict JSON only.'
+      ].join('\n');
+
+      let rawContent = '';
+
+      if (visionMode === 'qwen') {
+        const contentParts = [
+          { type: 'image_url', image_url: { url: firstImg.dataUrl } }
+        ];
+        if (lastImg) {
+          contentParts.push({ type: 'image_url', image_url: { url: lastImg.dataUrl } });
+        }
+        contentParts.push({ type: 'text', text: userInstruction });
+
+        const res = await fetch(workerUrl + '/ali/llm/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Relay-Token': state.settings.relayToken.trim(),
+            'X-Ali-Region': state.settings.aliRegion || 'cn',
+            'Authorization': 'Bearer ' + state.settings.dashscopeApiKey.trim()
+          },
+          body: JSON.stringify({
+            model: (state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL).trim(),
+            messages: [
+              { role: 'system', content: VISION_SYSTEM_PROMPT },
+              { role: 'user', content: contentParts }
+            ],
+            temperature: 0.6
+          })
+        });
+
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        if (!res.ok) {
+          const msg = (data && (data.message || (data.error && data.error.message) || data.error)) || text || ('HTTP ' + res.status);
+          throw new Error('Qwen-VLエラー (HTTP ' + res.status + '): ' + msg);
+        }
+        const msgContent = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        rawContent = Array.isArray(msgContent)
+          ? msgContent.map((p) => (typeof p === 'string' ? p : (p.text || ''))).join('\n')
+          : String(msgContent || '');
+      } else {
+        const parts = [
+          { inline_data: { mime_type: firstImg.mimeType, data: firstImg.base64 } }
+        ];
+        if (lastImg) {
+          parts.push({ inline_data: { mime_type: lastImg.mimeType, data: lastImg.base64 } });
+        }
+        parts.push({ text: VISION_SYSTEM_PROMPT + '\n\n' + userInstruction });
+
+        const res = await fetch(workerUrl + '/gemini/llm/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Relay-Token': state.settings.relayToken.trim(),
+            'Authorization': 'Bearer ' + state.settings.geminiApiKey.trim()
+          },
+          body: JSON.stringify({
+            model: (state.settings.geminiModel || DEFAULT_GEMINI_MODEL).trim(),
+            contents: [{ role: 'user', parts: parts }],
+            generationConfig: {
+              temperature: 0.6,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        if (!res.ok) {
+          const msg = (data && ((data.error && data.error.message) || data.message || data.error)) || text || ('HTTP ' + res.status);
+          throw new Error('Geminiエラー (HTTP ' + res.status + '): ' + msg);
+        }
+        const candParts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+        rawContent = Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
+      }
+
+      const suggestions = safeParseSuggestionJson(rawContent);
+      if (suggestions.length === 0) {
+        throw new Error('AIから有効な提案JSONを取得できませんでした');
+      }
+      state.studio.aiSuggestions = suggestions;
+      renderAiSuggestions();
+      showToast('モーション案を' + suggestions.length + '件生成しました（タップで反映）', 'ok');
+    } catch (e) {
+      showToast('AI提案エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '開始画像から3案を提案';
+    }
+  }
+
+  function renderAiSuggestions() {
+    const box = document.getElementById('aiSuggestResults');
+    if (!box) return;
+    box.innerHTML = '';
+    const typeLabels = {
+      subtle: { label: '自然・安定', cls: 'ai-type-subtle' },
+      expressive: { label: '演技・角度', cls: 'ai-type-expressive' },
+      cinematic: { label: 'カメラ演出', cls: 'ai-type-cinematic' }
+    };
+
+    state.studio.aiSuggestions.forEach((item) => {
+      const meta = typeLabels[item.type] || typeLabels.subtle;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ai-suggest-card';
+      card.innerHTML =
+        '<div class="ai-suggest-head">' +
+          '<span class="ai-suggest-title">' + escapeHtml(item.titleJa) + '</span>' +
+          '<span class="ai-type-badge ' + meta.cls + '">' + meta.label + '</span>' +
+        '</div>' +
+        (item.summaryJa ? '<div class="ai-suggest-summary">' + escapeHtml(item.summaryJa) + '</div>' : '') +
+        '<div class="ai-suggest-en">' + escapeHtml(item.promptEn) + '</div>';
+      card.addEventListener('click', () => {
+        const area = document.getElementById('promptInput');
+        area.value = item.promptEn;
+        state.studio.prompt = item.promptEn;
+        saveStudioDraft();
+        showToast('「' + item.titleJa + '」をプロンプト欄へ反映しました', 'ok');
+      });
+      box.appendChild(card);
+    });
+  }
+
+  /* ============================================================
+   * Studio UI & Dynamic Provider Parameters
+   * ============================================================ */
+  function setActiveSeg(containerId, value) {
     const container = document.getElementById(containerId);
     if (!container) return;
     const strVal = String(value);
-    container.querySelectorAll('.pill-btn').forEach((btn) => {
+    container.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.val === strVal);
     });
   }
@@ -2268,6 +3038,128 @@ body {
     btn.classList.toggle('on', Boolean(isOn));
     btn.textContent = isOn ? 'ON' : 'OFF';
     btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+  }
+
+  function renderProviderDynamicControls() {
+    const isFal = state.studio.provider === 'fal';
+    const modelBox = document.getElementById('modelPills');
+    const durBox = document.getElementById('durationPills');
+    const resGroup = document.getElementById('resolutionFieldGroup');
+    const ratioGroup = document.getElementById('ratioFieldGroup');
+    const audioRow = document.getElementById('audioToggleRow');
+    const audioNote = document.getElementById('audioToggleNote');
+    const extendRow = document.getElementById('promptExtendToggleRow');
+    const lastNote = document.getElementById('lastFrameUnsupportedNote');
+    const badge = document.getElementById('paramProviderBadge');
+
+    if (isFal) {
+      if (!FAL_MODELS[state.studio.model]) state.studio.model = 'fal_kling3';
+      const falModel = FAL_MODELS[state.studio.model];
+      badge.textContent = 'fal.ai / ' + falModel.shortLabel;
+
+      modelBox.className = 'seg-group seg-3';
+      modelBox.innerHTML = '';
+      FAL_MODEL_LIST.forEach((m) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg-btn' + (state.studio.model === m.id ? ' active' : '');
+        b.dataset.val = m.id;
+        b.textContent = m.shortLabel;
+        b.addEventListener('click', () => {
+          state.studio.model = m.id;
+          const allowed = getAllowedDurations('fal', m.id);
+          if (!allowed.includes(Number(state.studio.duration))) {
+            state.studio.duration = m.defaultDuration;
+          }
+          if (!m.supportsAudio) state.studio.audio = false;
+          saveStudioDraft();
+          renderProviderDynamicControls();
+          updateCostUI();
+          updateHeaderMeta();
+        });
+        modelBox.appendChild(b);
+      });
+
+      const durs = falModel.durations;
+      if (!durs.includes(Number(state.studio.duration))) {
+        state.studio.duration = falModel.defaultDuration;
+      }
+      durBox.className = 'seg-group ' + (durs.length === 2 ? 'seg-2' : 'seg-3');
+      durBox.innerHTML = '';
+      durs.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg-btn' + (Number(state.studio.duration) === d ? ' active' : '');
+        b.dataset.val = String(d);
+        b.textContent = d + 's';
+        b.addEventListener('click', () => {
+          state.studio.duration = d;
+          setActiveSeg('durationPills', d);
+          saveStudioDraft();
+          updateCostUI();
+        });
+        durBox.appendChild(b);
+      });
+
+      resGroup.style.display = 'none';
+      ratioGroup.style.display = falModel.supportsRatio ? 'block' : 'none';
+      audioRow.style.display = falModel.supportsAudio ? 'flex' : 'none';
+      audioNote.textContent = falModel.audioNote;
+      extendRow.style.display = 'none';
+      lastNote.style.display = falModel.supportsLastFrame ? 'none' : 'block';
+    } else {
+      if (state.studio.model !== 'wan3.0-video' && state.studio.model !== 'wan3.0-video-prime') {
+        state.studio.model = 'wan3.0-video';
+      }
+      badge.textContent = 'Alibaba Wan 3.0';
+
+      modelBox.className = 'seg-group seg-2';
+      modelBox.innerHTML = '';
+      ALIBABA_MODELS.forEach((m) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg-btn' + (state.studio.model === m.id ? ' active' : '');
+        b.dataset.val = m.id;
+        b.textContent = m.shortLabel;
+        b.addEventListener('click', () => {
+          state.studio.model = m.id;
+          setActiveSeg('modelPills', m.id);
+          saveStudioDraft();
+        });
+        modelBox.appendChild(b);
+      });
+
+      const durs = [5, 8, 10];
+      if (!durs.includes(Number(state.studio.duration))) {
+        state.studio.duration = 5;
+      }
+      durBox.className = 'seg-group seg-3';
+      durBox.innerHTML = '';
+      durs.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg-btn' + (Number(state.studio.duration) === d ? ' active' : '');
+        b.dataset.val = String(d);
+        b.textContent = d + 's';
+        b.addEventListener('click', () => {
+          state.studio.duration = d;
+          setActiveSeg('durationPills', d);
+          saveStudioDraft();
+          updateCostUI();
+        });
+        durBox.appendChild(b);
+      });
+
+      resGroup.style.display = 'block';
+      ratioGroup.style.display = 'block';
+      audioRow.style.display = 'flex';
+      audioNote.textContent = '音声有無による秒単価の変動なし';
+      extendRow.style.display = 'flex';
+      lastNote.style.display = 'none';
+    }
+
+    updateToggleBtn('audioToggleBtn', state.studio.audio);
+    updateToggleBtn('promptExtendToggleBtn', state.studio.promptExtend);
   }
 
   function renderStudioFrame(slot) {
@@ -2375,14 +3267,18 @@ body {
   }
 
   function updateCostUI() {
-    const provider = PROVIDERS.alibaba;
+    const provider = PROVIDERS[state.studio.provider] || PROVIDERS.alibaba;
     const jpy = provider.estimateCostJpy(state.studio, state.settings.fxRate);
     const usd = provider.estimateCostUsd(state.studio);
-    const unit = provider.usdPerSec[state.studio.resolution] || 0.041;
+    const unit = provider.getUnitUsd(state.studio);
     const btn = document.getElementById('generateBtn');
     const sub = document.getElementById('costSubline');
+    const specLabel = state.studio.provider === 'fal'
+      ? (getModelDisplayName('fal', state.studio.model) + '・' + state.studio.duration + '秒')
+      : (state.studio.resolution + '・' + state.studio.duration + '秒');
+
     if (btn) {
-      btn.textContent = '動画生成を開始（概算 約' + jpy + '円 / ' + state.studio.resolution + '・' + state.studio.duration + '秒）';
+      btn.textContent = '動画生成を開始（概算 約' + jpy + '円 / ' + specLabel + '）';
     }
     if (sub) {
       sub.textContent = '概算単価: $' + unit.toFixed(3) + '/秒 × ' + state.studio.duration + '秒 (約$' + usd.toFixed(3) + ') × ' + state.settings.fxRate + '円/USD';
@@ -2401,7 +3297,7 @@ body {
     tags.forEach((tag) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'pill-btn pill-btn-chip' + (state.studio.projectTag === tag ? ' active' : '');
+      btn.className = 'chip-btn' + (state.studio.projectTag === tag ? ' active' : '');
       btn.textContent = '#' + tag;
       btn.addEventListener('click', () => {
         state.studio.projectTag = tag;
@@ -2428,7 +3324,7 @@ body {
     MOTION_CHIPS.camera.forEach((chip) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'pill-btn pill-btn-chip';
+      b.className = 'chip-btn';
       b.textContent = chip;
       b.addEventListener('click', () => appendChip(chip));
       camBox.appendChild(b);
@@ -2439,7 +3335,7 @@ body {
     MOTION_CHIPS.action.forEach((chip) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'pill-btn pill-btn-chip';
+      b.className = 'chip-btn';
       b.textContent = chip;
       b.addEventListener('click', () => appendChip(chip));
       actBox.appendChild(b);
@@ -2447,18 +3343,18 @@ body {
   }
 
   function syncStudioControls() {
-    setActivePill('modelPills', state.studio.model);
-    setActivePill('resolutionPills', state.studio.resolution);
-    setActivePill('durationPills', state.studio.duration);
-    setActivePill('ratioPills', state.studio.ratio);
-    updateToggleBtn('audioToggleBtn', state.studio.audio);
-    updateToggleBtn('promptExtendToggleBtn', state.studio.promptExtend);
+    setActiveSeg('providerPills', state.studio.provider);
+    setActiveSeg('resolutionPills', state.studio.resolution);
+    setActiveSeg('ratioPills', state.studio.ratio);
+    setActiveSeg('aiVisionPills', state.studio.aiVisionProvider);
+    renderProviderDynamicControls();
     document.getElementById('promptInput').value = state.studio.prompt;
     document.getElementById('projectTagInput').value = state.studio.projectTag;
     renderStudioFrame('first');
     renderStudioFrame('last');
     renderProjectTagPills();
     updateCostUI();
+    updateHeaderMeta();
   }
 
   /* ============================================================
@@ -2475,8 +3371,19 @@ body {
       showToast('開始画像（First Frame）を選択してください', 'warn');
       return;
     }
-    if (!state.settings.workerUrl || !state.settings.relayToken.trim() || !state.settings.dashscopeApiKey.trim()) {
-      showToast('Settingsタブで Worker URL / Relay Token / DashScope API Key を設定してください', 'warn');
+    if (!state.settings.workerUrl || !state.settings.relayToken.trim()) {
+      showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
+      switchTab('settings');
+      return;
+    }
+    const isFal = state.studio.provider === 'fal';
+    if (!isFal && !state.settings.dashscopeApiKey.trim()) {
+      showToast('Settingsタブで DashScope API Key を設定してください', 'warn');
+      switchTab('settings');
+      return;
+    }
+    if (isFal && !state.settings.falApiKey.trim()) {
+      showToast('Settingsタブで fal.ai API Key を設定してください', 'warn');
       switchTab('settings');
       return;
     }
@@ -2486,7 +3393,7 @@ body {
       return;
     }
 
-    const provider = PROVIDERS.alibaba;
+    const provider = PROVIDERS[state.studio.provider] || PROVIDERS.alibaba;
     const estJpy = provider.estimateCostJpy(state.studio, state.settings.fxRate);
     const estUsd = provider.estimateCostUsd(state.studio);
     const cleanTag = sanitizeTag(document.getElementById('projectTagInput').value);
@@ -2495,23 +3402,39 @@ body {
     state.studio.prompt = document.getElementById('promptInput').value.trim();
     saveStudioDraft();
 
+    const falModel = isFal ? (FAL_MODELS[state.studio.model] || FAL_MODELS.fal_kling3) : null;
+    const willUseLastFrame = Boolean(state.studio.lastFrame && state.studio.lastFrame.blob && (!isFal || falModel.supportsLastFrame));
+
     const rows = [
-      ['モデル', state.studio.model],
-      ['解像度', state.studio.resolution],
-      ['秒数', state.studio.duration + '秒'],
-      ['比率', state.studio.ratio],
-      ['終了フレーム', state.studio.lastFrame ? 'あり（2枚補間）' : 'なし'],
-      ['音声生成', state.studio.audio ? 'ON' : 'OFF'],
-      ['プロンプト自動拡張', state.studio.promptExtend ? 'ON（カット割り注意）' : 'OFF'],
-      ['プロジェクトタグ', '#' + cleanTag],
-      ['リージョン', state.settings.aliRegion === 'intl' ? 'intl（シンガポール）' : 'cn（中国北京）'],
-      ['概算コスト', '約' + estJpy + '円（約$' + estUsd.toFixed(3) + '）']
+      ['プロバイダ', provider.label],
+      ['モデル', getModelDisplayName(state.studio.provider, state.studio.model)]
     ];
+    if (!isFal) {
+      rows.push(['解像度', state.studio.resolution]);
+    }
+    rows.push(['秒数', state.studio.duration + '秒']);
+    if (!isFal || falModel.supportsRatio) {
+      let ratioText = state.studio.ratio;
+      if (isFal && state.studio.model === 'fal_kling3' && state.studio.ratio === 'adaptive') {
+        ratioText = 'adaptive → ' + resolveNearestKlingRatio(state.studio.firstFrame.width, state.studio.firstFrame.height);
+      }
+      rows.push(['比率', ratioText]);
+    }
+    rows.push(['終了フレーム', willUseLastFrame ? 'あり（2枚補間）' : (isFal && !falModel.supportsLastFrame ? '非対応' : 'なし')]);
+    if (!isFal || falModel.supportsAudio) {
+      rows.push(['音声生成', state.studio.audio ? 'ON' : 'OFF']);
+    }
+    if (!isFal) {
+      rows.push(['プロンプト自動拡張', state.studio.promptExtend ? 'ON（カット割り注意）' : 'OFF']);
+      rows.push(['リージョン', state.settings.aliRegion === 'intl' ? 'intl（シンガポール）' : 'cn（中国北京）']);
+    }
+    rows.push(['プロジェクトタグ', '#' + cleanTag]);
+    rows.push(['概算コスト', '約' + estJpy + '円（約$' + estUsd.toFixed(3) + '）']);
 
     const tableHtml = '<table class="confirm-table">' +
       rows.map((r) => '<tr><th>' + escapeHtml(r[0]) + '</th><td>' + escapeHtml(r[1]) + '</td></tr>').join('') +
       '</table>' +
-      '<div style="font-size:12px; color:var(--text-sub); word-break:break-word;">プロンプト: ' +
+      '<div style="font-size:0.74rem; color:var(--text-sub); word-break:break-word;">プロンプト: ' +
       escapeHtml(state.studio.prompt || '（未入力）') + '</div>';
 
     const ok = await openConfirmModal({
@@ -2531,33 +3454,40 @@ body {
   async function submitNewVideoJob(estJpy) {
     const genBtn = document.getElementById('generateBtn');
     genBtn.disabled = true;
-    genBtn.innerHTML = '<span class="btn-mini-spinner"></span><span>画像を最適化して送信中...</span>';
+    genBtn.textContent = '⏳ 画像を最適化して送信中...';
 
     try {
+      const providerKey = state.studio.provider || 'alibaba';
+      const provider = PROVIDERS[providerKey] || PROVIDERS.alibaba;
+      const isFal = providerKey === 'fal';
+      const falModel = isFal ? (FAL_MODELS[state.studio.model] || FAL_MODELS.fal_kling3) : null;
+
       const firstOpt = await optimizeImageForI2V(state.studio.firstFrame.blob);
       let lastOpt = null;
-      if (state.studio.lastFrame && state.studio.lastFrame.blob) {
+      if (state.studio.lastFrame && state.studio.lastFrame.blob && (!isFal || falModel.supportsLastFrame)) {
         lastOpt = await optimizeImageForI2V(state.studio.lastFrame.blob);
       }
 
       const jobParams = {
-        provider: 'alibaba',
+        provider: providerKey,
         model: state.studio.model,
-        resolution: state.studio.resolution,
+        resolution: isFal ? 'auto' : state.studio.resolution,
         duration: Number(state.studio.duration),
         ratio: state.studio.ratio,
-        audio: Boolean(state.studio.audio),
-        promptExtend: Boolean(state.studio.promptExtend),
+        audio: (!isFal || falModel.supportsAudio) ? Boolean(state.studio.audio) : false,
+        promptExtend: !isFal ? Boolean(state.studio.promptExtend) : false,
         prompt: state.studio.prompt,
         projectTag: state.studio.projectTag,
         hasLastFrame: Boolean(lastOpt)
       };
 
-      const res = await PROVIDERS.alibaba.submit(
+      const res = await provider.submit(
         jobParams,
         {
           firstFrameDataUrl: firstOpt.dataUrl,
-          lastFrameDataUrl: lastOpt ? lastOpt.dataUrl : null
+          lastFrameDataUrl: lastOpt ? lastOpt.dataUrl : null,
+          firstWidth: firstOpt.width,
+          firstHeight: firstOpt.height
         },
         state.settings
       );
@@ -2567,6 +3497,8 @@ body {
       const jobRecord = {
         jobId: jobId,
         taskId: res.taskId,
+        statusUrl: res.statusUrl || '',
+        responseUrl: res.responseUrl || '',
         status: 'PENDING',
         createdAt: now,
         startedAt: now,
@@ -2584,7 +3516,6 @@ body {
         isContentFilter: false
       };
 
-      // Save input blobs in internal DB so "720P本番化" works even after reload
       try {
         await idbPut(openInternalDB, 'job_inputs', {
           jobId: jobId,
@@ -2666,10 +3597,10 @@ body {
     state.pollingInFlight.add(job.jobId);
 
     try {
-      const provider = PROVIDERS[job.params.provider] || PROVIDERS.alibaba;
-      const result = await provider.poll(job.taskId, state.settings);
+      const providerKey = (job.params && job.params.provider) || 'alibaba';
+      const provider = PROVIDERS[providerKey] || PROVIDERS.alibaba;
+      const result = await provider.poll(job, state.settings);
 
-      // Re-check if user stopped monitoring or deleted while in flight
       const liveJob = state.queue.find((j) => j.jobId === job.jobId);
       if (!liveJob || (liveJob.status !== 'PENDING' && liveJob.status !== 'RUNNING')) return;
 
@@ -2684,7 +3615,7 @@ body {
 
       if (result.status === 'FAILED') {
         const combined = String(result.code || '') + ' ' + String(result.message || '');
-        const isFilter = /DataInspectionFailed|DataInspection|content.?filter|inappropriate/i.test(combined);
+        const isFilter = /DataInspectionFailed|DataInspection|content.?filter|inappropriate|nsfw|safety/i.test(combined);
         liveJob.status = 'FAILED';
         liveJob.completedAt = Date.now();
         liveJob.errorCode = result.code || 'FAILED';
@@ -2726,9 +3657,9 @@ body {
             aspectRatio: aspectText,
             projectTag: liveJob.params.projectTag || 'default',
             orderIndex: sameTagCount + 1,
-            provider: liveJob.params.provider || 'alibaba',
+            provider: providerKey,
             model: liveJob.params.model,
-            resolution: liveJob.params.resolution,
+            resolution: liveJob.params.resolution || 'auto',
             prompt: liveJob.params.prompt || '',
             promptExtend: Boolean(liveJob.params.promptExtend),
             estimatedCostJpy: Number(liveJob.estimatedCostJpy) || 0,
@@ -2799,6 +3730,7 @@ body {
       const card = document.createElement('article');
       card.className = 'job-card';
 
+      const providerKey = (job.params && job.params.provider) || 'alibaba';
       const clip = job.clipId ? clipMap.get(job.clipId) : null;
       let thumbSrc = '';
       if (clip && clip.posterBlob) {
@@ -2809,11 +3741,11 @@ body {
 
       let statusBadgeHtml = '';
       if (job.status === 'PENDING') {
-        statusBadgeHtml = '<span class="status-badge status-running"><span class="btn-mini-spinner"></span>待機中</span>';
+        statusBadgeHtml = '<span class="status-badge status-running">⏳ 待機中</span>';
       } else if (job.status === 'RUNNING') {
-        statusBadgeHtml = '<span class="status-badge status-running"><span class="btn-mini-spinner"></span>生成中</span>';
+        statusBadgeHtml = '<span class="status-badge status-running">⏳ 生成中</span>';
       } else if (job.status === 'DOWNLOADING') {
-        statusBadgeHtml = '<span class="status-badge status-running"><span class="btn-mini-spinner"></span>MP4取得中</span>';
+        statusBadgeHtml = '<span class="status-badge status-running">⏳ MP4取得中</span>';
       } else if (job.status === 'SUCCEEDED') {
         statusBadgeHtml = '<span class="status-badge status-succeeded">完了</span>';
       } else if (job.status === 'STOPPED') {
@@ -2829,7 +3761,7 @@ body {
       const sizeInfo = job.status === 'SUCCEEDED'
         ? ((job.actualWidth && job.actualHeight ? (job.actualWidth + '×' + job.actualHeight + ' / ') : '') +
            (job.actualDuration || job.params.duration) + 's / ' + formatBytesMB(job.fileSizeBytes))
-        : (job.params.resolution + ' / ' + job.params.duration + 's / ' + job.params.ratio);
+        : ((providerKey === 'alibaba' ? (job.params.resolution + ' / ') : '') + job.params.duration + 's / ' + job.params.ratio);
 
       const thumbHtml = thumbSrc
         ? '<img class="job-thumb" src="' + escapeHtml(thumbSrc) + '" alt="サムネイル">'
@@ -2845,6 +3777,9 @@ body {
           filterNote + '</div>';
       }
 
+      const modelLabel = getModelDisplayName(providerKey, job.params.model);
+      const provTag = providerKey === 'fal' ? '[fal.ai] ' : '[Wan3] ';
+
       card.innerHTML =
         '<div class="job-top">' +
           thumbHtml +
@@ -2853,7 +3788,7 @@ body {
               statusBadgeHtml +
               '<span class="elapsed-badge" data-elapsed-job="' + escapeHtml(job.jobId) + '">' + formatElapsed(elapsedMs) + '</span>' +
             '</div>' +
-            '<div class="job-meta-line">' + escapeHtml(job.params.model) + ' / ' + escapeHtml(sizeInfo) + '</div>' +
+            '<div class="job-meta-line">' + escapeHtml(provTag + modelLabel) + ' / ' + escapeHtml(sizeInfo) + '</div>' +
             '<div class="job-meta-line">#' + escapeHtml(job.params.projectTag || 'default') + ' / 概算 約' + escapeHtml(job.estimatedCostJpy) + '円' +
               (job.params.audio ? ' / 音声ON' : '') + '</div>' +
             '<div class="job-prompt-snippet">' + escapeHtml(job.params.prompt || '（プロンプトなし）') + '</div>' +
@@ -2893,7 +3828,7 @@ body {
         dlBtn.addEventListener('click', () => downloadClipById(job.clipId));
         actionsEl.appendChild(dlBtn);
 
-        if (job.params.resolution === '480P') {
+        if (providerKey === 'alibaba' && job.params.resolution === '480P') {
           const upBtn = document.createElement('button');
           upBtn.type = 'button';
           upBtn.className = 'btn btn-success btn-sm';
@@ -2947,7 +3882,7 @@ body {
   async function handleStopMonitoring(job) {
     const ok = await openConfirmModal({
       title: '監視を止めますか？',
-      message: 'このタスクのステータス確認を停止します。※Alibaba Cloudサーバー側の生成処理自体は停止されません。',
+      message: 'このタスクのステータス確認を停止します。※プロバイダサーバー側の生成処理自体は停止されません。',
       buttons: [
         { label: '監視を止める', value: true, cls: 'btn-warn' },
         { label: '続ける', value: false, cls: 'btn-ghost' }
@@ -3031,8 +3966,12 @@ body {
       renderStudioFrame('last');
     }
 
-    state.studio.model = job.params.model || 'wan3.0-video';
-    state.studio.resolution = overrideResolution || job.params.resolution || '480P';
+    const prov = (job.params && job.params.provider) === 'fal' ? 'fal' : 'alibaba';
+    state.studio.provider = prov;
+    state.studio.model = job.params.model || (prov === 'fal' ? 'fal_kling3' : 'wan3.0-video');
+    if (prov === 'alibaba') {
+      state.studio.resolution = overrideResolution || job.params.resolution || '480P';
+    }
     state.studio.duration = Number(job.params.duration) || 5;
     state.studio.ratio = job.params.ratio || 'adaptive';
     state.studio.audio = Boolean(job.params.audio);
@@ -3071,7 +4010,7 @@ body {
       saveStudioDraft();
       renderProjectTagPills();
       switchTab('studio');
-      showToast('最終フレームを次の開始画像にセットしました', 'ok');
+      showToast('最終フレームを次の開始画像にセットしました（別プロバイダへの切替も可）', 'ok');
     } catch (e) {
       showToast('最終フレームの読み込みに失敗しました', 'err');
     }
@@ -3131,8 +4070,9 @@ body {
 
     title.textContent = '#' + (clip.projectTag || 'default') + ' — クリップ再生';
     const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : clip.resolution;
+    const modelName = getModelDisplayName(clip.provider || 'alibaba', clip.model);
     meta.textContent = dims + ' / ' + clip.durationSec + 's / ' + formatBytesMB(clip.fileSizeBytes) +
-      ' / ' + clip.model + ' / 約' + (clip.estimatedCostJpy || 0) + '円';
+      ' / ' + modelName + ' / 約' + (clip.estimatedCostJpy || 0) + '円';
 
     const url = UrlPool.create('videoModal', clip.videoBlob);
     video.src = url;
@@ -3246,7 +4186,7 @@ body {
     tags.forEach((t) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'pill-btn pill-btn-chip' + (state.vaultTagFilter === t ? ' active' : '');
+      btn.className = 'chip-btn' + (state.vaultTagFilter === t ? ' active' : '');
       btn.textContent = t === 'ALL' ? 'すべて' : ('#' + t);
       btn.addEventListener('click', () => {
         state.vaultTagFilter = t;
@@ -3279,6 +4219,8 @@ body {
         : '<div class="job-thumb-placeholder">MP4</div>';
 
       const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : clip.resolution;
+      const modelLabel = getModelDisplayName(clip.provider || 'alibaba', clip.model);
+      const provLabel = clip.provider === 'fal' ? '[fal.ai] ' : '[Wan3] ';
 
       card.innerHTML =
         '<div class="job-top">' +
@@ -3290,7 +4232,7 @@ body {
             '</div>' +
             '<div class="job-meta-line">' + escapeHtml(dims) + ' / ' + escapeHtml(clip.durationSec) + 's / ' +
               formatBytesMB(clip.fileSizeBytes || (clip.videoBlob ? clip.videoBlob.size : 0)) + '</div>' +
-            '<div class="job-meta-line">' + escapeHtml(clip.model || 'wan3.0-video') + ' / 概算 約' + escapeHtml(clip.estimatedCostJpy || 0) + '円</div>' +
+            '<div class="job-meta-line">' + escapeHtml(provLabel + modelLabel) + ' / 概算 約' + escapeHtml(clip.estimatedCostJpy || 0) + '円</div>' +
             '<div class="job-prompt-snippet">' + escapeHtml(clip.prompt || '（プロンプトなし）') + '</div>' +
           '</div>' +
         '</div>' +
@@ -3487,15 +4429,30 @@ body {
    * Settings View: Health Check, Cost, Backup, Storage
    * ============================================================ */
   function updateHeaderMeta() {
-    const regionText = state.settings.aliRegion === 'intl' ? 'INTL' : 'CN';
-    document.getElementById('headerProviderMeta').textContent = 'Wan 3.0 / ' + regionText;
+    const el = document.getElementById('headerProviderMeta');
+    if (!el) return;
+    if (state.studio.provider === 'fal') {
+      el.textContent = 'fal.ai / ' + getModelDisplayName('fal', state.studio.model);
+    } else {
+      const regionText = state.settings.aliRegion === 'intl' ? 'INTL' : 'CN';
+      el.textContent = 'Wan 3.0 / ' + regionText;
+    }
   }
 
   function syncSettingsUI() {
     document.getElementById('settingWorkerUrl').value = state.settings.workerUrl || DEFAULT_WORKER_URL;
     document.getElementById('settingRelayToken').value = state.settings.relayToken || '';
     document.getElementById('settingApiKey').value = state.settings.dashscopeApiKey || '';
-    setActivePill('regionPills', state.settings.aliRegion || 'cn');
+    document.getElementById('settingQwenVlModel').value = state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL;
+    document.getElementById('settingFalApiKey').value = state.settings.falApiKey || '';
+    const eps = Object.assign({}, DEFAULT_FAL_ENDPOINTS, state.settings.falEndpoints || {});
+    document.getElementById('settingEpKling').value = eps.fal_kling3;
+    document.getElementById('settingEpMinimax').value = eps.fal_minimax;
+    document.getElementById('settingEpGrok').value = eps.fal_grok;
+    document.getElementById('settingGeminiApiKey').value = state.settings.geminiApiKey || '';
+    document.getElementById('settingGeminiModel').value = state.settings.geminiModel || DEFAULT_GEMINI_MODEL;
+
+    setActiveSeg('regionPills', state.settings.aliRegion || 'cn');
     document.getElementById('fxRateDisplay').textContent = state.settings.fxRate + '円';
     updateToggleBtn('exportSecretsToggleBtn', state.settings.exportIncludeSecrets);
     updateHeaderMeta();
@@ -3522,7 +4479,7 @@ body {
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>接続テスト中...</span>';
+    btn.textContent = '⏳ 接続テスト中...';
     box.className = 'health-result';
     box.textContent = '';
 
@@ -3540,9 +4497,10 @@ body {
       try { parsed = JSON.parse(text); } catch (e) {}
 
       if (res.ok) {
+        const phaseInfo = parsed && parsed.phase ? (' [phase: ' + parsed.phase + ']') : '';
         box.className = 'health-result show ok';
-        box.textContent = '接続成功 (HTTP ' + res.status + ')\n' + (parsed ? JSON.stringify(parsed, null, 2) : text);
-        showToast('Worker接続テスト成功', 'ok');
+        box.textContent = '接続成功 (HTTP ' + res.status + ')' + phaseInfo + '\n' + (parsed ? JSON.stringify(parsed, null, 2) : text);
+        showToast('Worker接続テスト成功' + phaseInfo, 'ok');
       } else if (res.status === 401 || res.status === 403) {
         box.className = 'health-result show err';
         box.textContent = '認証エラー (HTTP ' + res.status + '): X-Relay-Token が一致しません。\nレスポンス: ' + text.slice(0, 200);
@@ -3554,7 +4512,7 @@ body {
       }
     } catch (e) {
       box.className = 'health-result show err';
-      box.textContent = 'ネットワークまたはCORSエラーが発生しました。\nURL・通信環境・WorkerのCORS許可設定（Access-Control-Allow-Origin）をご確認ください。\n詳細: ' + (e.message || String(e));
+      box.textContent = 'ネットワークまたはCORSエラーが発生しました。\nURL・通信環境・WorkerのCORS許可設定をご確認ください。\n詳細: ' + (e.message || String(e));
       showToast('Workerへ接続できませんでした', 'err');
     } finally {
       btn.disabled = false;
@@ -3567,17 +4525,22 @@ body {
     const settingsCopy = {
       workerUrl: state.settings.workerUrl,
       aliRegion: state.settings.aliRegion,
+      qwenVlModel: state.settings.qwenVlModel,
+      falEndpoints: state.settings.falEndpoints,
+      geminiModel: state.settings.geminiModel,
       fxRate: state.settings.fxRate,
       exportIncludeSecrets: false
     };
     if (includeSecrets) {
       settingsCopy.relayToken = state.settings.relayToken;
       settingsCopy.dashscopeApiKey = state.settings.dashscopeApiKey;
+      settingsCopy.falApiKey = state.settings.falApiKey;
+      settingsCopy.geminiApiKey = state.settings.geminiApiKey;
     }
 
     const payload = {
       app: 'MotionFlow',
-      schemaVersion: 1,
+      schemaVersion: 2,
       exportedAt: new Date().toISOString(),
       includesSecrets: includeSecrets,
       settings: settingsCopy,
@@ -3609,11 +4572,19 @@ body {
       }
 
       if (data.settings && typeof data.settings === 'object') {
-        if (typeof data.settings.workerUrl === 'string') state.settings.workerUrl = data.settings.workerUrl;
-        if (data.settings.aliRegion === 'cn' || data.settings.aliRegion === 'intl') state.settings.aliRegion = data.settings.aliRegion;
-        if (Number(data.settings.fxRate) >= 50 && Number(data.settings.fxRate) <= 400) state.settings.fxRate = Math.round(Number(data.settings.fxRate));
-        if (typeof data.settings.relayToken === 'string' && data.settings.relayToken) state.settings.relayToken = data.settings.relayToken;
-        if (typeof data.settings.dashscopeApiKey === 'string' && data.settings.dashscopeApiKey) state.settings.dashscopeApiKey = data.settings.dashscopeApiKey;
+        const s = data.settings;
+        if (typeof s.workerUrl === 'string') state.settings.workerUrl = s.workerUrl;
+        if (s.aliRegion === 'cn' || s.aliRegion === 'intl') state.settings.aliRegion = s.aliRegion;
+        if (typeof s.qwenVlModel === 'string' && s.qwenVlModel.trim()) state.settings.qwenVlModel = s.qwenVlModel.trim();
+        if (typeof s.geminiModel === 'string' && s.geminiModel.trim()) state.settings.geminiModel = s.geminiModel.trim();
+        if (s.falEndpoints && typeof s.falEndpoints === 'object') {
+          state.settings.falEndpoints = Object.assign({}, DEFAULT_FAL_ENDPOINTS, s.falEndpoints);
+        }
+        if (Number(s.fxRate) >= 50 && Number(s.fxRate) <= 400) state.settings.fxRate = Math.round(Number(s.fxRate));
+        if (typeof s.relayToken === 'string' && s.relayToken) state.settings.relayToken = s.relayToken;
+        if (typeof s.dashscopeApiKey === 'string' && s.dashscopeApiKey) state.settings.dashscopeApiKey = s.dashscopeApiKey;
+        if (typeof s.falApiKey === 'string' && s.falApiKey) state.settings.falApiKey = s.falApiKey;
+        if (typeof s.geminiApiKey === 'string' && s.geminiApiKey) state.settings.geminiApiKey = s.geminiApiKey;
         saveSettings();
       }
       if (Array.isArray(data.vaultPrompts)) {
@@ -3691,11 +4662,11 @@ body {
     });
   }
 
-  function bindPillGroup(containerId, onSelect) {
+  function bindSegGroup(containerId, onSelect) {
     const container = document.getElementById(containerId);
-    container.querySelectorAll('.pill-btn').forEach((btn) => {
+    container.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setActivePill(containerId, btn.dataset.val);
+        setActiveSeg(containerId, btn.dataset.val);
         onSelect(btn.dataset.val);
       });
     });
@@ -3751,22 +4722,29 @@ body {
       renderStudioFrame('last');
     });
 
-    // Studio Params
-    bindPillGroup('modelPills', (val) => {
-      state.studio.model = val;
+    // Studio Provider & Params
+    bindSegGroup('providerPills', (val) => {
+      state.studio.provider = val;
+      if (val === 'fal') {
+        if (!FAL_MODELS[state.studio.model]) state.studio.model = 'fal_kling3';
+      } else {
+        if (state.studio.model !== 'wan3.0-video' && state.studio.model !== 'wan3.0-video-prime') {
+          state.studio.model = 'wan3.0-video';
+        }
+      }
+      renderProviderDynamicControls();
       saveStudioDraft();
+      updateCostUI();
+      updateHeaderMeta();
     });
-    bindPillGroup('resolutionPills', (val) => {
+
+    bindSegGroup('resolutionPills', (val) => {
       state.studio.resolution = val;
       saveStudioDraft();
       updateCostUI();
     });
-    bindPillGroup('durationPills', (val) => {
-      state.studio.duration = Number(val);
-      saveStudioDraft();
-      updateCostUI();
-    });
-    bindPillGroup('ratioPills', (val) => {
+
+    bindSegGroup('ratioPills', (val) => {
       state.studio.ratio = val;
       saveStudioDraft();
     });
@@ -3775,12 +4753,21 @@ body {
       state.studio.audio = !state.studio.audio;
       updateToggleBtn('audioToggleBtn', state.studio.audio);
       saveStudioDraft();
+      updateCostUI();
     });
     document.getElementById('promptExtendToggleBtn').addEventListener('click', () => {
       state.studio.promptExtend = !state.studio.promptExtend;
       updateToggleBtn('promptExtendToggleBtn', state.studio.promptExtend);
       saveStudioDraft();
     });
+
+    // AI Motion Suggestion Accordion
+    bindAccordion('aiSuggestAccBtn', 'aiSuggestAccBody', 'aiSuggestAccChevron');
+    bindSegGroup('aiVisionPills', (val) => {
+      state.studio.aiVisionProvider = val;
+      saveStudioDraft();
+    });
+    document.getElementById('aiSuggestRunBtn').addEventListener('click', runAiMotionSuggestion);
 
     // Studio Prompt & Chips
     document.getElementById('promptInput').addEventListener('input', (ev) => {
@@ -3853,9 +4840,48 @@ body {
       state.settings.dashscopeApiKey = ev.target.value;
       saveSettings();
     });
+    document.getElementById('settingQwenVlModel').addEventListener('input', (ev) => {
+      state.settings.qwenVlModel = ev.target.value;
+      saveSettings();
+    });
+    document.getElementById('settingFalApiKey').addEventListener('input', (ev) => {
+      state.settings.falApiKey = ev.target.value;
+      saveSettings();
+    });
+    document.getElementById('settingEpKling').addEventListener('input', (ev) => {
+      state.settings.falEndpoints.fal_kling3 = ev.target.value;
+      saveSettings();
+    });
+    document.getElementById('settingEpMinimax').addEventListener('input', (ev) => {
+      state.settings.falEndpoints.fal_minimax = ev.target.value;
+      saveSettings();
+    });
+    document.getElementById('settingEpGrok').addEventListener('input', (ev) => {
+      state.settings.falEndpoints.fal_grok = ev.target.value;
+      saveSettings();
+    });
+    document.getElementById('resetFalEndpointsBtn').addEventListener('click', () => {
+      state.settings.falEndpoints = Object.assign({}, DEFAULT_FAL_ENDPOINTS);
+      saveSettings();
+      syncSettingsUI();
+      showToast('fal.aiエンドポイントを初期値に戻しました', 'ok');
+    });
+    document.getElementById('settingGeminiApiKey').addEventListener('input', (ev) => {
+      state.settings.geminiApiKey = ev.target.value;
+      saveSettings();
+    });
+    document.getElementById('settingGeminiModel').addEventListener('input', (ev) => {
+      state.settings.geminiModel = ev.target.value;
+      saveSettings();
+    });
+
+    bindAccordion('falEndpointsAccBtn', 'falEndpointsAccBody', 'falEndpointsAccChevron');
+    bindAccordion('geminiSettingsAccBtn', 'geminiSettingsAccBody', 'geminiSettingsAccChevron');
     bindPasswordToggle('settingRelayToken', 'toggleRelayTokenBtn');
     bindPasswordToggle('settingApiKey', 'toggleApiKeyBtn');
-    bindPillGroup('regionPills', (val) => {
+    bindPasswordToggle('settingFalApiKey', 'toggleFalApiKeyBtn');
+    bindPasswordToggle('settingGeminiApiKey', 'toggleGeminiApiKeyBtn');
+    bindSegGroup('regionPills', (val) => {
       state.settings.aliRegion = val;
       saveSettings();
     });
@@ -3961,7 +4987,7 @@ body {
     syncStudioControls();
     updateQueueBadge();
 
-    // Recover any job stuck in DOWNLOADING across page reload back to RUNNING so it re-polls & downloads cleanly
+    // Recover any job stuck in DOWNLOADING across page reload back to RUNNING
     let recovered = false;
     state.queue.forEach((j) => {
       if (j.status === 'DOWNLOADING') {
