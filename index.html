@@ -1012,8 +1012,9 @@ body {
 #partModal { z-index: 200; }
 #decomposeModal { z-index: 250; }
 #partPickerModal { z-index: 260; }
-#confirmModal { z-index: 300; }
 #videoModal { z-index: 400; }
+#filmstripModal { z-index: 420; }
+#confirmModal { z-index: 450; }
 
 .modal-panel {
   width: 100%;
@@ -1523,6 +1524,184 @@ body {
 .prompt-vault-head .prompt-vault-title {
   margin-bottom: 0;
 }
+
+/* Unified Studio Accordion Header & Summary */
+.studio-acc-trigger {
+  width: 100%;
+  min-height: 34px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.studio-acc-trigger:active {
+  opacity: 0.72;
+}
+.studio-acc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.studio-acc-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.studio-acc-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.studio-acc-summary {
+  font-size: 0.69rem;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+/* Vault 5-Chip Single-Row Filter (Never Wraps Even at 360px) */
+.chip-group-5-nowrap {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: 100%;
+}
+.chip-group-5-nowrap .chip-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+  padding: 6px 2px;
+  font-size: clamp(10px, 2.7vw, 12px);
+  line-height: 1.2;
+}
+
+/* Settings Compact Save Button */
+.input-with-btn .btn-compact-save,
+.btn-compact-save {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.settings-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.settings-inline-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Gallery 0.5s Filmstrip Modal */
+.filmstrip-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.74rem;
+  color: var(--text-sub);
+}
+.filmstrip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+.filmstrip-item {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg-input);
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+.filmstrip-item.selected {
+  border-color: var(--accent);
+}
+.filmstrip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.filmstrip-tc-badge {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  background: rgba(11, 14, 20, 0.82);
+  color: #f3f6fb;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.filmstrip-preview-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.filmstrip-preview-box {
+  position: relative;
+  width: 100%;
+  min-height: 140px;
+  max-height: 240px;
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.filmstrip-preview-box img {
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  display: block;
+}
+.filmstrip-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+}
 </style>
 </head>
 <body>
@@ -1531,151 +1710,166 @@ body {
     <div class="brand">
       <div class="brand-mark">M</div>
       <span class="brand-title">MotionFlow</span>
-      <span class="brand-badge">Phase 4.5</span>
     </div>
     <div class="header-meta" id="headerProviderMeta">Wan 3.0 / CN</div>
   </header>
 
   <!-- ==================== TAB 1: STUDIO ==================== -->
   <main id="viewStudio" class="tab-view active">
-    <!-- Input Mode Switcher (Exclusive: First/Last vs Multi-Ref Wan 3.0) -->
-    <section class="card" style="padding:8px 10px;">
-      <div class="seg-group seg-2" id="inputModePills">
-        <button type="button" class="seg-btn active" data-val="first_last">首尾フレーム (I2V)</button>
-        <button type="button" class="seg-btn" data-val="multi_ref">マルチ参照 (Wan 3.0)</button>
-      </div>
-    </section>
-
-    <!-- Multi-Reference Images (Wan 3.0 Exclusive, 1-4 images) -->
-    <section class="card" id="multiRefCard" style="display:none;">
-      <div class="card-head">
-        <h2 class="card-title">1. マルチ参照画像（Wan 3.0・1〜4枚）</h2>
-        <span class="card-sub" id="multiRefCountSub">0 / 4枚</span>
-      </div>
-      <div class="ref-grid-2x2" id="multiRefGrid"></div>
-      <div class="muted-note">※プロンプト内で Image 1〜Image 4 と指定してキャラ・背景を組み合わせます（自動6MB最適化）</div>
-      <input type="file" accept="image/*" id="refFileInput" class="hidden-file-input">
-    </section>
-
-    <!-- First Frame -->
-    <section class="card" id="firstFrameCard">
-      <div class="card-head">
-        <h2 class="card-title">1. 開始画像（First Frame）</h2>
-        <span class="card-sub">必須</span>
-      </div>
-      <div class="frame-preview-box" id="firstFrameBox">
-        <div class="frame-empty" id="firstFrameEmpty">開始画像を選択または受信してください<br>送信時に長辺最大1280pxへ自動最適化されます</div>
-        <img id="firstFrameImg" class="frame-preview-img" alt="開始画像プレビュー" style="display:none;">
-        <span class="frame-badge" id="firstFrameBadge" style="display:none;"></span>
-      </div>
-      <div class="btn-grid-2">
-        <button type="button" class="btn" id="firstPickBtn">アルバム選択</button>
-        <button type="button" class="btn" id="firstPasteBtn">クリップボード貼付</button>
-        <button type="button" class="btn btn-primary" id="firstBridgeBtn">SceneFlow受信</button>
-        <button type="button" class="btn btn-ghost" id="firstClearBtn">クリア</button>
-      </div>
-      <input type="file" accept="image/*" id="firstFileInput" class="hidden-file-input">
-    </section>
-
-    <!-- Last Frame (Collapsible) -->
-    <section class="card" id="lastFrameCard">
-      <button type="button" class="accordion-trigger" id="lastFrameAccBtn" aria-expanded="false">
-        <span id="lastFrameAccLabel">2. 終了画像（Last Frame・任意）</span>
-        <span class="accordion-chevron" id="lastFrameAccChevron">開く ▼</span>
+    <!-- 1. Input Images & References (Accordion, Default Open) -->
+    <section class="card">
+      <button type="button" class="studio-acc-trigger" id="studioInputAccBtn" aria-expanded="true">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">1. 入力画像・参照画像</span>
+          </div>
+          <span class="studio-acc-summary" id="studioInputAccSummary">開始画像未設定</span>
+        </div>
+        <span class="accordion-chevron" id="studioInputAccChevron">閉じる ▲</span>
       </button>
-      <div id="lastFrameUnsupportedNote" class="muted-note" style="display:none;">※Grok 1.5は終了フレーム非対応（開始画像のみで生成されます）</div>
-      <div class="accordion-body" id="lastFrameAccBody">
-        <div class="frame-preview-box" id="lastFrameBox">
-          <div class="frame-empty" id="lastFrameEmpty">2枚目を設定すると開始〜終了の間を自然補間します</div>
-          <img id="lastFrameImg" class="frame-preview-img" alt="終了画像プレビュー" style="display:none;">
-          <span class="frame-badge" id="lastFrameBadge" style="display:none;"></span>
+      <div class="accordion-body open" id="studioInputAccBody">
+        <div class="seg-group seg-2" id="inputModePills" style="margin-bottom:6px;">
+          <button type="button" class="seg-btn active" data-val="first_last">通常I2V / 開始＋終了補間</button>
+          <button type="button" class="seg-btn" data-val="multi_ref">マルチ参照 (Wan 3.0)</button>
         </div>
-        <div class="btn-grid-2">
-          <button type="button" class="btn" id="lastPickBtn">アルバム選択</button>
-          <button type="button" class="btn" id="lastPasteBtn">クリップボード貼付</button>
+        <div class="muted-note" style="margin-bottom:8px;">1枚で通常I2V、終了画像を追加すると開始→終了を補間。別角度の一貫性・背景合成は「マルチ参照」を選択</div>
+
+        <!-- Multi-Reference Images (Wan 3.0 Exclusive, 1-4 images) -->
+        <div id="multiRefCard" style="display:none;">
+          <div class="card-head" style="margin-bottom:6px;">
+            <span class="card-title" style="font-size:0.78rem;">マルチ参照画像（Wan 3.0・1〜4枚）</span>
+            <span class="card-sub" id="multiRefCountSub">0 / 4枚</span>
+          </div>
+          <div class="ref-grid-2x2" id="multiRefGrid"></div>
+          <div class="muted-note">※複数角度やキャラ＋背景画像をセットすると「✨ AI演出」「AIモーション提案」が自動解析して Image 1〜4 を組み合わせます（自動6MB最適化）</div>
+          <input type="file" accept="image/*" id="refFileInput" class="hidden-file-input">
         </div>
-        <div style="margin-top:6px;">
-          <button type="button" class="btn btn-ghost btn-block" id="lastClearBtn">終了画像をクリア</button>
+
+        <!-- First Frame -->
+        <div id="firstFrameCard">
+          <div class="card-head" style="margin-bottom:6px;">
+            <span class="card-title" style="font-size:0.78rem;">開始画像（First Frame）</span>
+            <span class="card-sub">必須</span>
+          </div>
+          <div class="frame-preview-box" id="firstFrameBox">
+            <div class="frame-empty" id="firstFrameEmpty">開始画像を選択または受信してください<br>送信時に長辺最大1280pxへ自動最適化されます</div>
+            <img id="firstFrameImg" class="frame-preview-img" alt="開始画像プレビュー" style="display:none;">
+            <span class="frame-badge" id="firstFrameBadge" style="display:none;"></span>
+          </div>
+          <div class="btn-grid-2">
+            <button type="button" class="btn" id="firstPickBtn">アルバム選択</button>
+            <button type="button" class="btn" id="firstPasteBtn">クリップボード貼付</button>
+            <button type="button" class="btn btn-primary" id="firstBridgeBtn">SceneFlow受信</button>
+            <button type="button" class="btn btn-ghost" id="firstClearBtn">クリア</button>
+          </div>
+          <input type="file" accept="image/*" id="firstFileInput" class="hidden-file-input">
         </div>
-        <input type="file" accept="image/*" id="lastFileInput" class="hidden-file-input">
+
+        <!-- Last Frame (Optional Interpolation Sub-Accordion) -->
+        <div id="lastFrameCard" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <button type="button" class="accordion-trigger" id="lastFrameAccBtn" aria-expanded="false">
+            <span id="lastFrameAccLabel">開始＋終了フレーム補間（終了画像・任意）</span>
+            <span class="accordion-chevron" id="lastFrameAccChevron">開く ▼</span>
+          </button>
+          <div id="lastFrameUnsupportedNote" class="muted-note" style="display:none;">※Grok 1.5は終了フレーム非対応（開始画像のみで生成されます）</div>
+          <div class="accordion-body" id="lastFrameAccBody">
+            <div class="frame-preview-box" id="lastFrameBox">
+              <div class="frame-empty" id="lastFrameEmpty">終了画像を設定すると開始画像から終了画像へ自然補間します</div>
+              <img id="lastFrameImg" class="frame-preview-img" alt="終了画像プレビュー" style="display:none;">
+              <span class="frame-badge" id="lastFrameBadge" style="display:none;"></span>
+            </div>
+            <div class="btn-grid-2">
+              <button type="button" class="btn" id="lastPickBtn">アルバム選択</button>
+              <button type="button" class="btn" id="lastPasteBtn">クリップボード貼付</button>
+            </div>
+            <div style="margin-top:6px;">
+              <button type="button" class="btn btn-ghost btn-block" id="lastClearBtn">終了画像をクリア</button>
+            </div>
+            <input type="file" accept="image/*" id="lastFileInput" class="hidden-file-input">
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Parameters -->
+    <!-- 2. Generation Parameters (Accordion, Default Closed) -->
     <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">3. 生成パラメータ</h2>
-        <span class="card-sub" id="paramProviderBadge">Alibaba Wan 3.0</span>
-      </div>
-
-      <div class="field-group">
-        <div class="field-label"><span>プロバイダ</span></div>
-        <div class="seg-group seg-2" id="providerPills">
-          <button type="button" class="seg-btn active" data-val="alibaba">Alibaba Wan 3.0</button>
-          <button type="button" class="seg-btn" data-val="fal">fal.ai</button>
+      <button type="button" class="studio-acc-trigger" id="studioParamsAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">2. 生成パラメータ</span>
+            <span class="card-sub" id="paramProviderBadge">Alibaba Wan 3.0</span>
+          </div>
+          <span class="studio-acc-summary" id="studioParamsAccSummary">Wan 3.0 / 480P / 5s / 音声OFF</span>
         </div>
-      </div>
-
-      <div class="field-group">
-        <div class="field-label"><span>モデル</span></div>
-        <div class="seg-group seg-2" id="modelPills"></div>
-      </div>
-
-      <div class="field-group" id="resolutionFieldGroup">
-        <div class="field-label"><span>解像度</span><span class="card-sub">480P下書き / 720P本番</span></div>
-        <div class="seg-group seg-3" id="resolutionPills">
-          <button type="button" class="seg-btn active" data-val="480P">480P</button>
-          <button type="button" class="seg-btn" data-val="720P">720P</button>
-          <button type="button" class="seg-btn" data-val="1080P">1080P</button>
+        <span class="accordion-chevron" id="studioParamsAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="studioParamsAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>プロバイダ</span></div>
+          <div class="seg-group seg-2" id="providerPills">
+            <button type="button" class="seg-btn active" data-val="alibaba">Alibaba Wan 3.0</button>
+            <button type="button" class="seg-btn" data-val="fal">fal.ai</button>
+          </div>
         </div>
-      </div>
 
-      <div class="field-group">
-        <div class="field-label"><span>秒数</span></div>
-        <div class="seg-group seg-3" id="durationPills"></div>
-      </div>
-
-      <div class="field-group" id="ratioFieldGroup">
-        <div class="field-label"><span>アスペクト比率</span></div>
-        <div class="seg-group seg-5" id="ratioPills">
-          <button type="button" class="seg-btn active" data-val="adaptive">adaptive</button>
-          <button type="button" class="seg-btn" data-val="9:16">9:16</button>
-          <button type="button" class="seg-btn" data-val="16:9">16:9</button>
-          <button type="button" class="seg-btn" data-val="3:4">3:4</button>
-          <button type="button" class="seg-btn" data-val="1:1">1:1</button>
+        <div class="field-group">
+          <div class="field-label"><span>モデル</span></div>
+          <div class="seg-group seg-2" id="modelPills"></div>
         </div>
-      </div>
 
-      <div class="toggle-row" id="audioToggleRow">
-        <div class="toggle-text">
-          <div class="toggle-title">音声生成</div>
-          <div class="toggle-note" id="audioToggleNote">音声有無による秒単価の変動なし</div>
+        <div class="field-group" id="resolutionFieldGroup">
+          <div class="field-label"><span>解像度</span><span class="card-sub">480P下書き / 720P本番</span></div>
+          <div class="seg-group seg-3" id="resolutionPills">
+            <button type="button" class="seg-btn active" data-val="480P">480P</button>
+            <button type="button" class="seg-btn" data-val="720P">720P</button>
+            <button type="button" class="seg-btn" data-val="1080P">1080P</button>
+          </div>
         </div>
-        <button type="button" class="toggle-btn" id="audioToggleBtn" aria-pressed="false">OFF</button>
-      </div>
 
-      <div class="field-group" id="audioStyleFieldGroup" style="display:none; margin-top:4px;">
-        <div class="field-label"><span>音声スタイル（ノイズ・BGM対策）</span></div>
-        <div class="seg-group seg-3" id="audioStylePills">
-          <button type="button" class="seg-btn active" data-val="voice_ambient">声・息＋環境音</button>
-          <button type="button" class="seg-btn" data-val="ambient_only">環境音のみ</button>
-          <button type="button" class="seg-btn" data-val="auto_bgm">BGMあり</button>
+        <div class="field-group">
+          <div class="field-label"><span>秒数</span></div>
+          <div class="seg-group seg-3" id="durationPills"></div>
         </div>
-      </div>
 
-      <div class="toggle-row" id="promptExtendToggleRow">
-        <div class="toggle-text">
-          <div class="toggle-title">プロンプト自動拡張（OFF推奨）</div>
-          <div class="toggle-note">※ONにすると意図しないカット割りが入る場合があります</div>
+        <div class="field-group" id="ratioFieldGroup">
+          <div class="field-label"><span>アスペクト比率</span></div>
+          <div class="seg-group seg-5" id="ratioPills">
+            <button type="button" class="seg-btn active" data-val="adaptive">adaptive</button>
+            <button type="button" class="seg-btn" data-val="9:16">9:16</button>
+            <button type="button" class="seg-btn" data-val="16:9">16:9</button>
+            <button type="button" class="seg-btn" data-val="3:4">3:4</button>
+            <button type="button" class="seg-btn" data-val="1:1">1:1</button>
+          </div>
         </div>
-        <button type="button" class="toggle-btn" id="promptExtendToggleBtn" aria-pressed="false">OFF</button>
+
+        <div class="toggle-row" id="audioToggleRow">
+          <div class="toggle-text">
+            <div class="toggle-title">音声生成</div>
+            <div class="toggle-note" id="audioToggleNote">音声有無による秒単価の変動なし</div>
+          </div>
+          <button type="button" class="toggle-btn" id="audioToggleBtn" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="field-group" id="audioStyleFieldGroup" style="display:none; margin-top:4px;">
+          <div class="field-label"><span>音声スタイル（ノイズ・BGM対策）</span></div>
+          <div class="seg-group seg-3" id="audioStylePills">
+            <button type="button" class="seg-btn active" data-val="voice_ambient">声・息＋環境音</button>
+            <button type="button" class="seg-btn" data-val="ambient_only">環境音のみ</button>
+            <button type="button" class="seg-btn" data-val="auto_bgm">BGMあり</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- AI Motion Prompt Suggestion (Collapsible, Default Closed) -->
+    <!-- 3. AI Motion Prompt Suggestion (Accordion, Default Closed) -->
     <section class="card">
-      <button type="button" class="accordion-trigger" id="aiSuggestAccBtn" aria-expanded="false">
-        <span>✨ AIモーション提案（画像から3案生成）</span>
+      <button type="button" class="studio-acc-trigger" id="aiSuggestAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">3. ✨ AIモーション提案（画像から3案生成）</span>
+          </div>
+          <span class="studio-acc-summary" id="aiSuggestAccSummary">Qwen-VL / 未生成</span>
+        </div>
         <span class="accordion-chevron" id="aiSuggestAccChevron">開く ▼</span>
       </button>
       <div class="accordion-body" id="aiSuggestAccBody">
@@ -1694,90 +1888,103 @@ body {
       </div>
     </section>
 
-    <!-- Prompt & Motion Presets -->
+    <!-- 4. Motion Prompt & Presets (Accordion, Default Open) -->
     <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">4. モーションプロンプト</h2>
-        <span class="ai-type-badge ai-type-subtle" id="studioMotionStyleBadge">自然・安定</span>
-      </div>
-      <div class="seg-group seg-3" id="studioMotionStylePills" style="margin-bottom:7px;">
-        <button type="button" class="seg-btn active" data-val="subtle">自然・安定</button>
-        <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
-        <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
-      </div>
-      <div id="refQuickInsertBar" class="ref-quick-bar" style="display:none;"></div>
-      <div class="prompt-box-wrap" id="promptInputWrap">
-        <textarea id="promptInput" class="text-area" placeholder="日本語シナリオや動きのメモを書いて「✨ AI演出」でタイムライン英語演出へ自動変換できます"></textarea>
-      </div>
-      <div id="studioJaSection" style="display:none;">
-        <div class="vault-ja-head">
-          <span>🇯🇵 日本語訳</span>
-          <button type="button" class="btn btn-xs" id="studioJaRegenBtn">🔄 再生成</button>
-        </div>
-        <div class="prompt-box-wrap" id="studioJaWrap">
-          <textarea id="studioJaPreview" class="vault-text-box vault-ja-box" readonly placeholder="（英語プロンプトを入力後、右上の「再生成」で日本語訳を表示）"></textarea>
-        </div>
-      </div>
-      <div class="btn-grid-4" style="margin-top:6px;">
-        <button type="button" class="btn btn-purple btn-sm" id="promptTranslateBtn">✨ AI演出</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="promptUndoBtn" disabled>元に戻す</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="promptClearBtn">クリア</button>
-        <button type="button" class="btn btn-sm" id="promptSaveVaultBtn">Vault保存</button>
-      </div>
-
-      <!-- Phase 4: Duration-Synced Timeline Builder Accordion -->
-      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-        <button type="button" class="accordion-trigger" id="timelineAccBtn" aria-expanded="false">
-          <span id="timelineAccLabel">⏱ タイムライン組立（秒数連動・5s）</span>
-          <span class="accordion-chevron" id="timelineAccChevron">開く ▼</span>
-        </button>
-        <div class="accordion-body" id="timelineAccBody">
-          <div class="seg-group seg-4" id="tlPresetPills" style="margin-bottom:8px;">
-            <button type="button" class="seg-btn" data-val="2_even">2分割</button>
-            <button type="button" class="seg-btn" data-val="3_even">3分割均等</button>
-            <button type="button" class="seg-btn active" data-val="3_slow_start">溜め長め</button>
-            <button type="button" class="seg-btn" data-val="3_long_end">終盤長め</button>
+      <button type="button" class="studio-acc-trigger" id="studioPromptAccBtn" aria-expanded="true">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">4. モーションプロンプト</span>
+            <span class="ai-type-badge ai-type-subtle" id="studioMotionStyleBadge">自然・安定</span>
           </div>
+          <span class="studio-acc-summary" id="studioPromptAccSummary">自然・安定 / 未入力</span>
+        </div>
+        <span class="accordion-chevron" id="studioPromptAccChevron">閉じる ▲</span>
+      </button>
+      <div class="accordion-body open" id="studioPromptAccBody">
+        <div class="seg-group seg-3" id="studioMotionStylePills" style="margin-bottom:7px;">
+          <button type="button" class="seg-btn active" data-val="subtle">自然・安定</button>
+          <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
+          <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
+        </div>
+        <div id="refQuickInsertBar" class="ref-quick-bar" style="display:none;"></div>
+        <div class="prompt-box-wrap" id="promptInputWrap">
+          <textarea id="promptInput" class="text-area" placeholder="日本語メモを書くか、画像をセットしたまま「✨ AI演出」でタイムライン英語演出へ自動生成できます"></textarea>
+        </div>
+        <div id="studioJaSection" style="display:none;">
+          <div class="vault-ja-head">
+            <span>🇯🇵 日本語訳</span>
+            <button type="button" class="btn btn-xs" id="studioJaRegenBtn">🔄 再生成</button>
+          </div>
+          <div class="prompt-box-wrap" id="studioJaWrap">
+            <textarea id="studioJaPreview" class="vault-text-box vault-ja-box" readonly placeholder="（英語プロンプトを入力後、右上の「再生成」で日本語訳を表示）"></textarea>
+          </div>
+        </div>
+        <div class="btn-grid-4" style="margin-top:6px;">
+          <button type="button" class="btn btn-purple btn-sm" id="promptTranslateBtn">✨ AI演出</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="promptUndoBtn" disabled>元に戻す</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="promptClearBtn">クリア</button>
+          <button type="button" class="btn btn-sm" id="promptSaveVaultBtn">Vault保存</button>
+        </div>
 
-          <div class="tl-slot-row">
-            <div class="tl-slot-head">
-              <span class="tl-slot-label">📷 全体カメラ</span>
-              <button type="button" class="btn btn-xs" id="tlPickCameraBtn">📦 パーツ</button>
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <button type="button" class="accordion-trigger" id="motionChipsAccBtn" aria-expanded="false">
+            <span>動作パーツ（タップで追記）</span>
+            <span class="accordion-chevron" id="motionChipsAccChevron">開く ▼</span>
+          </button>
+          <div class="accordion-body" id="motionChipsAccBody">
+            <div class="seg-group seg-3" id="studioPartCatPills" style="margin-bottom:7px;">
+              <button type="button" class="seg-btn active" data-val="subtle">自然・安定</button>
+              <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
+              <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
             </div>
-            <input type="text" id="tlCameraInput" class="text-input" placeholder="例：Static camera / Slow smooth dolly-in（任意）">
-          </div>
-
-          <div id="tlPhasesContainer"></div>
-
-          <div class="tl-slot-row" style="margin-top:6px;">
-            <div class="tl-slot-head">
-              <span class="tl-slot-label">🔊 音声・環境音 <span id="tlAudioOffNote" class="tl-audio-off-note" style="display:none;">音声OFF中</span></span>
-              <button type="button" class="btn btn-xs" id="tlPickAudioBtn">📦 パーツ</button>
-            </div>
-            <input type="text" id="tlAudioInput" class="text-input" placeholder="例：natural ambient sound only, no BGM（任意）">
-          </div>
-
-          <div class="btn-grid-3" style="margin-top:8px;">
-            <button type="button" class="btn btn-primary btn-sm" id="tlApplyBtn">プロンプト反映</button>
-            <button type="button" class="btn btn-purple btn-sm" id="tlApplyAiBtn">✨ 反映＋AI清書</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="tlClearBtn">クリア</button>
+            <div class="chip-group" id="studioPartChips"></div>
+            <button type="button" class="btn btn-ghost btn-sm btn-block" id="openPartsVaultBtn" style="margin-top:8px;">⚙ Vaultでパーツを追加・編集</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-        <button type="button" class="accordion-trigger" id="motionChipsAccBtn" aria-expanded="false">
-          <span>動作パーツ（タップで追記）</span>
-          <span class="accordion-chevron" id="motionChipsAccChevron">開く ▼</span>
-        </button>
-        <div class="accordion-body" id="motionChipsAccBody">
-          <div class="seg-group seg-3" id="studioPartCatPills" style="margin-bottom:7px;">
-            <button type="button" class="seg-btn active" data-val="subtle">自然・安定</button>
-            <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
-            <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
+    <!-- 5. Duration-Synced Timeline Builder (Accordion, Default Closed) -->
+    <section class="card">
+      <button type="button" class="studio-acc-trigger" id="timelineAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title" id="timelineAccLabel">5. ⏱ タイムライン組立（秒数連動・5s）</span>
           </div>
-          <div class="chip-group" id="studioPartChips"></div>
-          <button type="button" class="btn btn-ghost btn-sm btn-block" id="openPartsVaultBtn" style="margin-top:8px;">⚙ Vaultでパーツを追加・編集</button>
+          <span class="studio-acc-summary" id="timelineAccSummary">5s / 3フェーズ / 未入力</span>
+        </div>
+        <span class="accordion-chevron" id="timelineAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="timelineAccBody">
+        <div class="seg-group seg-4" id="tlPresetPills" style="margin-bottom:8px;">
+          <button type="button" class="seg-btn" data-val="2_even">2分割</button>
+          <button type="button" class="seg-btn" data-val="3_even">3分割均等</button>
+          <button type="button" class="seg-btn active" data-val="3_slow_start">溜め長め</button>
+          <button type="button" class="seg-btn" data-val="3_long_end">終盤長め</button>
+        </div>
+
+        <div class="tl-slot-row">
+          <div class="tl-slot-head">
+            <span class="tl-slot-label">📷 全体カメラ</span>
+            <button type="button" class="btn btn-xs" id="tlPickCameraBtn">📦 パーツ</button>
+          </div>
+          <input type="text" id="tlCameraInput" class="text-input" placeholder="例：Static camera / Slow smooth dolly-in（任意）">
+        </div>
+
+        <div id="tlPhasesContainer"></div>
+
+        <div class="tl-slot-row" style="margin-top:6px;">
+          <div class="tl-slot-head">
+            <span class="tl-slot-label">🔊 音声・環境音 <span id="tlAudioOffNote" class="tl-audio-off-note" style="display:none;">音声OFF中</span></span>
+            <button type="button" class="btn btn-xs" id="tlPickAudioBtn">📦 パーツ</button>
+          </div>
+          <input type="text" id="tlAudioInput" class="text-input" placeholder="例：natural ambient sound only, no BGM（任意）">
+        </div>
+
+        <div class="btn-grid-3" style="margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="tlApplyBtn">プロンプト反映</button>
+          <button type="button" class="btn btn-purple btn-sm" id="tlApplyAiBtn">✨ 反映＋AI清書</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="tlClearBtn">クリア</button>
         </div>
       </div>
     </section>
@@ -1833,7 +2040,7 @@ body {
           <h2 class="card-title">グループ絞り込み</h2>
           <span class="card-sub" id="vaultPromptCountSub">0件</span>
         </div>
-        <div class="chip-group" id="vaultPromptGroupFilterPills"></div>
+        <div class="chip-group-5-nowrap" id="vaultPromptGroupFilterPills"></div>
       </div>
       <div style="margin-bottom:8px;">
         <button type="button" class="btn btn-primary btn-block" id="addVaultPromptBtn">＋ 新規モーションプロンプトを追加</button>
@@ -1880,6 +2087,7 @@ body {
         <div class="field-label"><span>X-Relay-Token</span></div>
         <div class="input-with-btn">
           <input type="password" id="settingRelayToken" class="text-input" placeholder="トークンを入力" autocomplete="off">
+          <button type="button" class="btn btn-sm btn-compact-save" id="saveRelaySettingsBtn">保存</button>
           <button type="button" class="btn btn-sm" id="toggleRelayTokenBtn">表示</button>
         </div>
       </div>
@@ -1887,9 +2095,8 @@ body {
         <div class="field-label"><span>SceneFlow URL（静止画逆送信先）</span></div>
         <input type="url" id="settingSceneflowUrl" class="text-input" placeholder="https://yongjingxiuhe.github.io/sceneflow/" autocomplete="off">
       </div>
-      <div class="btn-grid-2" style="margin-top:8px;">
-        <button type="button" class="btn btn-primary btn-sm" id="saveRelaySettingsBtn">設定を保存</button>
-        <button type="button" class="btn btn-sm" id="testHealthBtn">接続テスト</button>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-sm btn-block" id="testHealthBtn">接続テスト</button>
       </div>
       <div id="healthResultBox" class="health-result"></div>
     </section>
@@ -1898,7 +2105,7 @@ body {
     <section class="card">
       <div class="card-head">
         <h2 class="card-title">2. Alibaba Cloud設定</h2>
-        <span class="card-sub">Wan 3.0 / Qwen-VL</span>
+        <span class="card-sub">Wan 3.0 / Qwen</span>
       </div>
       <div class="field-group">
         <div class="field-label"><span>リージョン（X-Ali-Region）</span></div>
@@ -1911,14 +2118,18 @@ body {
         <div class="field-label"><span>DashScope API Key</span></div>
         <div class="input-with-btn">
           <input type="password" id="settingApiKey" class="text-input" placeholder="sk-..." autocomplete="off">
+          <button type="button" class="btn btn-sm btn-compact-save" id="saveAlibabaSettingsBtn">保存</button>
           <button type="button" class="btn btn-sm" id="toggleApiKeyBtn">表示</button>
         </div>
       </div>
       <div class="field-group">
-        <div class="field-label"><span>Qwen-VLモデル名（AI提案用）</span></div>
+        <div class="field-label"><span>Qwen-VLモデル名（画像解析・提案用）</span></div>
         <input type="text" id="settingQwenVlModel" class="text-input" placeholder="qwen3-vl-plus" autocomplete="off">
       </div>
-      <button type="button" class="btn btn-primary btn-sm btn-block" id="saveAlibabaSettingsBtn" style="margin-top:8px;">設定を保存</button>
+      <div class="field-group">
+        <div class="field-label"><span>Qwenテキストモデル名（翻訳・AI演出・分解用）</span></div>
+        <input type="text" id="settingQwenTextModel" class="text-input" placeholder="qwen-plus" autocomplete="off">
+      </div>
     </section>
 
     <!-- 3. fal.ai Settings -->
@@ -1931,6 +2142,7 @@ body {
         <div class="field-label"><span>fal.ai API Key</span></div>
         <div class="input-with-btn">
           <input type="password" id="settingFalApiKey" class="text-input" placeholder="fal key..." autocomplete="off">
+          <button type="button" class="btn btn-sm btn-compact-save" id="saveFalSettingsBtn">保存</button>
           <button type="button" class="btn btn-sm" id="toggleFalApiKeyBtn">表示</button>
         </div>
       </div>
@@ -1955,13 +2167,12 @@ body {
           <button type="button" class="btn btn-ghost btn-sm btn-block" id="resetFalEndpointsBtn">エンドポイントを初期値に戻す</button>
         </div>
       </div>
-      <button type="button" class="btn btn-primary btn-sm btn-block" id="saveFalSettingsBtn" style="margin-top:8px;">設定を保存</button>
     </section>
 
-    <!-- 4. Gemini Settings (Optional, Collapsible) -->
+    <!-- 4. Gemini Settings (Collapsible) -->
     <section class="card">
       <button type="button" class="accordion-trigger" id="geminiSettingsAccBtn" aria-expanded="false">
-        <span>4. Gemini設定（翻訳・AI演出・分解用）</span>
+        <span>4. Gemini設定（翻訳・AI演出・分解・Vision用）</span>
         <span class="accordion-chevron" id="geminiSettingsAccChevron">開く ▼</span>
       </button>
       <div class="accordion-body" id="geminiSettingsAccBody">
@@ -1969,6 +2180,7 @@ body {
           <div class="field-label"><span>Gemini API Key</span></div>
           <div class="input-with-btn">
             <input type="password" id="settingGeminiApiKey" class="text-input" placeholder="AIza..." autocomplete="off">
+            <button type="button" class="btn btn-sm btn-compact-save" id="saveGeminiSettingsBtn">保存</button>
             <button type="button" class="btn btn-sm" id="toggleGeminiApiKeyBtn">表示</button>
           </div>
         </div>
@@ -1977,15 +2189,42 @@ body {
           <input type="text" id="settingGeminiModel" class="text-input" placeholder="gemini-3.8-flash" autocomplete="off">
           <div class="muted-note">標準: gemini-3.8-flash（低コスト重視時は gemini-3.5-flash-lite も指定可）</div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm btn-block" id="saveGeminiSettingsBtn" style="margin-top:8px;">設定を保存</button>
       </div>
     </section>
 
-    <!-- 5. Cost, FX, Backup & Storage -->
+    <!-- 5. AI Assist Provider Settings -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">5. コスト・為替レート</h2>
-        <span class="card-sub">flow_bridge_db</span>
+        <h2 class="card-title">5. AIアシスト設定</h2>
+        <div class="settings-head-actions">
+          <button type="button" class="btn btn-sm btn-compact-save" id="saveAiAssistSettingsBtn">保存</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label"><span>AIモーション提案（画像解析）プロバイダ</span></div>
+        <div class="seg-group seg-2" id="settingAiVisionProviderPills">
+          <button type="button" class="seg-btn active" data-val="qwen">Qwen-VL（標準）</button>
+          <button type="button" class="seg-btn" data-val="gemini">Gemini Vision</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label"><span>翻訳・AI演出・パーツ分解プロバイダ</span></div>
+        <div class="seg-group seg-2" id="settingAiTextProviderPills">
+          <button type="button" class="seg-btn active" data-val="gemini">Gemini（推奨）</button>
+          <button type="button" class="seg-btn" data-val="qwen">Alibaba Qwen</button>
+        </div>
+        <div class="muted-note">※Alibaba Qwen選択時に画像付きで「✨ AI演出」を実行すると自動でQwen-VLを使用します</div>
+      </div>
+    </section>
+
+    <!-- 6. Cost, FX, Backup & Storage -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">6. コスト・為替レート</h2>
+        <div class="settings-head-actions">
+          <span class="card-sub">flow_bridge_db</span>
+          <button type="button" class="btn btn-sm btn-compact-save" id="saveFxSettingsBtn">保存</button>
+        </div>
       </div>
 
       <div class="field-group">
@@ -2003,7 +2242,7 @@ body {
         </div>
       </div>
 
-      <div class="field-group">
+      <div class="field-group" style="margin-bottom:10px;">
         <div class="field-label"><span>CNY→JPY レート（人民元・デフォルト 22円）</span></div>
         <div class="stepper-box">
           <div class="stepper-btns">
@@ -2017,8 +2256,6 @@ body {
           </div>
         </div>
       </div>
-
-      <button type="button" class="btn btn-primary btn-sm btn-block" id="saveFxSettingsBtn" style="margin:8px 0 10px;">為替レートを保存</button>
 
       <div class="stat-grid">
         <div class="stat-box">
@@ -2235,11 +2472,45 @@ body {
     <div id="videoModalMeta" class="job-meta-line" style="margin-bottom:8px;"></div>
     <div class="btn-row" style="flex-direction:column;">
       <button type="button" class="btn btn-primary btn-block" id="captureFrameToStudioBtn">現在の停止コマを次の開始画像にする</button>
-      <button type="button" class="btn btn-purple btn-block" id="sendFrameToSceneFlowBtn">現在コマをSceneFlowへ送る</button>
+      <div class="btn-grid-2">
+        <button type="button" class="btn btn-purple" id="sendFrameToSceneFlowBtn">現在コマをSceneFlowへ</button>
+        <button type="button" class="btn" id="openFilmstripFromModalBtn">🎞 コマ割り（0.5s）</button>
+      </div>
       <div class="btn-grid-2">
         <button type="button" class="btn" id="videoModalDownloadBtn">MP4保存</button>
         <button type="button" class="btn btn-ghost" id="videoModalDismissBtn">閉じる</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: 0.5s FILMSTRIP EXTRACTOR (z=420) ==================== -->
+<div id="filmstripModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="filmstripModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 class="modal-title" id="filmstripModalTitle">🎞 コマ割り（0.5s刻み）</h3>
+      <button type="button" class="modal-close-btn" id="filmstripModalCloseBtn" aria-label="閉じる">×</button>
+    </div>
+    <div class="filmstrip-status-bar">
+      <span id="filmstripStatusText">準備中...</span>
+      <button type="button" class="btn btn-xs btn-warn" id="filmstripCancelBtn" style="display:none;">中止</button>
+    </div>
+    <div id="filmstripGrid" class="filmstrip-grid"></div>
+    <div id="filmstripPreviewPanel" class="filmstrip-preview-panel" style="display:none;">
+      <div class="filmstrip-preview-head">
+        <span id="filmstripSelectedTc">選択中: 0.0s</span>
+        <div class="btn-row" style="gap:4px;">
+          <button type="button" class="btn btn-xs" id="filmstripStepBackBtn">-0.1s</button>
+          <button type="button" class="btn btn-xs" id="filmstripStepFwdBtn">+0.1s</button>
+        </div>
+      </div>
+      <div class="filmstrip-preview-box">
+        <img id="filmstripPreviewImg" alt="選択コマプレビュー">
+      </div>
+      <button type="button" class="btn btn-purple btn-block" id="filmstripSendSceneFlowBtn">🎨 このコマをSceneFlowへ送る</button>
+    </div>
+    <div style="margin-top:8px;">
+      <button type="button" class="btn btn-ghost btn-block" id="filmstripModalDismissBtn">閉じる</button>
     </div>
   </div>
 </div>
@@ -2273,7 +2544,11 @@ body {
   };
 
   const DEFAULT_QWEN_VL_MODEL = 'qwen3-vl-plus';
+  const DEFAULT_QWEN_TEXT_MODEL = 'qwen-plus';
   const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+  const VISION_PAYLOAD_BUDGET_BYTES = 3.5 * 1024 * 1024;
+  const FILMSTRIP_THUMB_MAX_EDGE = 320;
+  const FILMSTRIP_STEP_SEC = 0.5;
 
   const LS_KEYS = {
     settings: 'mf_settings_v1',
@@ -2282,7 +2557,8 @@ body {
     motionParts: 'mf_motion_parts_v1',
     stats: 'mf_cost_stats_v1',
     tags: 'mf_recent_tags_v1',
-    studioDraft: 'mf_studio_draft_v1'
+    studioDraft: 'mf_studio_draft_v1',
+    studioAccordions: 'mf_studio_accordions_v1'
   };
 
   const ALIBABA_MODELS = [
@@ -2418,9 +2694,14 @@ body {
     '   - ambient_only: include an "Audio:" section with clean calm scene ambiance only (no wind/breeze), ending with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
     '   - auto_bgm: include fitting natural audio and subtle atmospheric accompaniment.',
     '   - audio_off: omit ALL sound/audio/music descriptions.',
-    '5. If multi-reference mode is active, standardize image references strictly as "Image 1", "Image 2", "Image 3", "Image 4".',
+    '5. MULTI-IMAGE & VISUAL ANALYSIS RULES (CRITICAL):',
+    '   a) Always visually analyze ALL attached images in order (Image 1, Image 2, ... or Starting/Ending Frame), identifying each image\'s subject/person, angle/pose, outfit, props, and background.',
+    '   b) If multiple attached images show the SAME person from different angles (e.g., front view + side profile), AUTOMATICALLY treat them as identity-consistency references for the same character (e.g., "The person from Image 1 and Image 2...") even if the user did not explicitly mention it.',
+    '   c) If attached images contain a person/subject image PLUS a separate background, outfit, or prop image, AUTOMATICALLY compose them naturally into one cohesive scene (e.g., placing the person from Image 1 into the background/setting of Image 2, or interacting with the prop/outfit from Image 2) even if the user did not explicitly instruct compositing.',
+    '   d) If the user\'s Japanese memo is empty or very short, infer the most natural, visually appealing, artifact-free motion and composition directly from the attached image(s).',
+    '   e) In Wan 3.0 multi-reference mode, standardize image references strictly as "Image 1", "Image 2", "Image 3", "Image 4".',
     '6. promptEn MUST end with "continuous single shot, no scene cuts".',
-    '7. translationJa MUST be a natural, readable Japanese translation of promptEn reflecting the timeline and audio cues.'
+    '7. translationJa MUST be a natural, readable Japanese translation of promptEn reflecting the timeline, compositing, and audio cues.'
   ].join('\n');
 
   const JA_TRANSLATE_SYSTEM_PROMPT = [
@@ -2458,10 +2739,11 @@ body {
 
   const VISION_SYSTEM_PROMPT = [
     'You are an expert Image-to-Video (I2V) motion director.',
-    'Analyze the provided starting image (and ending image if provided) and output STRICTLY a single valid JSON object with NO markdown fences and NO extra commentary.',
+    'Analyze ALL provided image(s) (single starting image, starting+ending frames, or multi-reference Image 1..Image 4) and output STRICTLY a single valid JSON object with NO markdown fences and NO extra commentary.',
     'CRITICAL RULES:',
     '1. NEVER re-describe the subject\'s face, hair color/style, clothing, accessories, or body shape from the image (prevents identity drift and safety false positives).',
-    '2. Describe ONLY motion: subtle head/neck angle changes, facial expression transitions, eye gaze/blinking, slight mouth movement, gentle natural environmental/fabric motion, and camera movement.',
+    '2. MULTI-IMAGE INTELLIGENCE: Identify each image\'s role (subject/angle/outfit/background). If multiple angles of the same person are provided, treat them as identity-consistency references (e.g. "The person from Image 1 and Image 2..."). If a person image + separate background or outfit/prop image are provided, automatically construct natural compositing prompts (placing the person from Image 1 into Image 2\'s setting/outfit) using Image 1..Image 4 labels.',
+    '3. Describe natural, artifact-free motion: subtle head/neck angle changes, facial expression transitions, eye gaze/blinking, slight mouth movement, gentle natural environmental/fabric motion, and camera movement.',
     '3. Every promptEn MUST be concise, natural English I2V motion instructions and MUST end with "continuous single shot, no scene cuts".',
     '4. Return exactly 3 suggestions in the "suggestions" array with types: "subtle", "expressive", "cinematic":',
     '   - subtle: identity-preserving calm expression, gaze shift, gentle micro-motion, subtle push-in.',
@@ -2513,6 +2795,8 @@ body {
       queueThumbs: new Set(),
       vaultThumbs: new Set(),
       videoModal: new Set(),
+      filmstripThumbs: new Set(),
+      filmstripVideo: new Set(),
       temp: new Set()
     },
     create(poolName, blob) {
@@ -2651,7 +2935,7 @@ body {
             ratio: jobParams.ratio,
             duration: Number(jobParams.duration),
             audio: Boolean(jobParams.audio),
-            prompt_extend: Boolean(jobParams.promptExtend),
+            prompt_extend: false,
             watermark: false
           }
         };
@@ -3199,10 +3483,13 @@ body {
     aliRegion: 'cn',
     dashscopeApiKey: '',
     qwenVlModel: DEFAULT_QWEN_VL_MODEL,
+    qwenTextModel: DEFAULT_QWEN_TEXT_MODEL,
     falApiKey: '',
     falEndpoints: Object.assign({}, DEFAULT_FAL_ENDPOINTS),
     geminiApiKey: '',
     geminiModel: DEFAULT_GEMINI_MODEL,
+    aiVisionProvider: 'qwen',
+    aiTextProvider: 'gemini',
     sceneflowUrl: DEFAULT_SCENEFLOW_URL,
     fxRate: 162,
     cnyFxRate: 22,
@@ -3246,10 +3533,13 @@ body {
       alibaba: false,
       fal: false,
       gemini: false,
+      aiAssist: false,
       fx: false
     },
     pendingSettings: {
       aliRegion: 'cn',
+      aiVisionProvider: 'qwen',
+      aiTextProvider: 'gemini',
       fxRate: 162,
       cnyFxRate: 22
     },
@@ -3290,6 +3580,23 @@ body {
     decomposeState: { promptItem: null, parts: [] },
     partPickerState: { slot: 'action', targetType: 'phase', phaseIdx: 0, catFilter: 'ALL' },
     activeVideoClip: null,
+    filmstrip: {
+      clip: null,
+      frames: [],
+      selectedIdx: -1,
+      selectedTimeSec: 0,
+      extracting: false,
+      cancelled: false,
+      extractVideoEl: null,
+      previewSeq: 0
+    },
+    studioAccordions: {
+      input: true,
+      params: false,
+      aiSuggest: false,
+      prompt: true,
+      timeline: false
+    },
     pollTimerId: null,
     elapsedTimerId: null,
     pollingInFlight: new Set()
@@ -3433,7 +3740,7 @@ body {
       state.studio.motionStyle = 'subtle';
       state.studioPartCategory = 'subtle';
     }
-    state.studio.promptExtend = Boolean(draft.promptExtend);
+    state.studio.promptExtend = false;
     if (typeof draft.prompt === 'string') state.studio.prompt = draft.prompt;
     if (typeof draft.lastJaPrompt === 'string') state.studio.lastJaPrompt = draft.lastJaPrompt;
     if (typeof draft.projectTag === 'string' && draft.projectTag.trim()) state.studio.projectTag = draft.projectTag.trim();
@@ -3969,7 +4276,9 @@ body {
     return { dataUrls, thumbDataUrl };
   }
 
-  async function compressImageForVision(blob) {
+  async function compressImageForVision(blob, maxEdgeOverride, qualityOverride) {
+    const maxEdge = maxEdgeOverride || VISION_IMAGE_EDGE;
+    const quality = qualityOverride || VISION_JPEG_QUALITY;
     const url = UrlPool.create('temp', blob);
     const canvas = document.createElement('canvas');
     try {
@@ -3981,7 +4290,7 @@ body {
       });
       const srcW = img.naturalWidth || img.width;
       const srcH = img.naturalHeight || img.height;
-      const scale = Math.min(1, VISION_IMAGE_EDGE / Math.max(srcW, srcH));
+      const scale = Math.min(1, maxEdge / Math.max(srcW, srcH));
       const dstW = Math.max(1, Math.round(srcW * scale));
       const dstH = Math.max(1, Math.round(srcH * scale));
 
@@ -3992,13 +4301,43 @@ body {
       ctx.fillRect(0, 0, dstW, dstH);
       ctx.drawImage(img, 0, 0, dstW, dstH);
 
-      const dataUrl = canvas.toDataURL('image/jpeg', VISION_JPEG_QUALITY);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
       const base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, '');
-      return { dataUrl, base64, mimeType: 'image/jpeg' };
+      return { dataUrl, base64, mimeType: 'image/jpeg', byteSize: dataUrl.length };
     } finally {
       UrlPool.revoke(url);
       releaseCanvas(canvas);
     }
+  }
+
+  async function compressImagesForVisionBudget(items) {
+    if (!Array.isArray(items) || items.length === 0) return [];
+    const tiers = [
+      { edge: VISION_IMAGE_EDGE, quality: 0.80 },
+      { edge: 640, quality: 0.72 },
+      { edge: 512, quality: 0.64 }
+    ];
+    let lastResult = [];
+    for (let t = 0; t < tiers.length; t++) {
+      const tier = tiers[t];
+      const out = [];
+      let totalBytes = 0;
+      for (let i = 0; i < items.length; i++) {
+        const comp = await compressImageForVision(items[i].blob, tier.edge, tier.quality);
+        totalBytes += comp.byteSize;
+        out.push({
+          label: items[i].label,
+          dataUrl: comp.dataUrl,
+          base64: comp.base64,
+          mimeType: comp.mimeType
+        });
+      }
+      lastResult = out;
+      if (totalBytes <= VISION_PAYLOAD_BUDGET_BYTES) {
+        return out;
+      }
+    }
+    return lastResult;
   }
 
   /* ============================================================
@@ -4412,27 +4751,29 @@ body {
       let userInstruction = '';
 
       if (isMultiRef) {
-        const labels = [];
-        for (let i = 0; i < activeRefs.length; i++) {
-          const compressed = await compressImageForVision(activeRefs[i].blob);
-          visionImages.push(compressed);
-          labels.push('Image ' + activeRefs[i].slotNum);
-        }
+        const rawItems = activeRefs.map((ref) => ({
+          label: 'Image ' + ref.slotNum,
+          blob: ref.blob
+        }));
+        const compressedList = await compressImagesForVisionBudget(rawItems);
+        compressedList.forEach((c) => visionImages.push(c));
+        const labels = rawItems.map((r) => r.label);
         userInstruction = [
-          'Analyze the ' + activeRefs.length + ' provided reference images in order (' + labels.join(', ') + ').',
-          'Propose 3 Wan 3.0 multi-reference video motion prompts in English that explicitly use ' + labels.join(', ') + ' to describe how the subjects/characters and background interact and move together.',
-          memo ? ('User preference note: ' + memo) : 'No extra note; choose natural, appealing motions.',
+          'Analyze ALL ' + activeRefs.length + ' provided reference images in order (' + labels.join(', ') + ').',
+          'Identify each image role (person/angle/outfit/prop/background). If multiple angles of the same person appear, treat them as identity-consistency references. If a person + separate background/outfit/prop appear, automatically compose them together.',
+          'Propose 3 Wan 3.0 multi-reference video motion prompts in English that explicitly use ' + labels.join(', ') + '.',
+          memo ? ('User preference note: ' + memo) : 'No extra note; infer the most natural, appealing compositing and motions from the images.',
           'Remember: do NOT re-describe face, hair, clothes, or body appearance. Return strict JSON only.'
         ].join('\n');
       } else {
-        const firstImg = await compressImageForVision(state.studio.firstFrame.blob);
-        visionImages.push(firstImg);
+        const rawItems = [{ label: 'Starting Frame', blob: state.studio.firstFrame.blob }];
         let hasLast = false;
         if (state.studio.lastFrame && state.studio.lastFrame.blob) {
-          const lastImg = await compressImageForVision(state.studio.lastFrame.blob);
-          visionImages.push(lastImg);
+          rawItems.push({ label: 'Ending Frame', blob: state.studio.lastFrame.blob });
           hasLast = true;
         }
+        const compressedList = await compressImagesForVisionBudget(rawItems);
+        compressedList.forEach((c) => visionImages.push(c));
         userInstruction = [
           hasLast
             ? 'Analyze both the starting image (first) and ending image (second) and propose 3 I2V motion prompts that naturally bridge them.'
@@ -4521,6 +4862,7 @@ body {
       }
       state.studio.aiSuggestions = suggestions;
       renderAiSuggestions();
+      updateStudioAccordionSummaries();
       showToast('モーション案を' + suggestions.length + '件生成しました', 'ok');
     } catch (e) {
       showToast('AI提案エラー: ' + (e.message || '不明なエラー'), 'err');
@@ -4733,19 +5075,24 @@ body {
       showToast('翻訳元の英語プロンプトが空です', 'warn');
       return;
     }
-    if (!ensureGeminiReady()) return;
+    if (!ensureAssistLlmReady()) return;
 
     const btn = document.getElementById('studioJaRegenBtn');
     btn.disabled = true;
     btn.textContent = '⏳ 翻訳中...';
     try {
-      const rawContent = await callGeminiLlm([{ text: JA_TRANSLATE_SYSTEM_PROMPT + '\n\n' + enText }], '');
-      const ja = cleanJaTranslation(rawContent);
+      const res = await callAssistLlm({
+        systemPrompt: JA_TRANSLATE_SYSTEM_PROMPT,
+        userPrompt: enText,
+        visionImages: [],
+        responseMimeType: ''
+      });
+      const ja = cleanJaTranslation(res.text);
       if (!ja) throw new Error('日本語訳が空でした');
       state.studio.lastJaPrompt = ja;
       renderStudioJaPreview();
       saveStudioDraft();
-      showToast('日本語訳を生成しました（Gemini）', 'ok');
+      showToast('日本語訳を生成しました（' + res.providerLabel + '）', 'ok');
     } catch (e) {
       showToast('日本語訳エラー: ' + (e.message || '不明なエラー'), 'err');
     } finally {
@@ -4763,15 +5110,28 @@ body {
     if (chev) chev.textContent = '閉じる ▲';
   }
 
-  function ensureGeminiReady() {
+  function getActiveAssistProvider() {
+    return state.settings.aiTextProvider === 'qwen' ? 'qwen' : 'gemini';
+  }
+
+  function ensureAssistLlmReady() {
     const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
     if (!workerUrl || !state.settings.relayToken.trim()) {
       showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
       switchTab('settings');
       return false;
     }
+    const provider = getActiveAssistProvider();
+    if (provider === 'qwen') {
+      if (!state.settings.dashscopeApiKey || !state.settings.dashscopeApiKey.trim()) {
+        showToast('SettingsのAlibaba Cloud設定にDashScope API Keyを入力してください', 'warn');
+        switchTab('settings');
+        return false;
+      }
+      return true;
+    }
     if (!state.settings.geminiApiKey || !state.settings.geminiApiKey.trim()) {
-      showToast('SettingsのGemini設定にAPIキーを入力してください（翻訳・AI演出・分解はGemini専用です）', 'warn');
+      showToast('SettingsのGemini設定にAPIキーを入力してください', 'warn');
       switchTab('settings');
       openGeminiSettingsAccordion();
       return false;
@@ -4806,21 +5166,115 @@ body {
     return Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
   }
 
+  async function callAliAssistLlm(systemPrompt, userPrompt, visionImages, responseMimeType) {
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    const hasImages = Array.isArray(visionImages) && visionImages.length > 0;
+    const modelName = hasImages
+      ? ((state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL).trim() || DEFAULT_QWEN_VL_MODEL)
+      : ((state.settings.qwenTextModel || DEFAULT_QWEN_TEXT_MODEL).trim() || DEFAULT_QWEN_TEXT_MODEL);
+
+    let userContent;
+    if (hasImages) {
+      userContent = visionImages.map((v) => ({
+        type: 'image_url',
+        image_url: { url: v.dataUrl || ('data:' + v.mimeType + ';base64,' + v.base64) }
+      }));
+      userContent.push({ type: 'text', text: userPrompt });
+    } else {
+      userContent = userPrompt;
+    }
+
+    const payload = {
+      model: modelName,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userContent }
+      ],
+      enable_thinking: false,
+      temperature: 0.4
+    };
+    if (responseMimeType === 'application/json') {
+      payload.response_format = { type: 'json_object' };
+    }
+
+    const res = await fetch(workerUrl + '/ali/llm/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Relay-Token': state.settings.relayToken.trim(),
+        'X-Ali-Region': state.settings.aliRegion || 'cn',
+        'Authorization': 'Bearer ' + state.settings.dashscopeApiKey.trim()
+      },
+      body: JSON.stringify(payload)
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    if (!res.ok) {
+      const msg = (data && (data.message || (data.error && data.error.message) || data.error)) || text || ('HTTP ' + res.status);
+      throw new Error('Alibaba Qwenエラー (HTTP ' + res.status + '): ' + msg);
+    }
+    const msgContent = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    return Array.isArray(msgContent)
+      ? msgContent.map((p) => (typeof p === 'string' ? p : (p.text || ''))).join('\n')
+      : String(msgContent || '');
+  }
+
+  async function callAssistLlm(opts) {
+    const provider = getActiveAssistProvider();
+    const visionImages = Array.isArray(opts.visionImages) ? opts.visionImages : [];
+    if (provider === 'qwen') {
+      const text = await callAliAssistLlm(opts.systemPrompt, opts.userPrompt, visionImages, opts.responseMimeType || '');
+      return {
+        text: text,
+        providerLabel: visionImages.length > 0 ? 'Alibaba Qwen-VL' : 'Alibaba Qwen'
+      };
+    }
+    const parts = visionImages.map((v) => ({
+      inlineData: { mimeType: v.mimeType, data: v.base64 }
+    }));
+    parts.push({ text: opts.systemPrompt + '\n\n' + opts.userPrompt });
+    const text = await callGeminiLlm(parts, opts.responseMimeType || '');
+    return {
+      text: text,
+      providerLabel: 'Gemini'
+    };
+  }
+
   async function buildAiDirectedPrompt() {
     const area = document.getElementById('promptInput');
     const sourceText = area.value.trim();
-    if (!sourceText) {
-      showToast('演出のベースになる日本語イメージを入力してください', 'warn');
+    const isMultiRef = state.studio.inputMode === 'multi_ref' && state.studio.provider === 'alibaba';
+
+    // Collect attached reference images first so empty memo + image(s) works seamlessly
+    const rawImageItems = [];
+    if (isMultiRef) {
+      for (let i = 0; i < 4; i++) {
+        const slot = state.studio.refImages[i];
+        if (slot && slot.blob) {
+          rawImageItems.push({ label: 'Image ' + (i + 1), blob: slot.blob });
+        }
+      }
+    } else {
+      if (state.studio.firstFrame && state.studio.firstFrame.blob) {
+        rawImageItems.push({ label: 'Starting Frame', blob: state.studio.firstFrame.blob });
+      }
+      if (state.studio.lastFrame && state.studio.lastFrame.blob) {
+        rawImageItems.push({ label: 'Ending Frame', blob: state.studio.lastFrame.blob });
+      }
+    }
+
+    if (!sourceText && rawImageItems.length === 0) {
+      showToast('日本語メモを入力するか、先に画像（開始画像／マルチ参照）をセットしてください', 'warn');
       return;
     }
-    if (!ensureGeminiReady()) return;
+    if (!ensureAssistLlmReady()) return;
 
     const btn = document.getElementById('promptTranslateBtn');
     btn.disabled = true;
-    btn.textContent = '⏳ 演出生成中...';
+    btn.textContent = rawImageItems.length > 0 ? '⏳ 画像解析＆演出中...' : '⏳ 演出生成中...';
 
     try {
-      const isMultiRef = state.studio.inputMode === 'multi_ref' && state.studio.provider === 'alibaba';
       const audioRow = document.getElementById('audioToggleRow');
       const audioSupported = !audioRow || audioRow.style.display !== 'none';
       const audioActive = Boolean(audioSupported && state.studio.audio);
@@ -4828,26 +5282,7 @@ body {
       const durationSec = Number(state.studio.duration) || 5;
       const motionStyle = state.studio.motionStyle || 'subtle';
 
-      // Collect optional reference images for Vision-aware direction
-      const visionImages = [];
-      if (isMultiRef) {
-        for (let i = 0; i < 4; i++) {
-          const slot = state.studio.refImages[i];
-          if (slot && slot.blob) {
-            const comp = await compressImageForVision(slot.blob);
-            visionImages.push({ label: 'Image ' + (i + 1), base64: comp.base64, mimeType: comp.mimeType });
-          }
-        }
-      } else {
-        if (state.studio.firstFrame && state.studio.firstFrame.blob) {
-          const comp = await compressImageForVision(state.studio.firstFrame.blob);
-          visionImages.push({ label: 'Starting Frame', base64: comp.base64, mimeType: comp.mimeType });
-        }
-        if (state.studio.lastFrame && state.studio.lastFrame.blob) {
-          const comp = await compressImageForVision(state.studio.lastFrame.blob);
-          visionImages.push({ label: 'Ending Frame', base64: comp.base64, mimeType: comp.mimeType });
-        }
-      }
+      const visionImages = await compressImagesForVisionBudget(rawImageItems);
 
       const instructionLines = [
         'Duration: ' + durationSec + ' seconds (divide motion into 2-3 clear timecoded phases fitting ' + durationSec + 's).',
@@ -4858,20 +5293,22 @@ body {
             ? ' (Clean calm ambiance ONLY; avoid "camera lens"/"Static camera" repetition and use "Locked-off POV shot"/"viewer"; avoid "wind"/"breeze"; MUST include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".)'
             : (audioMode === 'audio_off' ? ' (No audio/sound description at all.)' : ''))),
         isMultiRef ? 'Input Mode: Wan 3.0 Multi-Reference (refer to images strictly as Image 1, Image 2, Image 3, Image 4).' : 'Input Mode: First/Last Frame I2V.',
-        visionImages.length > 0 ? ('Attached visual reference(s): ' + visionImages.map((v) => v.label).join(', ') + '. Use them for composition/environment continuity without re-describing the subject appearance.') : 'No image attached; direct from text only.',
+        visionImages.length > 0
+          ? ('Attached visual reference(s) in exact order: ' + visionImages.map((v) => v.label).join(', ') + '. Automatically identify each image\'s subject, angle, outfit, and background. If multiple angles of the same person appear, treat them as identity consistency references. If a person + separate background/outfit/prop appear, automatically compose them naturally without re-describing the subject\'s appearance.')
+          : 'No image attached; direct from text only.',
         'User Japanese Scenario / Draft:',
-        sourceText,
+        sourceText || '(Empty memo — automatically generate the most natural, cohesive, artifact-free motion/compositing directly from the attached image(s).)',
         'Return strictly valid JSON: {"promptEn":"...","translationJa":"..."}'
       ];
       const userPrompt = instructionLines.join('\n');
 
-      const parts = visionImages.map((v) => ({
-        inlineData: { mimeType: v.mimeType, data: v.base64 }
-      }));
-      parts.push({ text: DIRECTOR_SYSTEM_PROMPT + '\n\n' + userPrompt });
-
-      const rawContent = await callGeminiLlm(parts, 'application/json');
-      const parsed = safeParseDirectorJson(rawContent);
+      const res = await callAssistLlm({
+        systemPrompt: DIRECTOR_SYSTEM_PROMPT,
+        userPrompt: userPrompt,
+        visionImages: visionImages,
+        responseMimeType: 'application/json'
+      });
+      const parsed = safeParseDirectorJson(res.text);
       let finalEn = parsed.promptEn;
       if (!finalEn) {
         throw new Error('演出プロンプトの生成結果が空でした');
@@ -4887,7 +5324,8 @@ body {
       renderStudioJaPreview();
       saveStudioDraft();
       updatePromptUndoBtn();
-      showToast('AI演出プロンプトを生成しました（Gemini / 「元に戻す」可）', 'ok');
+      updateStudioAccordionSummaries();
+      showToast('AI演出プロンプトを生成しました（' + res.providerLabel + ' / 「元に戻す」可）', 'ok');
     } catch (e) {
       showToast('AI演出生成エラー: ' + (e.message || '不明なエラー'), 'err');
     } finally {
@@ -4924,7 +5362,6 @@ body {
     const ratioGroup = document.getElementById('ratioFieldGroup');
     const audioRow = document.getElementById('audioToggleRow');
     const audioNote = document.getElementById('audioToggleNote');
-    const extendRow = document.getElementById('promptExtendToggleRow');
     const lastNote = document.getElementById('lastFrameUnsupportedNote');
     const badge = document.getElementById('paramProviderBadge');
 
@@ -4983,7 +5420,6 @@ body {
       ratioGroup.style.display = falModel.supportsRatio ? 'block' : 'none';
       audioRow.style.display = falModel.supportsAudio ? 'flex' : 'none';
       audioNote.textContent = falModel.audioNote;
-      extendRow.style.display = 'none';
       lastNote.style.display = falModel.supportsLastFrame ? 'none' : 'block';
     } else {
       if (state.studio.model !== 'wan3.0-video' && state.studio.model !== 'wan3.0-video-prime') {
@@ -5033,13 +5469,12 @@ body {
       ratioGroup.style.display = 'block';
       audioRow.style.display = 'flex';
       audioNote.textContent = '音声有無による秒単価の変動なし';
-      extendRow.style.display = 'flex';
       lastNote.style.display = 'none';
     }
 
     updateToggleBtn('audioToggleBtn', state.studio.audio);
-    updateToggleBtn('promptExtendToggleBtn', state.studio.promptExtend);
     syncAudioStyleUI();
+    updateStudioAccordionSummaries();
   }
 
   function syncAudioStyleUI() {
@@ -5068,6 +5503,7 @@ body {
       badge.className = 'ai-type-badge ' + meta.cls;
       badge.textContent = meta.label;
     }
+    updateStudioAccordionSummaries();
     renderStudioMotionParts();
     if (!opts || !opts.skipSave) {
       saveStudioDraft();
@@ -5104,9 +5540,10 @@ body {
     const lastLabel = document.getElementById('lastFrameAccLabel');
     if (lastLabel) {
       lastLabel.textContent = state.studio.lastFrame
-        ? '2. 終了画像（Last Frame・設定済み）'
-        : '2. 終了画像（Last Frame・任意）';
+        ? '開始＋終了フレーム補間（終了画像・設定済み）'
+        : '開始＋終了フレーム補間（終了画像・任意）';
     }
+    updateStudioAccordionSummaries();
   }
 
   async function assignStudioFrame(slot, blob) {
@@ -5219,6 +5656,113 @@ body {
     });
   }
 
+
+  function loadStudioAccordions() {
+    const defaults = { input: true, params: false, aiSuggest: false, prompt: true, timeline: false };
+    const saved = safeGetLS(LS_KEYS.studioAccordions, null);
+    if (saved && typeof saved === 'object') {
+      Object.keys(defaults).forEach((k) => {
+        if (typeof saved[k] === 'boolean') defaults[k] = saved[k];
+      });
+    }
+    state.studioAccordions = defaults;
+  }
+
+  function saveStudioAccordions() {
+    safeSetLS(LS_KEYS.studioAccordions, state.studioAccordions);
+  }
+
+  function applyStudioAccordionState(key, btnId, bodyId, chevId) {
+    const open = Boolean(state.studioAccordions[key]);
+    const btn = document.getElementById(btnId);
+    const body = document.getElementById(bodyId);
+    const chev = document.getElementById(chevId);
+    if (body) body.classList.toggle('open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (chev) chev.textContent = open ? '閉じる ▲' : '開く ▼';
+  }
+
+  function bindPersistedStudioAccordion(key, btnId, bodyId, chevId) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    applyStudioAccordionState(key, btnId, bodyId, chevId);
+    btn.addEventListener('click', () => {
+      state.studioAccordions[key] = !state.studioAccordions[key];
+      applyStudioAccordionState(key, btnId, bodyId, chevId);
+      saveStudioAccordions();
+    });
+  }
+
+  function updateStudioAccordionSummaries() {
+    // 1. Input Images summary
+    const inputSum = document.getElementById('studioInputAccSummary');
+    if (inputSum) {
+      const isMulti = state.studio.inputMode === 'multi_ref' && state.studio.provider === 'alibaba';
+      if (isMulti) {
+        const cnt = state.studio.refImages.filter((r) => r && r.blob).length;
+        inputSum.textContent = cnt > 0 ? ('マルチ参照 ' + cnt + '/4枚セット済') : 'マルチ参照 0/4枚（未設定）';
+      } else {
+        const hasFirst = Boolean(state.studio.firstFrame && state.studio.firstFrame.blob);
+        const hasLast = Boolean(state.studio.lastFrame && state.studio.lastFrame.blob);
+        if (hasFirst && hasLast) {
+          inputSum.textContent = '開始＋終了フレーム補間（2枚セット済）';
+        } else if (hasFirst) {
+          inputSum.textContent = '通常I2V（開始画像セット済）';
+        } else {
+          inputSum.textContent = '開始画像未設定';
+        }
+      }
+    }
+
+    // 2. Generation Parameters summary
+    const paramsSum = document.getElementById('studioParamsAccSummary');
+    if (paramsSum) {
+      const isFal = state.studio.provider === 'fal';
+      const dur = Number(state.studio.duration) || 5;
+      const audioRow = document.getElementById('audioToggleRow');
+      const audioVisible = !audioRow || audioRow.style.display !== 'none';
+      const audioStr = audioVisible ? (state.studio.audio ? '音声ON' : '音声OFF') : '音声なし';
+      if (isFal) {
+        const fm = FAL_MODELS[state.studio.model] || FAL_MODELS.fal_kling3;
+        paramsSum.textContent = fm.shortLabel + ' / ' + dur + 's / ' + audioStr;
+      } else {
+        const mShort = state.studio.model === 'wan3.0-video-prime' ? 'Wan 3.0 Prime' : 'Wan 3.0';
+        paramsSum.textContent = mShort + ' / ' + (state.studio.resolution || '480P') + ' / ' + dur + 's / ' + audioStr;
+      }
+    }
+
+    // 3. AI Motion Suggestion summary
+    const suggestSum = document.getElementById('aiSuggestAccSummary');
+    if (suggestSum) {
+      const vLabel = (state.studio.aiVisionProvider === 'gemini') ? 'Gemini Vision' : 'Qwen-VL';
+      const cnt = Array.isArray(state.studio.aiSuggestions) ? state.studio.aiSuggestions.length : 0;
+      suggestSum.textContent = vLabel + ' / ' + (cnt > 0 ? (cnt + '案生成済') : '未生成');
+    }
+
+    // 4. Motion Prompt summary
+    const promptSum = document.getElementById('studioPromptAccSummary');
+    if (promptSum) {
+      const styleMeta = PROMPT_GROUP_META[state.studio.motionStyle] || PROMPT_GROUP_META.subtle;
+      const pText = String(state.studio.prompt || '').trim();
+      if (pText) {
+        const preview = pText.length > 26 ? (pText.slice(0, 26) + '…') : pText;
+        promptSum.textContent = styleMeta.label + ' / ' + preview;
+      } else {
+        promptSum.textContent = styleMeta.label + ' / 未入力';
+      }
+    }
+
+    // 5. Timeline summary
+    const tlSum = document.getElementById('timelineAccSummary');
+    if (tlSum) {
+      const dur = Number(state.studio.duration) || 5;
+      const tl = state.studio.timeline || { phases: [] };
+      const phases = Array.isArray(tl.phases) ? tl.phases : [];
+      const filled = phases.filter((p) => p && p.text && p.text.trim()).length;
+      tlSum.textContent = dur + 's / ' + phases.length + 'フェーズ / ' + (filled > 0 ? (filled + '件入力済') : '未入力');
+    }
+  }
+
   function syncInputModeUI() {
     if (state.studio.provider === 'fal' && state.studio.inputMode === 'multi_ref') {
       state.studio.inputMode = 'first_last';
@@ -5240,6 +5784,7 @@ body {
     }
     renderRefQuickInsertBar();
     updateAiSuggestRunBtnLabel();
+    updateStudioAccordionSummaries();
   }
 
   async function assignRefSlot(index, blob) {
@@ -5248,6 +5793,7 @@ body {
       state.studio.refImages[index] = meta;
       renderMultiRefSlots();
       renderRefQuickInsertBar();
+      updateStudioAccordionSummaries();
       return true;
     } catch (e) {
       showToast('参照画像の読み込みに失敗しました', 'err');
@@ -5491,7 +6037,8 @@ body {
     state.studio.timeline = tl;
 
     const accLabel = document.getElementById('timelineAccLabel');
-    if (accLabel) accLabel.textContent = '⏱ タイムライン組立（秒数連動・' + state.studio.duration + 's）';
+    if (accLabel) accLabel.textContent = '5. ⏱ タイムライン組立（秒数連動・' + state.studio.duration + 's）';
+    updateStudioAccordionSummaries();
 
     setActiveSeg('tlPresetPills', tl.preset || '3_slow_start');
 
@@ -5811,7 +6358,6 @@ body {
       rows.push(['音声生成', state.studio.audio ? 'ON' : 'OFF']);
     }
     if (!isFal) {
-      rows.push(['プロンプト自動拡張', state.studio.promptExtend ? 'ON（カット割り注意）' : 'OFF']);
       rows.push(['リージョン', state.settings.aliRegion === 'intl' ? 'intl（シンガポール）' : 'cn（中国北京）']);
     }
     rows.push(['プロジェクトタグ', '#' + cleanTag]);
@@ -5887,7 +6433,7 @@ body {
         duration: Number(state.studio.duration),
         ratio: state.studio.ratio,
         audio: (!isFal || falModel.supportsAudio) ? Boolean(state.studio.audio) : false,
-        promptExtend: !isFal ? Boolean(state.studio.promptExtend) : false,
+        promptExtend: false,
         prompt: state.studio.prompt,
         projectTag: state.studio.projectTag,
         hasLastFrame: hasLastFrame
@@ -6362,11 +6908,18 @@ body {
       row1.appendChild(nextBtn);
       card.appendChild(row1);
 
-      // Row 2: [720P本番化 (Alibaba 480P only)] / 設定をStudioへ戻す / 削除
+      // Row 2: 🎞 コマ割り(0.5s) / [720P本番化] / 設定をStudioへ戻す / 削除
       const canPromote720 = (providerKey === 'alibaba' && clip.resolution === '480P');
       const row2 = document.createElement('div');
-      row2.className = canPromote720 ? 'btn-grid-3' : 'btn-grid-2';
+      row2.className = canPromote720 ? 'btn-grid-4' : 'btn-grid-3';
       row2.style.marginTop = '5px';
+
+      const stripBtn = document.createElement('button');
+      stripBtn.type = 'button';
+      stripBtn.className = 'btn btn-purple btn-sm';
+      stripBtn.textContent = '🎞 コマ割り';
+      stripBtn.addEventListener('click', () => openFilmstripModal(clip));
+      row2.appendChild(stripBtn);
 
       if (canPromote720) {
         const upBtn = document.createElement('button');
@@ -6580,7 +7133,7 @@ body {
     state.studio.duration = Number(job.params.duration) || 5;
     state.studio.ratio = job.params.ratio || 'adaptive';
     state.studio.audio = Boolean(job.params.audio);
-    state.studio.promptExtend = Boolean(job.params.promptExtend);
+    state.studio.promptExtend = false;
     state.studio.prompt = job.params.prompt || '';
     state.studio.projectTag = job.params.projectTag || 'default';
     saveStudioDraft();
@@ -6644,7 +7197,7 @@ body {
     state.studio.duration = allowedDurs.includes(clipDur) ? clipDur : allowedDurs[0];
     state.studio.ratio = (clip.ratio && ['adaptive', '9:16', '16:9', '3:4', '1:1'].includes(clip.ratio)) ? clip.ratio : 'adaptive';
     state.studio.audio = Boolean(clip.hasAudio);
-    state.studio.promptExtend = Boolean(clip.promptExtend);
+    state.studio.promptExtend = false;
     state.studio.prompt = clip.prompt || '';
     state.studio.projectTag = clip.projectTag || 'default';
     saveStudioDraft();
@@ -6895,6 +7448,457 @@ body {
     }
   }
 
+
+  /* ============================================================
+   * Gallery 0.5s Filmstrip Extractor -> SceneFlow Reverse Bridge
+   * (Strict Memory Safety: 320px JPEG thumbs, immediate canvas/video release,
+   *  full original-res PNG only on SceneFlow send)
+   * ============================================================ */
+  function releaseDetachedVideo(videoEl) {
+    if (!videoEl) return;
+    try {
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      videoEl.load();
+    } catch (e) {}
+  }
+
+  function seekVideoElement(videoEl, targetSec) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const timer = setTimeout(() => {
+        if (!done) {
+          done = true;
+          cleanup();
+          resolve();
+        }
+      }, 4000);
+      const onSeeked = () => {
+        if (!done) {
+          done = true;
+          cleanup();
+          resolve();
+        }
+      };
+      const onErr = () => {
+        if (!done) {
+          done = true;
+          cleanup();
+          reject(new Error('動画シークに失敗しました'));
+        }
+      };
+      const cleanup = () => {
+        clearTimeout(timer);
+        videoEl.removeEventListener('seeked', onSeeked);
+        videoEl.removeEventListener('error', onErr);
+      };
+      videoEl.addEventListener('seeked', onSeeked, { once: true });
+      videoEl.addEventListener('error', onErr, { once: true });
+      try {
+        videoEl.currentTime = Math.max(0, targetSec);
+      } catch (e) {
+        if (!done) {
+          done = true;
+          cleanup();
+          reject(e);
+        }
+      }
+    });
+  }
+
+  function waitVideoMetadata(videoEl) {
+    return new Promise((resolve, reject) => {
+      if (videoEl.readyState >= 1 && isFinite(videoEl.duration) && videoEl.duration > 0) {
+        resolve();
+        return;
+      }
+      let done = false;
+      const timer = setTimeout(() => {
+        if (!done) {
+          done = true;
+          cleanup();
+          reject(new Error('動画メタデータの読み込みがタイムアウトしました'));
+        }
+      }, 8000);
+      const onMeta = () => {
+        if (!done) {
+          done = true;
+          cleanup();
+          resolve();
+        }
+      };
+      const onErr = () => {
+        if (!done) {
+          done = true;
+          cleanup();
+          reject(new Error('動画のデコードに失敗しました'));
+        }
+      };
+      const cleanup = () => {
+        clearTimeout(timer);
+        videoEl.removeEventListener('loadedmetadata', onMeta);
+        videoEl.removeEventListener('loadeddata', onMeta);
+        videoEl.removeEventListener('error', onErr);
+      };
+      videoEl.addEventListener('loadedmetadata', onMeta, { once: true });
+      videoEl.addEventListener('loadeddata', onMeta, { once: true });
+      videoEl.addEventListener('error', onErr, { once: true });
+    });
+  }
+
+  function closeFilmstripModal(silent) {
+    state.filmstrip.cancelled = true;
+    state.filmstrip.extracting = false;
+    releaseDetachedVideo(state.filmstrip.extractVideoEl);
+    state.filmstrip.extractVideoEl = null;
+    UrlPool.revokePool('filmstripVideo');
+    UrlPool.revokePool('filmstripThumbs');
+    state.filmstrip.frames = [];
+    state.filmstrip.clip = null;
+    state.filmstrip.selectedIdx = -1;
+    state.filmstrip.selectedTimeSec = 0;
+
+    const grid = document.getElementById('filmstripGrid');
+    if (grid) grid.innerHTML = '';
+    const previewPanel = document.getElementById('filmstripPreviewPanel');
+    if (previewPanel) previewPanel.style.display = 'none';
+    const previewImg = document.getElementById('filmstripPreviewImg');
+    if (previewImg) previewImg.removeAttribute('src');
+
+    const modal = document.getElementById('filmstripModal');
+    if (!silent && modal) {
+      modal.classList.remove('open');
+      syncModalScrollLock();
+    }
+  }
+
+  async function renderFilmstripPreviewAtTime(timeSec) {
+    const clip = state.filmstrip.clip;
+    if (!clip || !clip.videoBlob) return;
+    const seq = ++state.filmstrip.previewSeq;
+
+    const tcEl = document.getElementById('filmstripSelectedTc');
+    const previewPanel = document.getElementById('filmstripPreviewPanel');
+    const previewImg = document.getElementById('filmstripPreviewImg');
+    if (previewPanel) previewPanel.style.display = 'block';
+    if (tcEl) tcEl.textContent = '選択中: ' + timeSec.toFixed(1) + 's';
+
+    // If matches an extracted thumbnail exactly, show immediately first
+    const matched = state.filmstrip.frames.find((f) => Math.abs(f.timeSec - timeSec) < 0.01);
+    if (matched && previewImg) {
+      previewImg.src = matched.thumbUrl;
+      return;
+    }
+
+    // Fine-adjusted timestamp (-0.1s / +0.1s): extract single preview frame & release immediately
+    const videoEl = document.createElement('video');
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.preload = 'auto';
+    const tempVideoUrl = UrlPool.create('filmstripVideo', clip.videoBlob);
+    const canvas = document.createElement('canvas');
+    try {
+      videoEl.src = tempVideoUrl;
+      videoEl.load();
+      await waitVideoMetadata(videoEl);
+      const dur = isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : (Number(clip.durationSec) || 5);
+      const clamped = Math.min(Math.max(0, dur - 0.02), Math.max(0, timeSec));
+      state.filmstrip.selectedTimeSec = Number(clamped.toFixed(2));
+      if (tcEl) tcEl.textContent = '選択中: ' + clamped.toFixed(1) + 's';
+      await seekVideoElement(videoEl, clamped);
+      if (seq !== state.filmstrip.previewSeq) return;
+
+      const vw = videoEl.videoWidth || 640;
+      const vh = videoEl.videoHeight || 360;
+      const scale = Math.min(1, 640 / Math.max(vw, vh));
+      canvas.width = Math.max(1, Math.round(vw * scale));
+      canvas.height = Math.max(1, Math.round(vh * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      const blob = await canvasToJpegBlob(canvas, 0.84);
+      if (blob && seq === state.filmstrip.previewSeq && previewImg) {
+        const previewUrl = UrlPool.create('filmstripThumbs', blob);
+        previewImg.src = previewUrl;
+      }
+    } catch (e) {
+      showToast('微調整プレビューの取得に失敗しました', 'warn');
+    } finally {
+      releaseCanvas(canvas);
+      releaseDetachedVideo(videoEl);
+      UrlPool.revoke(tempVideoUrl);
+    }
+  }
+
+  function selectFilmstripFrame(idx) {
+    const frame = state.filmstrip.frames[idx];
+    if (!frame) return;
+    state.filmstrip.selectedIdx = idx;
+    state.filmstrip.selectedTimeSec = frame.timeSec;
+    document.querySelectorAll('#filmstripGrid .filmstrip-item').forEach((el, i) => {
+      el.classList.toggle('selected', i === idx);
+    });
+    renderFilmstripPreviewAtTime(frame.timeSec);
+  }
+
+  async function stepFilmstripTime(deltaSec) {
+    const clip = state.filmstrip.clip;
+    if (!clip) return;
+    const maxDur = Number(state.filmstrip.durationSec) || Number(clip.durationSec) || 10;
+    const next = Math.min(Math.max(0, maxDur - 0.05), Math.max(0, Number(state.filmstrip.selectedTimeSec || 0) + deltaSec));
+    state.filmstrip.selectedTimeSec = Number(next.toFixed(2));
+    await renderFilmstripPreviewAtTime(state.filmstrip.selectedTimeSec);
+  }
+
+  async function sendSelectedFilmstripFrameToSceneFlow() {
+    const clip = state.filmstrip.clip;
+    if (!clip || !clip.videoBlob) return;
+    const btn = document.getElementById('filmstripSendSceneFlowBtn');
+    const targetSec = Number(state.filmstrip.selectedTimeSec || 0);
+
+    btn.disabled = true;
+    btn.textContent = '⏳ 元解像度で切り出し中...';
+
+    const videoEl = document.createElement('video');
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.preload = 'auto';
+    const tempVideoUrl = UrlPool.create('filmstripVideo', clip.videoBlob);
+    const canvas = document.createElement('canvas');
+    let pngBlob = null;
+    let outW = 0;
+    let outH = 0;
+
+    try {
+      videoEl.src = tempVideoUrl;
+      videoEl.load();
+      await waitVideoMetadata(videoEl);
+      const dur = isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : (Number(clip.durationSec) || 5);
+      const clamped = Math.min(Math.max(0, dur - 0.02), Math.max(0, targetSec));
+      await seekVideoElement(videoEl, clamped);
+
+      const vw = videoEl.videoWidth;
+      const vh = videoEl.videoHeight;
+      if (!vw || !vh) throw new Error('動画フレームの解像度を取得できませんでした');
+
+      // Full original video resolution PNG (no downscale)
+      outW = vw;
+      outH = vh;
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, outW, outH);
+      pngBlob = await canvasToPngBlob(canvas);
+    } catch (e) {
+      showToast('元解像度フレーム抽出エラー: ' + (e.message || '不明なエラー'), 'err');
+      btn.disabled = false;
+      btn.textContent = '🎨 このコマをSceneFlowへ送る';
+      return;
+    } finally {
+      releaseCanvas(canvas);
+      releaseDetachedVideo(videoEl);
+      UrlPool.revoke(tempVideoUrl);
+    }
+
+    btn.disabled = false;
+    btn.textContent = '🎨 このコマをSceneFlowへ送る';
+
+    if (!pngBlob) {
+      showToast('PNGフレームの生成に失敗しました', 'err');
+      return;
+    }
+
+    const timeSec = Number(targetSec.toFixed(2));
+    const recordId = makeId('m2s');
+    const record = {
+      id: recordId,
+      imageBlob: pngBlob,
+      width: outW,
+      height: outH,
+      aspectRatio: computeAspectLabel(outW, outH),
+      sourceClipId: clip.id,
+      timeSec: timeSec,
+      projectTag: clip.projectTag || 'default',
+      prompt: clip.prompt || '',
+      createdAt: Date.now()
+    };
+
+    try {
+      await idbPut(openReverseBridgeDB, 'motion_to_scene', record);
+      const allRecs = await idbGetAll(openReverseBridgeDB, 'motion_to_scene');
+      if (allRecs.length > 5) {
+        allRecs.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+        const toRemove = allRecs.slice(5);
+        for (let i = 0; i < toRemove.length; i++) {
+          await idbDelete(openReverseBridgeDB, 'motion_to_scene', toRemove[i].id);
+        }
+      }
+    } catch (e) {}
+
+    let copiedToClipboard = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.write && typeof window.ClipboardItem === 'function') {
+        await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': pngBlob })]);
+        copiedToClipboard = true;
+      }
+    } catch (e) {
+      copiedToClipboard = false;
+    }
+
+    showToast('元解像度(' + outW + '×' + outH + ' / ' + timeSec.toFixed(1) + 's)をSceneFlowへ送信しました', 'ok');
+
+    const modalHtml =
+      '<table class="confirm-table">' +
+        '<tr><th>解像度</th><td>' + escapeHtml(outW + '×' + outH + ' (' + record.aspectRatio + ')') + '</td></tr>' +
+        '<tr><th>切り出し位置</th><td>' + escapeHtml(timeSec.toFixed(2) + 's') + '</td></tr>' +
+        '<tr><th>送信状態</th><td>' + escapeHtml(copiedToClipboard ? 'DB保存＋クリップボードコピー済' : 'DB保存済') + '</td></tr>' +
+      '</table>' +
+      '<p style="margin:0; font-size:0.76rem; color:var(--text-sub); line-height:1.45;">SceneFlowの逆送信キュー（最新5件）へ保存しました。</p>';
+
+    const choice = await openConfirmModal({
+      title: 'SceneFlowへ送信完了',
+      html: modalHtml,
+      buttons: [
+        { label: 'SceneFlowを開く', value: 'open_sf', cls: 'btn-primary' },
+        { label: 'このコマをPNG保存', value: 'download_png', cls: 'btn' },
+        { label: '閉じる', value: 'close', cls: 'btn-ghost' }
+      ]
+    });
+
+    if (choice === 'open_sf') {
+      const base = String(state.settings.sceneflowUrl || DEFAULT_SCENEFLOW_URL).trim() || DEFAULT_SCENEFLOW_URL;
+      const sep = base.indexOf('?') === -1 ? '?' : '&';
+      window.open(base + sep + 'from=motionflow&id=' + encodeURIComponent(recordId), '_blank', 'noopener');
+    } else if (choice === 'download_png') {
+      const tag = sanitizeTag(clip.projectTag || 'default');
+      const fname = 'MotionFlow_frame_' + tag + '_' + timeSec.toFixed(1) + 's.png';
+      const dlUrl = UrlPool.create('temp', pngBlob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => UrlPool.revoke(dlUrl), 5000);
+      showToast('PNG保存を開始しました: ' + fname, 'ok');
+    }
+  }
+
+  async function openFilmstripModal(clip) {
+    if (!clip || !clip.videoBlob) {
+      showToast('動画データが見つかりません', 'warn');
+      return;
+    }
+    closeFilmstripModal(true);
+    state.filmstrip.clip = clip;
+    state.filmstrip.cancelled = false;
+    state.filmstrip.extracting = true;
+    state.filmstrip.frames = [];
+    state.filmstrip.selectedIdx = -1;
+
+    const modal = document.getElementById('filmstripModal');
+    const titleEl = document.getElementById('filmstripModalTitle');
+    const statusEl = document.getElementById('filmstripStatusText');
+    const cancelBtn = document.getElementById('filmstripCancelBtn');
+    const grid = document.getElementById('filmstripGrid');
+
+    titleEl.textContent = '🎞 コマ割り（0.5s）— #' + (clip.projectTag || 'default');
+    statusEl.textContent = '動画を読み込み中...';
+    cancelBtn.style.display = 'inline-flex';
+    grid.innerHTML = '';
+
+    modal.classList.add('open');
+    syncModalScrollLock();
+
+    const videoEl = document.createElement('video');
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.preload = 'auto';
+    state.filmstrip.extractVideoEl = videoEl;
+
+    const videoUrl = UrlPool.create('filmstripVideo', clip.videoBlob);
+
+    try {
+      videoEl.src = videoUrl;
+      videoEl.load();
+      await waitVideoMetadata(videoEl);
+      if (state.filmstrip.cancelled) return;
+
+      const dur = (isFinite(videoEl.duration) && videoEl.duration > 0)
+        ? videoEl.duration
+        : (Number(clip.durationSec) || 5);
+      state.filmstrip.durationSec = dur;
+      const maxSeek = Math.max(0, dur - 0.05);
+
+      const timestamps = [];
+      for (let t = 0; t <= maxSeek + 0.001; t += FILMSTRIP_STEP_SEC) {
+        timestamps.push(Number(Math.min(maxSeek, t).toFixed(2)));
+      }
+      if (timestamps.length === 0 || (maxSeek - timestamps[timestamps.length - 1]) > 0.15) {
+        timestamps.push(Number(maxSeek.toFixed(2)));
+      }
+
+      const total = timestamps.length;
+      for (let i = 0; i < total; i++) {
+        if (state.filmstrip.cancelled) break;
+        const ts = timestamps[i];
+        statusEl.textContent = '抽出中 ' + (i + 1) + ' / ' + total + ' コマ... (' + ts.toFixed(1) + 's)';
+        await seekVideoElement(videoEl, ts);
+        if (state.filmstrip.cancelled) break;
+
+        const vw = videoEl.videoWidth || 320;
+        const vh = videoEl.videoHeight || 180;
+        const scale = Math.min(1, FILMSTRIP_THUMB_MAX_EDGE / Math.max(vw, vh));
+        const dstW = Math.max(1, Math.round(vw * scale));
+        const dstH = Math.max(1, Math.round(vh * scale));
+
+        const canvas = document.createElement('canvas');
+        let thumbBlob = null;
+        try {
+          canvas.width = dstW;
+          canvas.height = dstH;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(videoEl, 0, 0, dstW, dstH);
+          thumbBlob = await canvasToJpegBlob(canvas, 0.78);
+        } finally {
+          releaseCanvas(canvas);
+        }
+
+        if (state.filmstrip.cancelled) break;
+        if (thumbBlob) {
+          const thumbUrl = UrlPool.create('filmstripThumbs', thumbBlob);
+          const frameIdx = state.filmstrip.frames.length;
+          state.filmstrip.frames.push({ timeSec: ts, thumbUrl: thumbUrl });
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filmstrip-item';
+          btn.innerHTML =
+            '<img src="' + escapeHtml(thumbUrl) + '" alt="' + ts.toFixed(1) + 's">' +
+            '<span class="filmstrip-tc-badge">' + ts.toFixed(1) + 's</span>';
+          btn.addEventListener('click', () => selectFilmstripFrame(frameIdx));
+          grid.appendChild(btn);
+        }
+      }
+
+      if (state.filmstrip.cancelled) {
+        statusEl.textContent = '抽出を中止しました（' + state.filmstrip.frames.length + 'コマ取得済）';
+      } else {
+        statusEl.textContent = '全 ' + state.filmstrip.frames.length + ' コマ抽出完了（タップで拡大・SceneFlow送信）';
+      }
+    } catch (e) {
+      statusEl.textContent = '抽出エラー: ' + (e.message || '不明なエラー');
+      showToast('コマ割り抽出エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      state.filmstrip.extracting = false;
+      cancelBtn.style.display = 'none';
+      releaseDetachedVideo(videoEl);
+      if (state.filmstrip.extractVideoEl === videoEl) {
+        state.filmstrip.extractVideoEl = null;
+      }
+      UrlPool.revokePool('filmstripVideo');
+    }
+  }
+
   function closeVideoModal(silent) {
     const modal = document.getElementById('videoModal');
     const video = document.getElementById('playerVideo');
@@ -7013,19 +8017,24 @@ body {
       showToast('翻訳元の本文が空です', 'warn');
       return;
     }
-    if (!ensureGeminiReady()) return;
+    if (!ensureAssistLlmReady()) return;
 
     btn.disabled = true;
     btn.textContent = '⏳ 翻訳中...';
     try {
-      const rawContent = await callGeminiLlm([{ text: JA_TRANSLATE_SYSTEM_PROMPT + '\n\n' + item.body }], '');
-      const ja = cleanJaTranslation(rawContent);
+      const res = await callAssistLlm({
+        systemPrompt: JA_TRANSLATE_SYSTEM_PROMPT,
+        userPrompt: item.body,
+        visionImages: [],
+        responseMimeType: ''
+      });
+      const ja = cleanJaTranslation(res.text);
       if (!ja) throw new Error('日本語訳が空でした');
       item.translationJa = ja;
       item.summaryJa = ja;
       saveVaultPrompts();
       if (jaArea) jaArea.value = ja;
-      showToast('日本語訳を生成・保存しました（Gemini）', 'ok');
+      showToast('日本語訳を生成・保存しました（' + res.providerLabel + '）', 'ok');
     } catch (e) {
       showToast('日本語訳エラー: ' + (e.message || '不明なエラー'), 'err');
     } finally {
@@ -7097,16 +8106,18 @@ body {
       showToast('分解元のプロンプト本文が空です', 'warn');
       return;
     }
-    if (!ensureGeminiReady()) return;
+    if (!ensureAssistLlmReady()) return;
 
     btn.disabled = true;
     btn.textContent = '⏳ 分解中...';
     try {
-      const rawContent = await callGeminiLlm(
-        [{ text: DECOMPOSE_SYSTEM_PROMPT + '\n\nPrompt to decompose:\n' + item.body }],
-        'application/json'
-      );
-      const extracted = safeParseDecomposeJson(rawContent);
+      const res = await callAssistLlm({
+        systemPrompt: DECOMPOSE_SYSTEM_PROMPT,
+        userPrompt: 'Prompt to decompose:\n' + item.body,
+        visionImages: [],
+        responseMimeType: 'application/json'
+      });
+      const extracted = safeParseDecomposeJson(res.text);
       if (extracted.length === 0) {
         throw new Error('有効なパーツを抽出できませんでした');
       }
@@ -7688,11 +8699,12 @@ body {
   }
 
   const SETTINGS_SAVE_META = {
-    relay: { btnId: 'saveRelaySettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
-    alibaba: { btnId: 'saveAlibabaSettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
-    fal: { btnId: 'saveFalSettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
-    gemini: { btnId: 'saveGeminiSettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
-    fx: { btnId: 'saveFxSettingsBtn', cleanLabel: '為替レートを保存', dirtyLabel: '為替レートを保存（未保存）' }
+    relay: { btnId: 'saveRelaySettingsBtn', cleanLabel: '保存', dirtyLabel: '保存*' },
+    alibaba: { btnId: 'saveAlibabaSettingsBtn', cleanLabel: '保存', dirtyLabel: '保存*' },
+    fal: { btnId: 'saveFalSettingsBtn', cleanLabel: '保存', dirtyLabel: '保存*' },
+    gemini: { btnId: 'saveGeminiSettingsBtn', cleanLabel: '保存', dirtyLabel: '保存*' },
+    aiAssist: { btnId: 'saveAiAssistSettingsBtn', cleanLabel: '保存', dirtyLabel: '保存*' },
+    fx: { btnId: 'saveFxSettingsBtn', cleanLabel: '保存', dirtyLabel: '保存*' }
   };
 
   function setSettingsSectionDirty(sectionKey, isDirty) {
@@ -7702,7 +8714,6 @@ body {
     const btn = document.getElementById(meta.btnId);
     if (!btn) return;
     btn.classList.toggle('btn-warn', Boolean(isDirty));
-    btn.classList.toggle('btn-primary', !isDirty);
     btn.textContent = isDirty ? meta.dirtyLabel : meta.cleanLabel;
   }
 
@@ -7711,6 +8722,7 @@ body {
     document.getElementById('settingRelayToken').value = state.settings.relayToken || '';
     document.getElementById('settingApiKey').value = state.settings.dashscopeApiKey || '';
     document.getElementById('settingQwenVlModel').value = state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL;
+    document.getElementById('settingQwenTextModel').value = state.settings.qwenTextModel || DEFAULT_QWEN_TEXT_MODEL;
     document.getElementById('settingFalApiKey').value = state.settings.falApiKey || '';
     const eps = Object.assign({}, DEFAULT_FAL_ENDPOINTS, state.settings.falEndpoints || {});
     document.getElementById('settingEpKling').value = eps.fal_kling3;
@@ -7721,10 +8733,14 @@ body {
     document.getElementById('settingSceneflowUrl').value = state.settings.sceneflowUrl || DEFAULT_SCENEFLOW_URL;
 
     state.pendingSettings.aliRegion = state.settings.aliRegion || 'cn';
+    state.pendingSettings.aiVisionProvider = state.settings.aiVisionProvider || state.studio.aiVisionProvider || 'qwen';
+    state.pendingSettings.aiTextProvider = state.settings.aiTextProvider === 'qwen' ? 'qwen' : 'gemini';
     state.pendingSettings.fxRate = Number(state.settings.fxRate) || 162;
     state.pendingSettings.cnyFxRate = Number(state.settings.cnyFxRate) || 22;
 
     setActiveSeg('regionPills', state.pendingSettings.aliRegion);
+    setActiveSeg('settingAiVisionProviderPills', state.pendingSettings.aiVisionProvider);
+    setActiveSeg('settingAiTextProviderPills', state.pendingSettings.aiTextProvider);
     document.getElementById('fxRateDisplay').textContent = state.pendingSettings.fxRate + '円';
     document.getElementById('cnyFxRateDisplay').textContent = state.pendingSettings.cnyFxRate + '円';
     updateToggleBtn('exportSecretsToggleBtn', state.settings.exportIncludeSecrets);
@@ -7749,7 +8765,7 @@ body {
     const inputWorkerUrl = document.getElementById('settingWorkerUrl').value;
     const inputRelayToken = document.getElementById('settingRelayToken').value;
     const workerUrl = normalizeWorkerUrl(inputWorkerUrl);
-    const unsavedNote = state.settingsDirty.relay ? '\n※未保存の入力値でテストしました（確定するには「設定を保存」を押してください）' : '';
+    const unsavedNote = state.settingsDirty.relay ? '\n※未保存の入力値でテストしました（確定するには「保存」を押してください）' : '';
 
     if (!workerUrl) {
       box.className = 'health-result show err';
@@ -8062,6 +9078,7 @@ body {
     document.getElementById('lastClearBtn').addEventListener('click', () => {
       state.studio.lastFrame = null;
       renderStudioFrame('last');
+      updateStudioAccordionSummaries();
     });
 
     // Studio Provider & Params
@@ -8071,7 +9088,7 @@ body {
         if (!FAL_MODELS[state.studio.model]) state.studio.model = 'fal_kling3';
         if (state.studio.inputMode === 'multi_ref') {
           state.studio.inputMode = 'first_last';
-          showToast('fal.ai切替のため首尾フレームモードへ戻しました', 'warn');
+          showToast('fal.ai切替のため通常I2V／開始＋終了補間モードへ戻しました', 'warn');
         }
       } else {
         if (state.studio.model !== 'wan3.0-video' && state.studio.model !== 'wan3.0-video-prime') {
@@ -8108,17 +9125,18 @@ body {
       state.studio.audioStyle = val;
       saveStudioDraft();
     });
-    document.getElementById('promptExtendToggleBtn').addEventListener('click', () => {
-      state.studio.promptExtend = !state.studio.promptExtend;
-      updateToggleBtn('promptExtendToggleBtn', state.studio.promptExtend);
-      saveStudioDraft();
-    });
 
-    // AI Motion Suggestion Accordion
-    bindAccordion('aiSuggestAccBtn', 'aiSuggestAccBody', 'aiSuggestAccChevron');
+    // Unified Persisted Studio Accordions
+    bindPersistedStudioAccordion('input', 'studioInputAccBtn', 'studioInputAccBody', 'studioInputAccChevron');
+    bindPersistedStudioAccordion('params', 'studioParamsAccBtn', 'studioParamsAccBody', 'studioParamsAccChevron');
+    bindPersistedStudioAccordion('aiSuggest', 'aiSuggestAccBtn', 'aiSuggestAccBody', 'aiSuggestAccChevron');
+    bindPersistedStudioAccordion('prompt', 'studioPromptAccBtn', 'studioPromptAccBody', 'studioPromptAccChevron');
+    bindPersistedStudioAccordion('timeline', 'timelineAccBtn', 'timelineAccBody', 'timelineAccChevron');
+
     bindSegGroup('aiVisionPills', (val) => {
       state.studio.aiVisionProvider = val;
       saveStudioDraft();
+      updateStudioAccordionSummaries();
     });
     document.getElementById('aiSuggestRunBtn').addEventListener('click', runAiMotionSuggestion);
 
@@ -8137,6 +9155,7 @@ body {
       state.studio.prompt = ev.target.value;
       renderStudioJaPreview();
       saveStudioDraft();
+      updateStudioAccordionSummaries();
     });
     document.getElementById('studioJaRegenBtn').addEventListener('click', regenerateStudioJaTranslation);
     document.getElementById('promptTranslateBtn').addEventListener('click', buildAiDirectedPrompt);
@@ -8156,6 +9175,7 @@ body {
       state.studio.lastJaPrompt = '';
       renderStudioJaPreview();
       saveStudioDraft();
+      updateStudioAccordionSummaries();
     });
     document.getElementById('promptSaveVaultBtn').addEventListener('click', () => {
       openPromptModal(
@@ -8165,8 +9185,7 @@ body {
         state.studio.lastJaPrompt || ''
       );
     });
-    // Phase 4: Timeline Builder
-    bindAccordion('timelineAccBtn', 'timelineAccBody', 'timelineAccChevron');
+    // Timeline Builder
     bindSegGroup('tlPresetPills', (val) => {
       state.studio.timeline.preset = val;
       recalcTimelineForDuration(state.studio.duration, true);
@@ -8278,6 +9297,20 @@ body {
     document.getElementById('videoModalDownloadBtn').addEventListener('click', () => {
       if (state.activeVideoClip) triggerClipDownload(state.activeVideoClip);
     });
+    document.getElementById('openFilmstripFromModalBtn').addEventListener('click', () => {
+      if (state.activeVideoClip) {
+        const clipRef = state.activeVideoClip;
+        openFilmstripModal(clipRef);
+      }
+    });
+    document.getElementById('filmstripModalCloseBtn').addEventListener('click', () => closeFilmstripModal(false));
+    document.getElementById('filmstripModalDismissBtn').addEventListener('click', () => closeFilmstripModal(false));
+    document.getElementById('filmstripCancelBtn').addEventListener('click', () => {
+      state.filmstrip.cancelled = true;
+    });
+    document.getElementById('filmstripStepBackBtn').addEventListener('click', () => stepFilmstripTime(-0.1));
+    document.getElementById('filmstripStepFwdBtn').addEventListener('click', () => stepFilmstripTime(0.1));
+    document.getElementById('filmstripSendSceneFlowBtn').addEventListener('click', sendSelectedFilmstripFrameToSceneFlow);
 
     // Settings Inputs (Dirty Tracking -> Explicit Save Buttons per Section)
     ['settingWorkerUrl', 'settingRelayToken', 'settingSceneflowUrl'].forEach((id) => {
@@ -8292,7 +9325,7 @@ body {
       showToast('Relay設定を保存しました', 'ok');
     });
 
-    ['settingApiKey', 'settingQwenVlModel'].forEach((id) => {
+    ['settingApiKey', 'settingQwenVlModel', 'settingQwenTextModel'].forEach((id) => {
       document.getElementById(id).addEventListener('input', () => setSettingsSectionDirty('alibaba', true));
     });
     bindSegGroup('regionPills', (val) => {
@@ -8303,9 +9336,30 @@ body {
       state.settings.aliRegion = state.pendingSettings.aliRegion || 'cn';
       state.settings.dashscopeApiKey = document.getElementById('settingApiKey').value;
       state.settings.qwenVlModel = document.getElementById('settingQwenVlModel').value.trim() || DEFAULT_QWEN_VL_MODEL;
+      state.settings.qwenTextModel = document.getElementById('settingQwenTextModel').value.trim() || DEFAULT_QWEN_TEXT_MODEL;
       saveSettings();
       setSettingsSectionDirty('alibaba', false);
       showToast('Alibaba Cloud設定を保存しました', 'ok');
+    });
+
+    bindSegGroup('settingAiVisionProviderPills', (val) => {
+      state.pendingSettings.aiVisionProvider = val;
+      setSettingsSectionDirty('aiAssist', true);
+    });
+    bindSegGroup('settingAiTextProviderPills', (val) => {
+      state.pendingSettings.aiTextProvider = val;
+      setSettingsSectionDirty('aiAssist', true);
+    });
+    document.getElementById('saveAiAssistSettingsBtn').addEventListener('click', () => {
+      state.settings.aiVisionProvider = state.pendingSettings.aiVisionProvider || 'qwen';
+      state.settings.aiTextProvider = state.pendingSettings.aiTextProvider === 'qwen' ? 'qwen' : 'gemini';
+      state.studio.aiVisionProvider = state.settings.aiVisionProvider;
+      setActiveSeg('aiVisionPills', state.studio.aiVisionProvider);
+      saveSettings();
+      saveStudioDraft();
+      setSettingsSectionDirty('aiAssist', false);
+      updateStudioAccordionSummaries();
+      showToast('AIアシスト設定を保存しました', 'ok');
     });
 
     ['settingFalApiKey', 'settingEpKling', 'settingEpMinimax', 'settingEpGrok'].forEach((id) => {
@@ -8316,7 +9370,7 @@ body {
       document.getElementById('settingEpMinimax').value = DEFAULT_FAL_ENDPOINTS.fal_minimax;
       document.getElementById('settingEpGrok').value = DEFAULT_FAL_ENDPOINTS.fal_grok;
       setSettingsSectionDirty('fal', true);
-      showToast('エンドポイント初期値を入力欄へ戻しました。「設定を保存」で確定してください', 'warn');
+      showToast('エンドポイント初期値を入力欄へ戻しました。「保存」で確定してください', 'warn');
     });
     document.getElementById('saveFalSettingsBtn').addEventListener('click', () => {
       state.settings.falApiKey = document.getElementById('settingFalApiKey').value;
@@ -8435,10 +9489,12 @@ body {
     // Centralized Escape Key (Closes topmost modal only)
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;
-      if (document.getElementById('videoModal').classList.contains('open')) {
-        closeVideoModal(false);
-      } else if (document.getElementById('confirmModal').classList.contains('open')) {
+      if (document.getElementById('confirmModal').classList.contains('open')) {
         closeConfirmModal(null);
+      } else if (document.getElementById('filmstripModal').classList.contains('open')) {
+        closeFilmstripModal(false);
+      } else if (document.getElementById('videoModal').classList.contains('open')) {
+        closeVideoModal(false);
       } else if (document.getElementById('partPickerModal').classList.contains('open')) {
         closePartPickerModal();
       } else if (document.getElementById('decomposeModal').classList.contains('open')) {
@@ -8463,11 +9519,13 @@ body {
   }
 
   async function init() {
+    loadStudioAccordions();
     restoreStudioDraft();
     bindAllEvents();
     syncSettingsUI();
     await refreshClipsCache();
     syncStudioControls();
+    updateStudioAccordionSummaries();
     updateQueueBadge();
 
     // Phase 4.5 startup migration: remove legacy SUCCEEDED jobs from queue (clips live in Gallery)
