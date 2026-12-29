@@ -1528,18 +1528,21 @@ body {
 /* Unified Studio Accordion Header & Summary */
 .studio-acc-trigger {
   width: 100%;
-  min-height: 34px;
+  min-height: 32px;
   background: transparent;
   border: none;
   color: var(--text);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   padding: 0;
   font-family: inherit;
   cursor: pointer;
   text-align: left;
+}
+.studio-acc-trigger[aria-expanded="true"] {
+  min-height: 26px;
 }
 .studio-acc-trigger:active {
   opacity: 0.72;
@@ -1554,13 +1557,27 @@ body {
 .studio-acc-title-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  flex-wrap: wrap;
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 .studio-acc-title {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 700;
   color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-acc-title-row .card-sub,
+.studio-acc-title-row .ai-type-badge {
+  flex-shrink: 0;
+  max-width: 44%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .studio-acc-summary {
   font-size: 0.69rem;
@@ -1569,6 +1586,97 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 500;
+}
+.studio-acc-trigger[aria-expanded="true"] .studio-acc-summary {
+  display: none;
+}
+
+/* Dismissible Tips System (Zero Prohibited CSS) */
+.tip-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 7px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  font-size: 0.70rem;
+  color: var(--text-sub);
+  line-height: 1.38;
+}
+.tip-box.tip-hidden {
+  display: none !important;
+}
+.tip-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+.tip-close-btn {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.tip-close-btn:active {
+  opacity: 0.72;
+}
+.tips-mgr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 5px;
+}
+.tips-mgr-label {
+  font-size: 0.73rem;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* 4-Category Audio Badge & Part JA Translation Box */
+.ai-type-audio {
+  border-color: rgba(236, 72, 153, 0.5);
+  color: #f9a8d4;
+  background: rgba(236, 72, 153, 0.14);
+}
+.part-ja-line {
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 7px;
+  margin-bottom: 7px;
+  word-break: break-word;
+  line-height: 1.38;
+}
+.part-ja-empty {
+  color: var(--text-muted);
+  font-style: normal;
 }
 
 /* Vault 5-Chip Single-Row Filter (Never Wraps Even at 360px) */
@@ -1937,7 +2045,7 @@ body {
       <button type="button" class="studio-acc-trigger" id="studioInputAccBtn" aria-expanded="true">
         <div class="studio-acc-left">
           <div class="studio-acc-title-row">
-            <span class="studio-acc-title">1. 入力画像・参照画像</span>
+            <span class="studio-acc-title">入力画像・参照画像</span>
           </div>
           <span class="studio-acc-summary" id="studioInputAccSummary">開始画像未設定</span>
         </div>
@@ -1948,7 +2056,7 @@ body {
           <button type="button" class="seg-btn active" data-val="first_last">通常I2V / 開始＋終了補間</button>
           <button type="button" class="seg-btn" data-val="multi_ref">マルチ参照 (Wan 3.0)</button>
         </div>
-        <div class="muted-note" style="margin-bottom:8px;">1枚で通常I2V、終了画像を追加すると開始→終了を補間。別角度の一貫性・背景合成は「マルチ参照」を選択</div>
+        <div class="tip-box" data-tip-id="studio_input_mode"><span class="tip-text">1枚で通常I2V、終了画像を追加すると開始→終了を補間。別角度の一貫性・背景合成は「マルチ参照」を選択</span><button type="button" class="tip-close-btn" data-dismiss-tip="studio_input_mode" aria-label="ヒントを非表示">✕</button></div>
 
         <!-- Multi-Reference Images (Wan 3.0 Exclusive, 1-4 images) -->
         <div id="multiRefCard" style="display:none;">
@@ -1957,7 +2065,7 @@ body {
             <span class="card-sub" id="multiRefCountSub">0 / 4枚</span>
           </div>
           <div class="ref-grid-2x2" id="multiRefGrid"></div>
-          <div class="muted-note">※複数角度やキャラ＋背景画像をセットすると「✨ AI演出」「AIモーション提案」が自動解析して Image 1〜4 を組み合わせます（自動6MB最適化）</div>
+          <div class="tip-box" data-tip-id="studio_multi_ref"><span class="tip-text">※複数角度やキャラ＋背景画像をセットすると「✨ AI演出」「AIモーション提案」が自動解析して Image 1〜4 を組み合わせます（自動6MB最適化）</span><button type="button" class="tip-close-btn" data-dismiss-tip="studio_multi_ref" aria-label="ヒントを非表示">✕</button></div>
           <input type="file" accept="image/*" id="refFileInput" class="hidden-file-input">
         </div>
 
@@ -2012,7 +2120,7 @@ body {
       <button type="button" class="studio-acc-trigger" id="studioParamsAccBtn" aria-expanded="false">
         <div class="studio-acc-left">
           <div class="studio-acc-title-row">
-            <span class="studio-acc-title">2. 生成パラメータ</span>
+            <span class="studio-acc-title">生成パラメータ</span>
             <span class="card-sub" id="paramProviderBadge">Alibaba Wan 3.0</span>
           </div>
           <span class="studio-acc-summary" id="studioParamsAccSummary">Wan 3.0 / 480P / 5s / 音声OFF</span>
@@ -2082,7 +2190,7 @@ body {
       <button type="button" class="studio-acc-trigger" id="aiSuggestAccBtn" aria-expanded="false">
         <div class="studio-acc-left">
           <div class="studio-acc-title-row">
-            <span class="studio-acc-title">3. ✨ AIモーション提案（画像から3案生成）</span>
+            <span class="studio-acc-title">✨ AIモーション提案（画像から3案生成）</span>
           </div>
           <span class="studio-acc-summary" id="aiSuggestAccSummary">Qwen-VL / 未生成</span>
         </div>
@@ -2154,13 +2262,20 @@ body {
           </div>
         </div>
 
+        <div class="tip-box" data-tip-id="studio_ref_video"><span class="tip-text">※4MB以下はGemini直接解析（音声込）、4MB超やQwen-VL時は自動でキーフレーム抽出解析になります</span><button type="button" class="tip-close-btn" data-dismiss-tip="studio_ref_video" aria-label="ヒントを非表示">✕</button></div>
+
         <div class="field-group">
           <div class="field-label"><span>出力ターゲット秒数</span></div>
-          <div class="seg-group seg-4" id="refVideoDurPills">
-            <button type="button" class="seg-btn active" data-val="studio" id="refVideoDurStudioBtn">Studio連動(5s)</button>
-            <button type="button" class="seg-btn" data-val="5">5秒</button>
-            <button type="button" class="seg-btn" data-val="8">8秒</button>
-            <button type="button" class="seg-btn" data-val="10">10秒</button>
+          <div id="refVideoDurPills">
+            <div class="seg-group seg-2" style="margin-bottom:5px;">
+              <button type="button" class="seg-btn active" data-val="auto" id="refVideoDurAutoBtn">元動画(自動)</button>
+              <button type="button" class="seg-btn" data-val="studio" id="refVideoDurStudioBtn">生成設定(5s)</button>
+            </div>
+            <div class="seg-group seg-3">
+              <button type="button" class="seg-btn" data-val="5">5秒</button>
+              <button type="button" class="seg-btn" data-val="8">8秒</button>
+              <button type="button" class="seg-btn" data-val="10">10秒</button>
+            </div>
           </div>
         </div>
 
@@ -2282,7 +2397,7 @@ body {
       <button type="button" class="studio-acc-trigger" id="studioPromptAccBtn" aria-expanded="true">
         <div class="studio-acc-left">
           <div class="studio-acc-title-row">
-            <span class="studio-acc-title">4. モーションプロンプト</span>
+            <span class="studio-acc-title">モーションプロンプト</span>
             <span class="ai-type-badge ai-type-subtle" id="studioMotionStyleBadge">自然・安定</span>
           </div>
           <span class="studio-acc-summary" id="studioPromptAccSummary">自然・安定 / 未入力</span>
@@ -2321,10 +2436,11 @@ body {
             <span class="accordion-chevron" id="motionChipsAccChevron">開く ▼</span>
           </button>
           <div class="accordion-body" id="motionChipsAccBody">
-            <div class="seg-group seg-3" id="studioPartCatPills" style="margin-bottom:7px;">
+            <div class="seg-group seg-4" id="studioPartCatPills" style="margin-bottom:7px;">
               <button type="button" class="seg-btn active" data-val="subtle">自然・安定</button>
               <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
               <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
+              <button type="button" class="seg-btn" data-val="audio">音声・環境音</button>
             </div>
             <div class="chip-group" id="studioPartChips"></div>
             <button type="button" class="btn btn-ghost btn-sm btn-block" id="openPartsVaultBtn" style="margin-top:8px;">⚙ Vaultでパーツを追加・編集</button>
@@ -2338,7 +2454,7 @@ body {
       <button type="button" class="studio-acc-trigger" id="timelineAccBtn" aria-expanded="false">
         <div class="studio-acc-left">
           <div class="studio-acc-title-row">
-            <span class="studio-acc-title" id="timelineAccLabel">5. ⏱ タイムライン組立（秒数連動・5s）</span>
+            <span class="studio-acc-title" id="timelineAccLabel">⏱ タイムライン組立（5s）</span>
           </div>
           <span class="studio-acc-summary" id="timelineAccSummary">5s / 3フェーズ / 未入力</span>
         </div>
@@ -2381,7 +2497,7 @@ body {
     <!-- Project Tag -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">5. プロジェクトタグ</h2>
+        <h2 class="card-title">プロジェクトタグ</h2>
         <span class="card-sub">編集アプリ連携用</span>
       </div>
       <input type="text" id="projectTagInput" class="text-input" value="default" placeholder="default">
@@ -2441,17 +2557,11 @@ body {
     <div id="vaultPartsPane" style="display:none;">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">系統・役割絞り込み</h2>
+          <h2 class="card-title">カテゴリ絞り込み</h2>
           <span class="card-sub" id="vaultPartCountSub">0件</span>
         </div>
-        <div class="field-group" style="margin-bottom:6px;">
-          <div class="field-label"><span>系統</span></div>
-          <div class="chip-group" id="vaultPartCatFilterPills"></div>
-        </div>
-        <div class="field-group">
-          <div class="field-label"><span>役割スロット</span></div>
-          <div class="chip-group" id="vaultPartSlotFilterPills"></div>
-        </div>
+        <div class="chip-group-5-nowrap" id="vaultPartCatFilterPills"></div>
+        <div class="tip-box" data-tip-id="vault_parts_guide"><span class="tip-text">※Studio追加時、カテゴリに応じて自然な位置（カメラ演出＝先頭／動き＝本文／音声＝末尾）へ自動挿入されます</span><button type="button" class="tip-close-btn" data-dismiss-tip="vault_parts_guide" aria-label="ヒントを非表示">✕</button></div>
       </div>
       <div style="margin-bottom:8px;">
         <button type="button" class="btn btn-primary btn-block" id="addVaultPartBtn">＋ 新規動作パーツを追加</button>
@@ -2462,106 +2572,136 @@ body {
 
   <!-- ==================== TAB 4: SETTINGS ==================== -->
   <section id="viewSettings" class="tab-view">
-    <!-- 1. Relay Settings -->
+    <!-- Relay Settings (Default Closed) -->
     <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">1. Relay設定</h2>
-        <span class="card-sub">Cloudflare Worker</span>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>Worker URL</span></div>
-        <input type="url" id="settingWorkerUrl" class="text-input" placeholder="https://motionflow-relay.yongjingxiuhe.workers.dev" autocomplete="off">
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>X-Relay-Token</span></div>
-        <div class="input-with-btn">
-          <input type="password" id="settingRelayToken" class="text-input" placeholder="トークンを入力" autocomplete="off">
-          <button type="button" class="btn btn-sm btn-compact-save" id="saveRelaySettingsBtn">保存</button>
-          <button type="button" class="btn btn-sm" id="toggleRelayTokenBtn">表示</button>
+      <button type="button" class="studio-acc-trigger" id="settingsRelayAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">Relay設定</span>
+            <span class="card-sub">Cloudflare Worker</span>
+          </div>
+          <span class="studio-acc-summary" id="settingsRelayAccSummary">未設定</span>
         </div>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>SceneFlow URL（静止画逆送信先）</span></div>
-        <input type="url" id="settingSceneflowUrl" class="text-input" placeholder="https://yongjingxiuhe.github.io/sceneflow/" autocomplete="off">
-      </div>
-      <div style="margin-top:8px;">
-        <button type="button" class="btn btn-sm btn-block" id="testHealthBtn">接続テスト</button>
-      </div>
-      <div id="healthResultBox" class="health-result"></div>
-    </section>
-
-    <!-- 2. Alibaba Cloud Settings -->
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">2. Alibaba Cloud設定</h2>
-        <span class="card-sub">Wan 3.0 / Qwen</span>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>リージョン（X-Ali-Region）</span></div>
-        <div class="seg-group seg-2" id="regionPills">
-          <button type="button" class="seg-btn active" data-val="cn">cn（中国北京）</button>
-          <button type="button" class="seg-btn" data-val="intl">intl（シンガポール）</button>
+        <span class="accordion-chevron" id="settingsRelayAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="settingsRelayAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>Worker URL</span></div>
+          <input type="url" id="settingWorkerUrl" class="text-input" placeholder="https://motionflow-relay.yongjingxiuhe.workers.dev" autocomplete="off">
         </div>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>DashScope API Key</span></div>
-        <div class="input-with-btn">
-          <input type="password" id="settingApiKey" class="text-input" placeholder="sk-..." autocomplete="off">
-          <button type="button" class="btn btn-sm btn-compact-save" id="saveAlibabaSettingsBtn">保存</button>
-          <button type="button" class="btn btn-sm" id="toggleApiKeyBtn">表示</button>
+        <div class="field-group">
+          <div class="field-label"><span>X-Relay-Token</span></div>
+          <div class="input-with-btn">
+            <input type="password" id="settingRelayToken" class="text-input" placeholder="トークンを入力" autocomplete="off">
+            <button type="button" class="btn btn-sm btn-compact-save" id="saveRelaySettingsBtn">保存</button>
+            <button type="button" class="btn btn-sm" id="toggleRelayTokenBtn">表示</button>
+          </div>
         </div>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>Qwen-VLモデル名（画像解析・提案用）</span></div>
-        <input type="text" id="settingQwenVlModel" class="text-input" placeholder="qwen3-vl-plus" autocomplete="off">
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>Qwenテキストモデル名（翻訳・AI演出・分解用）</span></div>
-        <input type="text" id="settingQwenTextModel" class="text-input" placeholder="qwen-plus" autocomplete="off">
+        <div class="field-group">
+          <div class="field-label"><span>SceneFlow URL（静止画逆送信先）</span></div>
+          <input type="url" id="settingSceneflowUrl" class="text-input" placeholder="https://yongjingxiuhe.github.io/sceneflow/" autocomplete="off">
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-sm btn-block" id="testHealthBtn">接続テスト</button>
+        </div>
+        <div id="healthResultBox" class="health-result"></div>
       </div>
     </section>
 
-    <!-- 3. fal.ai Settings -->
+    <!-- Alibaba Cloud Settings (Default Closed) -->
     <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">3. fal.ai設定</h2>
-        <span class="card-sub">Kling / MiniMax / Grok</span>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>fal.ai API Key</span></div>
-        <div class="input-with-btn">
-          <input type="password" id="settingFalApiKey" class="text-input" placeholder="fal key..." autocomplete="off">
-          <button type="button" class="btn btn-sm btn-compact-save" id="saveFalSettingsBtn">保存</button>
-          <button type="button" class="btn btn-sm" id="toggleFalApiKeyBtn">表示</button>
+      <button type="button" class="studio-acc-trigger" id="settingsAlibabaAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">Alibaba Cloud設定</span>
+            <span class="card-sub">Wan 3.0 / Qwen</span>
+          </div>
+          <span class="studio-acc-summary" id="settingsAlibabaAccSummary">未設定 / cn</span>
         </div>
-      </div>
-      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-        <button type="button" class="accordion-trigger" id="falEndpointsAccBtn" aria-expanded="false">
-          <span>fal.ai エンドポイント設定（上級者向け）</span>
-          <span class="accordion-chevron" id="falEndpointsAccChevron">開く ▼</span>
-        </button>
-        <div class="accordion-body" id="falEndpointsAccBody">
-          <div class="field-group">
-            <div class="field-label"><span>Kling 3.0 Standard</span></div>
-            <input type="text" id="settingEpKling" class="text-input" autocomplete="off">
+        <span class="accordion-chevron" id="settingsAlibabaAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="settingsAlibabaAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>リージョン（X-Ali-Region）</span></div>
+          <div class="seg-group seg-2" id="regionPills">
+            <button type="button" class="seg-btn active" data-val="cn">cn（中国北京）</button>
+            <button type="button" class="seg-btn" data-val="intl">intl（シンガポール）</button>
           </div>
-          <div class="field-group">
-            <div class="field-label"><span>MiniMax H3 / Hailuo</span></div>
-            <input type="text" id="settingEpMinimax" class="text-input" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>DashScope API Key</span></div>
+          <div class="input-with-btn">
+            <input type="password" id="settingApiKey" class="text-input" placeholder="sk-..." autocomplete="off">
+            <button type="button" class="btn btn-sm btn-compact-save" id="saveAlibabaSettingsBtn">保存</button>
+            <button type="button" class="btn btn-sm" id="toggleApiKeyBtn">表示</button>
           </div>
-          <div class="field-group">
-            <div class="field-label"><span>Grok Imagine 1.5</span></div>
-            <input type="text" id="settingEpGrok" class="text-input" autocomplete="off">
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm btn-block" id="resetFalEndpointsBtn">エンドポイントを初期値に戻す</button>
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>Qwen-VLモデル名（画像解析・提案用）</span></div>
+          <input type="text" id="settingQwenVlModel" class="text-input" placeholder="qwen3-vl-plus" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>Qwenテキストモデル名（翻訳・AI演出・分解用）</span></div>
+          <input type="text" id="settingQwenTextModel" class="text-input" placeholder="qwen-plus" autocomplete="off">
         </div>
       </div>
     </section>
 
-    <!-- 4. Gemini Settings (Collapsible) -->
+    <!-- fal.ai Settings (Default Closed) -->
     <section class="card">
-      <button type="button" class="accordion-trigger" id="geminiSettingsAccBtn" aria-expanded="false">
-        <span>4. Gemini設定（翻訳・AI演出・分解・Vision用）</span>
+      <button type="button" class="studio-acc-trigger" id="settingsFalAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">fal.ai設定</span>
+            <span class="card-sub">Kling / MiniMax / Grok</span>
+          </div>
+          <span class="studio-acc-summary" id="settingsFalAccSummary">未設定</span>
+        </div>
+        <span class="accordion-chevron" id="settingsFalAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="settingsFalAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>fal.ai API Key</span></div>
+          <div class="input-with-btn">
+            <input type="password" id="settingFalApiKey" class="text-input" placeholder="fal key..." autocomplete="off">
+            <button type="button" class="btn btn-sm btn-compact-save" id="saveFalSettingsBtn">保存</button>
+            <button type="button" class="btn btn-sm" id="toggleFalApiKeyBtn">表示</button>
+          </div>
+        </div>
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <button type="button" class="accordion-trigger" id="falEndpointsAccBtn" aria-expanded="false">
+            <span>fal.ai エンドポイント設定（上級者向け）</span>
+            <span class="accordion-chevron" id="falEndpointsAccChevron">開く ▼</span>
+          </button>
+          <div class="accordion-body" id="falEndpointsAccBody">
+            <div class="field-group">
+              <div class="field-label"><span>Kling 3.0 Standard</span></div>
+              <input type="text" id="settingEpKling" class="text-input" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>MiniMax H3 / Hailuo</span></div>
+              <input type="text" id="settingEpMinimax" class="text-input" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>Grok Imagine 1.5</span></div>
+              <input type="text" id="settingEpGrok" class="text-input" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm btn-block" id="resetFalEndpointsBtn">エンドポイントを初期値に戻す</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gemini Settings (Default Closed) -->
+    <section class="card">
+      <button type="button" class="studio-acc-trigger" id="geminiSettingsAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">Gemini設定</span>
+            <span class="card-sub">翻訳・AI演出・動画分析</span>
+          </div>
+          <span class="studio-acc-summary" id="settingsGeminiAccSummary">未設定</span>
+        </div>
         <span class="accordion-chevron" id="geminiSettingsAccChevron">開く ▼</span>
       </button>
       <div class="accordion-body" id="geminiSettingsAccBody">
@@ -2576,121 +2716,160 @@ body {
         <div class="field-group">
           <div class="field-label"><span>Geminiモデル名</span></div>
           <input type="text" id="settingGeminiModel" class="text-input" placeholder="gemini-3.8-flash" autocomplete="off">
-          <div class="muted-note">標準: gemini-3.8-flash（低コスト重視時は gemini-3.5-flash-lite も指定可）</div>
+          <div class="tip-box" data-tip-id="settings_gemini_model"><span class="tip-text">標準: gemini-3.8-flash（低コスト重視時は gemini-3.5-flash-lite も指定可）</span><button type="button" class="tip-close-btn" data-dismiss-tip="settings_gemini_model" aria-label="ヒントを非表示">✕</button></div>
         </div>
       </div>
     </section>
 
-    <!-- 5. AI Assist Provider Settings -->
+    <!-- AI Assist Provider Settings (Default Closed) -->
     <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">5. AIアシスト設定</h2>
-        <div class="settings-head-actions">
+      <button type="button" class="studio-acc-trigger" id="settingsAiAssistAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">AIアシスト設定</span>
+          </div>
+          <span class="studio-acc-summary" id="settingsAiAssistAccSummary">提案:Qwen / 翻訳:Gemini</span>
+        </div>
+        <span class="accordion-chevron" id="settingsAiAssistAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="settingsAiAssistAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>AIモーション提案（画像解析）プロバイダ</span></div>
+          <div class="seg-group seg-2" id="settingAiVisionProviderPills">
+            <button type="button" class="seg-btn active" data-val="qwen">Qwen-VL（標準）</button>
+            <button type="button" class="seg-btn" data-val="gemini">Gemini Vision</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>翻訳・AI演出・パーツ分解プロバイダ</span></div>
+          <div class="seg-group seg-2" id="settingAiTextProviderPills">
+            <button type="button" class="seg-btn active" data-val="gemini">Gemini（推奨）</button>
+            <button type="button" class="seg-btn" data-val="qwen">Alibaba Qwen</button>
+          </div>
+          <div class="tip-box" data-tip-id="settings_ai_qwen_vl"><span class="tip-text">※Alibaba Qwen選択時に画像付きで「✨ AI演出」を実行すると自動でQwen-VLを使用します</span><button type="button" class="tip-close-btn" data-dismiss-tip="settings_ai_qwen_vl" aria-label="ヒントを非表示">✕</button></div>
+        </div>
+        <div class="settings-inline-save-row">
           <button type="button" class="btn btn-sm btn-compact-save" id="saveAiAssistSettingsBtn">保存</button>
         </div>
       </div>
-      <div class="field-group">
-        <div class="field-label"><span>AIモーション提案（画像解析）プロバイダ</span></div>
-        <div class="seg-group seg-2" id="settingAiVisionProviderPills">
-          <button type="button" class="seg-btn active" data-val="qwen">Qwen-VL（標準）</button>
-          <button type="button" class="seg-btn" data-val="gemini">Gemini Vision</button>
+    </section>
+
+    <!-- Cost, FX, Backup & Storage (Default Closed) -->
+    <section class="card">
+      <button type="button" class="studio-acc-trigger" id="settingsFxAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">コスト・為替レート・管理</span>
+            <span class="card-sub">flow_bridge_db</span>
+          </div>
+          <span class="studio-acc-summary" id="settingsFxAccSummary">USD 162円 / CNY 22円</span>
         </div>
-      </div>
-      <div class="field-group">
-        <div class="field-label"><span>翻訳・AI演出・パーツ分解プロバイダ</span></div>
-        <div class="seg-group seg-2" id="settingAiTextProviderPills">
-          <button type="button" class="seg-btn active" data-val="gemini">Gemini（推奨）</button>
-          <button type="button" class="seg-btn" data-val="qwen">Alibaba Qwen</button>
+        <span class="accordion-chevron" id="settingsFxAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="settingsFxAccBody">
+        <div class="field-group">
+          <div class="field-label"><span>USD→JPY レート（デフォルト 162円）</span></div>
+          <div class="stepper-box">
+            <div class="stepper-btns">
+              <button type="button" class="stepper-btn" data-fx-delta="-5">-5</button>
+              <button type="button" class="stepper-btn" data-fx-delta="-1">-1</button>
+            </div>
+            <div class="stepper-val" id="fxRateDisplay">162円</div>
+            <div class="stepper-btns">
+              <button type="button" class="stepper-btn" data-fx-delta="1">+1</button>
+              <button type="button" class="stepper-btn" data-fx-delta="5">+5</button>
+            </div>
+          </div>
         </div>
-        <div class="muted-note">※Alibaba Qwen選択時に画像付きで「✨ AI演出」を実行すると自動でQwen-VLを使用します</div>
+
+        <div class="field-group" style="margin-bottom:6px;">
+          <div class="field-label"><span>CNY→JPY レート（人民元・デフォルト 22円）</span></div>
+          <div class="stepper-box">
+            <div class="stepper-btns">
+              <button type="button" class="stepper-btn" data-cny-fx-delta="-5">-5</button>
+              <button type="button" class="stepper-btn" data-cny-fx-delta="-1">-1</button>
+            </div>
+            <div class="stepper-val" id="cnyFxRateDisplay">22円</div>
+            <div class="stepper-btns">
+              <button type="button" class="stepper-btn" data-cny-fx-delta="1">+1</button>
+              <button type="button" class="stepper-btn" data-cny-fx-delta="5">+5</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-inline-save-row" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-compact-save" id="saveFxSettingsBtn">保存</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">Alibaba CN累計</div>
+            <div class="stat-val" id="totalCnyDisplay">0.00元</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">fal / USD累計</div>
+            <div class="stat-val" id="totalUsdDisplay">$0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">合計（円換算）</div>
+            <div class="stat-val" id="totalCostDisplay">¥0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">成功ジョブ数</div>
+            <div class="stat-val" id="totalJobsDisplay">0件</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="resetCostBtn" style="margin-bottom:10px;">累計コストをリセット</button>
+
+        <div class="toggle-row" style="margin-bottom:6px; padding-top:8px; border-top:1px solid var(--border);">
+          <div class="toggle-text">
+            <div class="toggle-title">エクスポートにAPIキー・トークンを含める</div>
+            <div class="toggle-note">安全のためデフォルトOFF（必要時のみON）</div>
+          </div>
+          <button type="button" class="toggle-btn" id="exportSecretsToggleBtn" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="btn-grid-2" style="margin-bottom:10px;">
+          <button type="button" class="btn" id="exportJsonBtn">JSONエクスポート</button>
+          <button type="button" class="btn" id="importJsonBtn">JSONインポート</button>
+        </div>
+        <input type="file" accept=".json,application/json" id="importJsonFileInput" class="hidden-file-input">
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">保存クリップ件数</div>
+            <div class="stat-val" id="storageCountDisplay">0件</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">使用容量（概算）</div>
+            <div class="stat-val" id="storageSizeDisplay">0.0 MB</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger btn-block" id="deleteAllClipsBtn">全クリップ削除（motion_clips）</button>
       </div>
     </section>
 
-    <!-- 6. Cost, FX, Backup & Storage -->
+    <!-- Tips Visibility Manager (Default Closed) -->
     <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">6. コスト・為替レート</h2>
-        <div class="settings-head-actions">
-          <span class="card-sub">flow_bridge_db</span>
-          <button type="button" class="btn btn-sm btn-compact-save" id="saveFxSettingsBtn">保存</button>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <div class="field-label"><span>USD→JPY レート（デフォルト 162円）</span></div>
-        <div class="stepper-box">
-          <div class="stepper-btns">
-            <button type="button" class="stepper-btn" data-fx-delta="-5">-5</button>
-            <button type="button" class="stepper-btn" data-fx-delta="-1">-1</button>
+      <button type="button" class="studio-acc-trigger" id="settingsTipsAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">ヒント（Tips）表示管理</span>
           </div>
-          <div class="stepper-val" id="fxRateDisplay">162円</div>
-          <div class="stepper-btns">
-            <button type="button" class="stepper-btn" data-fx-delta="1">+1</button>
-            <button type="button" class="stepper-btn" data-fx-delta="5">+5</button>
-          </div>
+          <span class="studio-acc-summary" id="settingsTipsAccSummary">表示中 7 / 7 件</span>
         </div>
+        <span class="accordion-chevron" id="settingsTipsAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="settingsTipsAccBody">
+        <div class="field-label" style="margin-bottom:7px;">
+          <span>アプリ内ガイドの表示状態</span>
+          <span class="card-sub" id="tipsVisibleCountText">表示中 7 / 7 件</span>
+        </div>
+        <div class="btn-grid-2" style="margin-bottom:9px;">
+          <button type="button" class="btn btn-primary btn-sm" id="tipsShowAllBtn">すべて表示（リセット）</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="tipsHideAllBtn">すべて非表示</button>
+        </div>
+        <div id="tipsToggleList"></div>
       </div>
-
-      <div class="field-group" style="margin-bottom:10px;">
-        <div class="field-label"><span>CNY→JPY レート（人民元・デフォルト 22円）</span></div>
-        <div class="stepper-box">
-          <div class="stepper-btns">
-            <button type="button" class="stepper-btn" data-cny-fx-delta="-5">-5</button>
-            <button type="button" class="stepper-btn" data-cny-fx-delta="-1">-1</button>
-          </div>
-          <div class="stepper-val" id="cnyFxRateDisplay">22円</div>
-          <div class="stepper-btns">
-            <button type="button" class="stepper-btn" data-cny-fx-delta="1">+1</button>
-            <button type="button" class="stepper-btn" data-cny-fx-delta="5">+5</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="stat-label">Alibaba CN累計</div>
-          <div class="stat-val" id="totalCnyDisplay">0.00元</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">fal / USD累計</div>
-          <div class="stat-val" id="totalUsdDisplay">$0.00</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">合計（円換算）</div>
-          <div class="stat-val" id="totalCostDisplay">¥0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">成功ジョブ数</div>
-          <div class="stat-val" id="totalJobsDisplay">0件</div>
-        </div>
-      </div>
-      <button type="button" class="btn btn-ghost btn-block" id="resetCostBtn" style="margin-bottom:10px;">累計コストをリセット</button>
-
-      <div class="toggle-row" style="margin-bottom:6px; padding-top:8px; border-top:1px solid var(--border);">
-        <div class="toggle-text">
-          <div class="toggle-title">エクスポートにAPIキー・トークンを含める</div>
-          <div class="toggle-note">安全のためデフォルトOFF（必要時のみON）</div>
-        </div>
-        <button type="button" class="toggle-btn" id="exportSecretsToggleBtn" aria-pressed="false">OFF</button>
-      </div>
-
-      <div class="btn-grid-2" style="margin-bottom:10px;">
-        <button type="button" class="btn" id="exportJsonBtn">JSONエクスポート</button>
-        <button type="button" class="btn" id="importJsonBtn">JSONインポート</button>
-      </div>
-      <input type="file" accept=".json,application/json" id="importJsonFileInput" class="hidden-file-input">
-
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="stat-label">保存クリップ件数</div>
-          <div class="stat-val" id="storageCountDisplay">0件</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">使用容量（概算）</div>
-          <div class="stat-val" id="storageSizeDisplay">0.0 MB</div>
-        </div>
-      </div>
-      <button type="button" class="btn btn-danger btn-block" id="deleteAllClipsBtn">全クリップ削除（motion_clips）</button>
     </section>
   </section>
 </div>
@@ -2765,29 +2944,32 @@ body {
       <button type="button" class="modal-close-btn" id="partModalCloseBtn" aria-label="閉じる">×</button>
     </div>
     <div class="field-group">
-      <div class="field-label"><span>系統（グループ）</span></div>
-      <div class="seg-group seg-3" id="partModalCatPills">
+      <div class="field-label"><span>タイトル（表示名）</span></div>
+      <input type="text" id="partLabelJaInput" class="text-input" placeholder="例：ゆっくりドリーイン">
+    </div>
+    <div class="field-group">
+      <div class="field-label"><span>カテゴリ</span></div>
+      <div class="seg-group seg-4" id="partModalCatPills">
         <button type="button" class="seg-btn active" data-val="subtle">自然・安定</button>
         <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
         <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
-      </div>
-    </div>
-    <div class="field-group">
-      <div class="field-label"><span>役割スロット</span></div>
-      <div class="seg-group seg-3" id="partModalSlotPills">
-        <button type="button" class="seg-btn" data-val="camera">カメラ</button>
-        <button type="button" class="seg-btn active" data-val="action">動き・演技</button>
         <button type="button" class="seg-btn" data-val="audio">音声・環境音</button>
       </div>
     </div>
     <div class="field-group">
-      <div class="field-label"><span>表示名（日本語）</span></div>
-      <input type="text" id="partLabelJaInput" class="text-input" placeholder="例：ゆっくりドリーイン">
+      <div class="field-label"><span>英語プロンプト</span></div>
+      <div class="prompt-box-wrap" id="partTextEnWrap">
+        <textarea id="partTextEnInput" class="text-area" style="height:82px; min-height:56px;" placeholder="例：Slow smooth dolly-in toward the subject while keeping natural focus"></textarea>
+      </div>
+    </div>
+    <div class="btn-grid-2" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-sm btn-purple" id="partEnToJaBtn">🇯🇵 英→日 翻訳（日本語化）</button>
+      <button type="button" class="btn btn-sm btn-cyan" id="partJaToEnBtn">🇺🇸 日→英 再翻訳</button>
     </div>
     <div class="field-group">
-      <div class="field-label"><span>挿入テキスト（英語推奨）</span></div>
-      <div class="prompt-box-wrap" id="partTextEnWrap">
-        <textarea id="partTextEnInput" class="text-area" style="height:86px; min-height:56px;" placeholder="例：slow smooth dolly-in"></textarea>
+      <div class="field-label"><span>日本語訳</span></div>
+      <div class="prompt-box-wrap" id="partTextJaWrap">
+        <textarea id="partTextJaInput" class="text-area" style="height:76px; min-height:56px;" placeholder="例：自然なピントを保ったまま被写体へゆっくりと滑らかに前進する"></textarea>
       </div>
     </div>
     <div class="btn-grid-2">
@@ -2954,7 +3136,7 @@ body {
     '  "englishPrompt": "High-craft English I2V prompt with timecodes...",',
     '  "japaneseSummary": "englishPromptに対応する自然な日本語訳（秒数タイムライン対応）",',
     '  "motionParts": [',
-    '    {"category":"subtle|expressive|cinematic","slot":"camera|action|audio","label":"18文字以内の日本語名","en":"reusable English phrase","ja":"簡潔な日本語説明"}',
+    '    {"category":"subtle|expressive|cinematic|audio","label":"18文字以内の日本語名","en":"reusable English phrase","ja":"自然な日本語訳"}',
     '  ]',
     '}',
     'CRITICAL RULES:',
@@ -2969,7 +3151,8 @@ body {
     '   - Only allow BGM if recommendedAudioStyle is explicitly "auto_bgm".',
     '   - If audio extraction is OFF: omit all audio/sound descriptions from englishPrompt.',
     '7. englishPrompt MUST end with "continuous single shot, no scene cuts".',
-    '8. motionParts MUST contain 1 to 6 reusable parts (stripped of timecodes) with category strictly in ["subtle","expressive","cinematic"] and slot in ["camera","action","audio"].'
+    '8. motionParts MUST contain 2 to 6 reusable parts (stripped of timecodes) with category strictly in ["subtle","expressive","cinematic","audio"].',
+    '9. PART GRANULARITY RULE: For "cinematic", "expressive", and "subtle", each en phrase MUST be 1 concise self-contained short phrase of 8 to 18 English words (avoid weak 2-3 word fragments AND avoid bloated 30+ word multi-scene dumps). Exception: "audio" parts may be a complete 20 to 35 word sound pack combining natural sounds with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".'
   ].join('\n');
 
   const LS_KEYS = {
@@ -2980,8 +3163,20 @@ body {
     stats: 'mf_cost_stats_v1',
     tags: 'mf_recent_tags_v1',
     studioDraft: 'mf_studio_draft_v1',
-    studioAccordions: 'mf_studio_accordions_v1'
+    studioAccordions: 'mf_studio_accordions_v1',
+    settingsAccordions: 'mf_settings_accordions_v1',
+    dismissedTips: 'mf_dismissed_tips_v1'
   };
+
+  const TIP_DEFINITIONS = [
+    { id: 'studio_input_mode', label: 'Studio：入力モード説明（通常I2V／マルチ参照）' },
+    { id: 'studio_multi_ref', label: 'Studio：マルチ参照ガイド' },
+    { id: 'studio_ref_video', label: 'Studio：参考動画分析モード補足' },
+    { id: 'gallery_cancel_note', label: 'Gallery：キャンセル仕様ヒント' },
+    { id: 'vault_parts_guide', label: 'Vault：動作パーツ自動配置ヒント' },
+    { id: 'settings_gemini_model', label: 'Settings：Geminiモデル補足' },
+    { id: 'settings_ai_qwen_vl', label: 'Settings：Alibaba Qwen画像解析補足' }
+  ];
 
   const ALIBABA_MODELS = [
     { id: 'wan3.0-video', shortLabel: 'wan3.0-video', fullLabel: 'wan3.0-video（標準）' },
@@ -3032,13 +3227,22 @@ body {
   const PART_CATEGORIES = [
     { id: 'subtle', label: '自然・安定' },
     { id: 'expressive', label: '演技・角度' },
-    { id: 'cinematic', label: 'カメラ演出' }
+    { id: 'cinematic', label: 'カメラ演出' },
+    { id: 'audio', label: '音声・環境音' }
   ];
 
   const PART_CATEGORY_LABELS = {
     subtle: '自然・安定',
     expressive: '演技・角度',
-    cinematic: 'カメラ演出'
+    cinematic: 'カメラ演出',
+    audio: '音声・環境音'
+  };
+
+  const PART_CATEGORY_META = {
+    subtle: { label: '自然・安定', cls: 'ai-type-subtle' },
+    expressive: { label: '演技・角度', cls: 'ai-type-expressive' },
+    cinematic: { label: 'カメラ演出', cls: 'ai-type-cinematic' },
+    audio: { label: '音声・環境音', cls: 'ai-type-audio' }
   };
 
   const PROMPT_GROUP_META = {
@@ -3047,54 +3251,63 @@ body {
     cinematic: { label: 'カメラ演出', cls: 'ai-type-cinematic' }
   };
 
-  const PART_SLOTS = [
-    { id: 'camera', label: 'カメラ' },
-    { id: 'action', label: '動き・演技' },
-    { id: 'audio', label: '音声・環境音' }
-  ];
-
-  const PART_SLOT_META = {
-    camera: { label: 'カメラ', cls: 'slot-camera' },
-    action: { label: '動き・演技', cls: 'slot-action' },
-    audio: { label: '音声・環境音', cls: 'slot-audio' }
-  };
-
   const DEFAULT_MOTION_PARTS = [
-    { id: 'mp_cam_1', category: 'cinematic', slot: 'camera', labelJa: '固定カメラ', textEn: 'Static camera', createdAt: 1767000000001 },
-    { id: 'mp_cam_2', category: 'cinematic', slot: 'camera', labelJa: 'ゆっくりドリーイン', textEn: 'Slow smooth dolly-in', createdAt: 1767000000002 },
-    { id: 'mp_cam_3', category: 'cinematic', slot: 'camera', labelJa: '緩やかな回り込み', textEn: 'Slow orbital camera movement', createdAt: 1767000000003 },
-    { id: 'mp_cam_4', category: 'cinematic', slot: 'camera', labelJa: '横パン', textEn: 'Gentle horizontal pan', createdAt: 1767000000004 },
-    { id: 'mp_cam_5', category: 'cinematic', slot: 'camera', labelJa: 'ゆっくりズームアウト', textEn: 'Slow smooth pull-back reveal', createdAt: 1767000000005 },
-    { id: 'mp_sub_1', category: 'subtle', slot: 'action', labelJa: 'まばたきと微かな呼吸', textEn: 'natural blinking and subtle breathing', createdAt: 1767000000006 },
-    { id: 'mp_sub_2', category: 'subtle', slot: 'action', labelJa: '髪と服が風に揺れる', textEn: 'hair and clothing gently swaying in the breeze', createdAt: 1767000000007 },
-    { id: 'mp_sub_4', category: 'subtle', slot: 'action', labelJa: '柔らかな光', textEn: 'soft cinematic natural lighting', createdAt: 1767000000008 },
-    { id: 'mp_sub_5', category: 'subtle', slot: 'action', labelJa: '穏やかな光のゆらめき', textEn: 'subtle ambient light shimmer', createdAt: 1767000000009 },
-    { id: 'mp_exp_1', category: 'expressive', slot: 'action', labelJa: '頭固定・目だけ左右に動揺', textEn: 'Her head and neck remain completely still while ONLY her eyes dart quickly left and right with a slightly flustered, hesitant expression', createdAt: 1767000000010 },
-    { id: 'mp_exp_2', category: 'expressive', slot: 'action', labelJa: '視線を戻して微笑む', textEn: 'Her gaze locks back onto the camera lens with a playful, warm smile', createdAt: 1767000000011 },
-    { id: 'mp_exp_3', category: 'expressive', slot: 'action', labelJa: '手を使わずレンズへ接近キス', textEn: 'Keeping both hands down out of frame, she leans her face straight forward toward the camera lens in an extreme close-up, closing her eyes to gently kiss the lens', createdAt: 1767000000012 },
-    { id: 'mp_exp_4', category: 'expressive', slot: 'action', labelJa: 'ゆっくり振り返る', textEn: 'slowly turns head back toward camera', createdAt: 1767000000013 },
-    { id: 'mp_exp_5', category: 'expressive', slot: 'action', labelJa: '優しい微笑み', textEn: 'warm gentle smile', createdAt: 1767000000014 },
-    { id: 'mp_exp_6', category: 'expressive', slot: 'action', labelJa: '軽くうなずく', textEn: 'soft natural nod with calm expression', createdAt: 1767000000015 },
-    { id: 'mp_exp_7', category: 'expressive', slot: 'action', labelJa: '軽く手を振る', textEn: 'light gentle hand wave', createdAt: 1767000000016 },
-    { id: 'mp_cin_6', category: 'cinematic', slot: 'action', labelJa: 'ゆっくり前に歩く', textEn: 'walks slowly forward with natural posture', createdAt: 1767000000017 },
-    { id: 'mp_aud_1', category: 'subtle', slot: 'audio', labelJa: '波と風の環境音のみ・BGM禁止', textEn: 'natural ambient sound only, gentle ocean waves and soft coastal breeze, strictly no background music, no BGM, no guitar, no melody', createdAt: 1767000000018 },
-    { id: 'mp_aud_2', category: 'subtle', slot: 'audio', labelJa: '静かな環境音のみ・BGM禁止', textEn: 'pure quiet natural ambient sound only, faint breathing, strictly no background music, no BGM', createdAt: 1767000000019 },
-    { id: 'mp_aud_3', category: 'subtle', slot: 'audio', labelJa: '環境音のみ・BGM禁止', textEn: 'natural ambient sound only, no background music, no BGM', createdAt: 1767000000020 },
-    { id: 'mp_aud_p45_1', category: 'subtle', slot: 'audio', labelJa: '波音＋笑い声・キス音(ノイズ禁止)', textEn: 'clean calm ocean waves in the distance, soft shy giggle and gentle quiet kissing lip sound, crisp intimate natural sound only, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', createdAt: 1767000000021 },
-    { id: 'mp_aud_p45_2', category: 'subtle', slot: 'audio', labelJa: 'クリーンな波音のみ(ノイズ禁止)', textEn: 'clean calm ocean waves only, quiet seaside ambiance, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', createdAt: 1767000000022 }
+    { id: 'mp_cam_1', category: 'cinematic', labelJa: '固定カメラ', textEn: 'Locked-off POV shot keeping the framing steady and balanced throughout the scene', textJa: 'シーン全体を通して構図を安定して保つ固定視点ショット', createdAt: 1767000000001 },
+    { id: 'mp_cam_2', category: 'cinematic', labelJa: 'ゆっくりドリーイン', textEn: 'Slow smooth dolly-in moving gently closer toward the subject with steady focus', textJa: 'ピントを安定させたまま被写体へゆっくり滑らかに前進するドリーイン', createdAt: 1767000000002 },
+    { id: 'mp_cam_3', category: 'cinematic', labelJa: '緩やかな回り込み', textEn: 'Slow smooth orbital camera arc gliding gently around the subject at eye level', textJa: '目線の高さで被写体の周囲をゆっくり滑らかに回り込むカメラワーク', createdAt: 1767000000003 },
+    { id: 'mp_cam_4', category: 'cinematic', labelJa: '横パン', textEn: 'Gentle horizontal pan smoothly following the subject movement across the frame', textJa: '被写体の動きに合わせて滑らかに横へ振るパン撮影', createdAt: 1767000000004 },
+    { id: 'mp_cam_5', category: 'cinematic', labelJa: 'ゆっくりズームアウト', textEn: 'Slow smooth pull-back reveal gradually widening the framing around the subject', textJa: '被写体の周囲を少しずつ広げて見せる滑らかな引きショット', createdAt: 1767000000005 },
+    { id: 'mp_sub_1', category: 'subtle', labelJa: 'まばたきと微かな呼吸', textEn: 'The subject blinks naturally with subtle gentle breathing and relaxed posture', textJa: 'リラックスした姿勢で自然なまばたきと微かな呼吸をする', createdAt: 1767000000006 },
+    { id: 'mp_sub_2', category: 'subtle', labelJa: '髪と服が風に揺れる', textEn: 'Strands of hair and light clothing sway softly with natural gentle motion', textJa: '髪と服が自然で柔らかな動きでふわりと揺れる', createdAt: 1767000000007 },
+    { id: 'mp_sub_4', category: 'subtle', labelJa: '柔らかな光', textEn: 'Soft natural ambient lighting gently illuminates the scene with warm highlights', textJa: '柔らかな自然光が温かなハイライトでシーン全体を優しく照らす', createdAt: 1767000000008 },
+    { id: 'mp_sub_5', category: 'subtle', labelJa: '穏やかな光のゆらめき', textEn: 'Subtle ambient light shimmers softly across the background without harsh flicker', textJa: '背景に強いちらつきなく穏やかな光のゆらめきが漂う', createdAt: 1767000000009 },
+    { id: 'mp_exp_1', category: 'expressive', labelJa: '頭固定・目だけ左右に動揺', textEn: 'Head stays completely still while only her eyes dart left and right hesitantly', textJa: '頭を動かさず目線だけを左右へ素早く泳がせて少し戸惑う表情', createdAt: 1767000000010 },
+    { id: 'mp_exp_2', category: 'expressive', labelJa: '視線を戻して微笑む', textEn: 'Her gaze returns smoothly toward the viewer with a playful, warm smile', textJa: '視線を滑らかに正面へ戻し、いたずらっぽく温かな笑顔を見せる', createdAt: 1767000000011 },
+    { id: 'mp_exp_3', category: 'expressive', labelJa: '手を使わず正面へ接近キス', textEn: 'Keeping hands out of frame, she leans gently forward closing her eyes softly', textJa: '手を映さずに顔をまっすぐ近づけ、そっと目を閉じて微笑む動き', createdAt: 1767000000012 },
+    { id: 'mp_exp_4', category: 'expressive', labelJa: 'ゆっくり振り返る', textEn: 'The subject slowly turns her head back toward the viewer with gentle poise', textJa: '落ち着いた仕草でゆっくりと正面へ振り返る', createdAt: 1767000000013 },
+    { id: 'mp_exp_5', category: 'expressive', labelJa: '優しい微笑み', textEn: 'A warm gentle smile slowly spreads across her face with softened eyes', textJa: '目元を和らげながら優しい微笑みがゆっくり広がる', createdAt: 1767000000014 },
+    { id: 'mp_exp_6', category: 'expressive', labelJa: '軽くうなずく', textEn: 'The subject gives a soft natural nod while maintaining a calm expression', textJa: '穏やかな表情を保ったまま自然で軽い頷きをする', createdAt: 1767000000015 },
+    { id: 'mp_exp_7', category: 'expressive', labelJa: '軽く手を振る', textEn: 'The subject raises one hand slightly to give a light friendly wave', textJa: '片手を軽く上げて親しみやすく小さく手を振る', createdAt: 1767000000016 },
+    { id: 'mp_cin_6', category: 'expressive', labelJa: 'ゆっくり前に歩く', textEn: 'The subject walks slowly forward with relaxed natural posture and steady pace', textJa: '自然で落ち着いた姿勢のままゆっくりと前へ歩く', createdAt: 1767000000017 },
+    { id: 'mp_aud_1', category: 'audio', labelJa: '波と環境音のみ・BGM禁止', textEn: 'natural ambient sound only, gentle calm ocean waves in the background, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', textJa: '穏やかな波音など自然な環境音のみ。BGM・モーター音・風切り音は完全禁止', createdAt: 1767000000018 },
+    { id: 'mp_aud_2', category: 'audio', labelJa: '静かな環境音のみ・BGM禁止', textEn: 'pure quiet natural ambient sound only, faint soft breathing and subtle room tone, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', textJa: '静かな空間音と微かな呼吸音のみ。BGMや機械ノイズ・風切り音は完全禁止', createdAt: 1767000000019 },
+    { id: 'mp_aud_3', category: 'audio', labelJa: '環境音のみ・BGM禁止', textEn: 'clean natural ambient sound only with subtle clothing rustle, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', textJa: '自然な環境音と微かな衣擦れのみ。BGM・機械音・風ノイズは完全禁止', createdAt: 1767000000020 },
+    { id: 'mp_aud_p45_1', category: 'audio', labelJa: '波音＋笑い声・キス音(ノイズ禁止)', textEn: 'clean calm ocean waves in the distance, soft shy giggle and gentle quiet kissing lip sound, crisp intimate natural sound only, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', textJa: '遠くの穏やかな波音に控えめな笑い声と静かなリップ音。BGM・機械音・風切り音は完全禁止', createdAt: 1767000000021 },
+    { id: 'mp_aud_p45_2', category: 'audio', labelJa: 'クリーンな波音のみ(ノイズ禁止)', textEn: 'clean calm ocean waves only, quiet seaside ambiance, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', textJa: 'クリーンで穏やかな波音と静かな海辺の空気音のみ。BGM・ノイズは完全禁止', createdAt: 1767000000022 }
   ];
 
   const DECOMPOSE_SYSTEM_PROMPT = [
     'You are an expert Image-to-Video (I2V) prompt architect.',
-    'Decompose the given English I2V prompt into reusable modular parts categorized by role slot and motion style.',
+    'Decompose the given English I2V prompt into reusable modular parts categorized into exactly 4 categories: "subtle", "expressive", "cinematic", or "audio".',
     'Output STRICTLY a single valid JSON object with NO markdown fences and NO extra text:',
-    '{"parts":[{"slot":"camera|action|audio","category":"subtle|expressive|cinematic","labelJa":"18文字以内の分かりやすい日本語名","textEn":"reusable English phrase"}]}',
+    '{"parts":[{"category":"subtle|expressive|cinematic|audio","labelJa":"18文字以内の分かりやすい日本語名","textEn":"reusable English phrase","textJa":"自然な日本語訳"}]}',
     'CRITICAL RULES:',
-    '1. Extract independent parts for: overall camera work ("camera"), each distinct motion/acting/expression beat ("action"), and sound/ambient directive ("audio").',
-    '2. STRIP all timecodes (e.g., "0-3s:", "3-5s:"), STRIP "continuous single shot, no scene cuts", and STRIP prefixes like "Audio:" or "Sound:" so every textEn can be reused at any duration.',
-    '3. Keep textEn concise, natural, self-contained English.',
-    '4. labelJa MUST be concise Japanese (max 18 characters).',
-    '5. Assign slot strictly as "camera", "action", or "audio", and category strictly as "subtle", "expressive", or "cinematic".'
+    '1. Category assignment:',
+    '   - "cinematic": camera work, framing, dolly/pan/orbit/zoom, shallow depth of field, lens/shot movement.',
+    '   - "expressive": intentional acting, head turns, gaze shifts, smiles, gestures, walking, posture changes.',
+    '   - "subtle": natural micro-motion, breathing, blinking, hair/fabric sway, soft lighting/atmosphere.',
+    '   - "audio": ambient sounds, breathing/voice/giggle/SFX, and anti-noise/no-BGM directives.',
+    '2. STRIP all timecodes (e.g., "0-3s:", "[2-5s]"), STRIP "continuous single shot, no scene cuts", and STRIP prefixes like "Audio:" or "Sound:" so every textEn can be reused at any duration.',
+    '3. GRANULARITY UNIFICATION (MANDATORY):',
+    '   - For "cinematic", "expressive", and "subtle", each textEn MUST be 1 self-contained short phrase of 8 to 18 English words (NO weak 2-3 word fragments, NO bloated 30+ word multi-scene dumps).',
+    '   - Exception: "audio" parts may be a complete 20 to 35 word sound pack combining natural sounds with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
+    '4. labelJa MUST be concise Japanese (max 18 characters). textJa MUST be a natural Japanese translation of textEn.'
+  ].join('\n');
+
+  const PART_EN_TO_JA_SYSTEM_PROMPT = [
+    'You are a precise Japanese translator for Image-to-Video (I2V) motion prompt phrases.',
+    'Translate the given English motion phrase into a single concise, natural Japanese sentence/phrase.',
+    'Output ONLY the Japanese translation text. NO explanations, NO markdown, NO quotes.'
+  ].join('\n');
+
+  const PART_JA_TO_EN_SYSTEM_PROMPT = [
+    'You are an expert Wan 3.0 / Kling 3.0 Image-to-Video (I2V) motion prompt writer.',
+    'Convert the given Japanese motion/camera/audio description into a high-craft reusable English I2V phrase.',
+    'RULES:',
+    '1. Do NOT include timecodes (e.g. 0-3s:) or "continuous single shot, no scene cuts".',
+    '2. For camera/expressive/subtle categories: keep it 1 concise self-contained short phrase of 8 to 18 English words.',
+    '3. For audio category: output a clean 20 to 35 word natural sound directive ending with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise" (unless BGM is explicitly requested).',
+    '4. Output ONLY the English phrase. NO explanations, NO markdown, NO quotes.'
   ].join('\n');
 
   const DIRECTOR_SYSTEM_PROMPT = [
@@ -3950,8 +4163,17 @@ body {
     galleryTagFilter: 'ALL',
     vaultPromptGroupFilter: 'ALL',
     vaultPartCatFilter: 'ALL',
-    vaultPartSlotFilter: 'ALL',
     studioPartCategory: 'subtle',
+    dismissedTips: {},
+    settingsAccordions: {
+      relay: false,
+      alibaba: false,
+      fal: false,
+      gemini: false,
+      aiAssist: false,
+      fx: false,
+      tips: false
+    },
     settings: loadInitialSettings(),
     settingsDirty: {
       relay: false,
@@ -4026,7 +4248,7 @@ body {
       previewPlaying: false,
       provider: 'gemini',
       forceKeyframe: false,
-      targetDuration: 'studio',
+      targetDuration: 'auto',
       rangeMode: 'all',
       customStartSec: 0,
       customEndSec: 10,
@@ -4095,25 +4317,42 @@ body {
     };
   }
 
-  function migrateMotionPartCategory(cat) {
+  function isAudioPartContent(textEn, labelJa) {
+    const combined = (String(textEn || '') + ' ' + String(labelJa || '')).toLowerCase();
+    return /\b(audio|sound|bgm|ambient sound|music|ocean waves|seaside ambiance|room tone|giggle|lip sound|wind noise|mechanical hum|voice)\b|環境音|音声|波音|笑い声|キス音|BGM|ノイズ禁止|呼吸音/.test(combined);
+  }
+
+  function migrateMotionPartCategory(cat, part) {
+    const label = String((part && part.labelJa) || '');
+    const en = String((part && part.textEn) || '');
+    const combined = (label + ' ' + en).toLowerCase();
+
+    // Fix known misclassified presets first
+    if (/浅い被写界深度|shallow depth of field|bokeh/.test(combined)) {
+      return 'cinematic';
+    }
+    if (/穏やかな光のゆらめき|ambient light shimmer|柔らかな光|soft cinematic natural lighting/.test(combined)) {
+      return 'subtle';
+    }
+
+    // Audio parts (explicit audio category, or legacy slot==='audio' with genuine audio content)
+    if (cat === 'audio') return 'audio';
+    if (part && part.slot === 'audio' && isAudioPartContent(en, label)) {
+      return 'audio';
+    }
+
     if (cat === 'subtle' || cat === 'expressive' || cat === 'cinematic') return cat;
     if (cat === 'atmosphere') return 'subtle';
     if (cat === 'expression' || cat === 'motion') return 'expressive';
     if (cat === 'camera') return 'cinematic';
+    if (isAudioPartContent(en, label)) return 'audio';
     return 'subtle';
   }
 
-  function inferMotionPartSlot(part) {
-    if (part && (part.slot === 'camera' || part.slot === 'action' || part.slot === 'audio')) {
-      return part.slot;
-    }
-    const combined = (String((part && part.textEn) || '') + ' ' + String((part && part.labelJa) || '')).toLowerCase();
-    if (/camera|dolly|pan|orbit|zoom|pull-back|カメラ|ドリー|回り込み|パン|ズーム/.test(combined)) {
-      return 'camera';
-    }
-    if (/audio|sound|bgm|ambient|music|wave|環境音|音声|波/.test(combined)) {
-      return 'audio';
-    }
+  function inferPartInsertRole(part) {
+    const cat = migrateMotionPartCategory(part && part.category, part);
+    if (cat === 'cinematic') return 'camera';
+    if (cat === 'audio') return 'audio';
     return 'action';
   }
 
@@ -4126,15 +4365,23 @@ body {
 
   function loadInitialMotionParts() {
     const saved = safeGetLS(LS_KEYS.motionParts, null);
+    const defaultById = {};
+    DEFAULT_MOTION_PARTS.forEach((d) => { defaultById[d.id] = d; });
+
     if (Array.isArray(saved) && saved.length > 0) {
       let migrated = false;
       const normalized = saved.map((p) => {
         if (!p || typeof p !== 'object') return p;
-        const nextCat = migrateMotionPartCategory(p.category);
-        const nextSlot = inferMotionPartSlot(p);
-        if (nextCat !== p.category || nextSlot !== p.slot) {
+        const nextCat = migrateMotionPartCategory(p.category, p);
+        const defMatch = p.id ? defaultById[p.id] : null;
+        const nextJa = (typeof p.textJa === 'string' && p.textJa.trim())
+          ? p.textJa.trim()
+          : (typeof p.ja === 'string' && p.ja.trim() ? p.ja.trim() : (defMatch ? defMatch.textJa : ''));
+        if (nextCat !== p.category || nextJa !== (p.textJa || '')) {
           migrated = true;
-          return Object.assign({}, p, { category: nextCat, slot: nextSlot });
+          const copy = Object.assign({}, p, { category: nextCat, textJa: nextJa });
+          delete copy.slot;
+          return copy;
         }
         return p;
       }).filter(Boolean);
@@ -5553,13 +5800,165 @@ body {
     }
   }
 
+  const SETTINGS_ACC_MAP = {
+    relay: { btn: 'settingsRelayAccBtn', body: 'settingsRelayAccBody', chev: 'settingsRelayAccChevron' },
+    alibaba: { btn: 'settingsAlibabaAccBtn', body: 'settingsAlibabaAccBody', chev: 'settingsAlibabaAccChevron' },
+    fal: { btn: 'settingsFalAccBtn', body: 'settingsFalAccBody', chev: 'settingsFalAccChevron' },
+    gemini: { btn: 'geminiSettingsAccBtn', body: 'geminiSettingsAccBody', chev: 'geminiSettingsAccChevron' },
+    aiAssist: { btn: 'settingsAiAssistAccBtn', body: 'settingsAiAssistAccBody', chev: 'settingsAiAssistAccChevron' },
+    fx: { btn: 'settingsFxAccBtn', body: 'settingsFxAccBody', chev: 'settingsFxAccChevron' },
+    tips: { btn: 'settingsTipsAccBtn', body: 'settingsTipsAccBody', chev: 'settingsTipsAccChevron' }
+  };
+
+  function loadSettingsAccordions() {
+    // Default ALL closed to prevent accidental taps
+    const defaults = { relay: false, alibaba: false, fal: false, gemini: false, aiAssist: false, fx: false, tips: false };
+    const saved = safeGetLS(LS_KEYS.settingsAccordions, null);
+    if (saved && typeof saved === 'object') {
+      Object.keys(defaults).forEach((k) => {
+        if (typeof saved[k] === 'boolean') defaults[k] = saved[k];
+      });
+    }
+    state.settingsAccordions = defaults;
+  }
+
+  function saveSettingsAccordions() {
+    safeSetLS(LS_KEYS.settingsAccordions, state.settingsAccordions);
+  }
+
+  function applySettingsAccordionState(key) {
+    const m = SETTINGS_ACC_MAP[key];
+    if (!m) return;
+    const open = Boolean(state.settingsAccordions[key]);
+    const btn = document.getElementById(m.btn);
+    const body = document.getElementById(m.body);
+    const chev = document.getElementById(m.chev);
+    if (body) body.classList.toggle('open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (chev) chev.textContent = open ? '閉じる ▲' : '開く ▼';
+  }
+
+  function openSettingsAccordion(key) {
+    if (!SETTINGS_ACC_MAP[key]) return;
+    state.settingsAccordions[key] = true;
+    applySettingsAccordionState(key);
+    saveSettingsAccordions();
+  }
+
   function openGeminiSettingsAccordion() {
-    const btn = document.getElementById('geminiSettingsAccBtn');
-    const body = document.getElementById('geminiSettingsAccBody');
-    const chev = document.getElementById('geminiSettingsAccChevron');
-    if (body) body.classList.add('open');
-    if (btn) btn.setAttribute('aria-expanded', 'true');
-    if (chev) chev.textContent = '閉じる ▲';
+    openSettingsAccordion('gemini');
+  }
+
+  function updateSettingsAccordionSummaries() {
+    const s = state.settings;
+    const relayEl = document.getElementById('settingsRelayAccSummary');
+    if (relayEl) {
+      relayEl.textContent = (s.workerUrl && s.relayToken && s.relayToken.trim()) ? '設定済' : '未設定';
+    }
+    const aliEl = document.getElementById('settingsAlibabaAccSummary');
+    if (aliEl) {
+      const hasKey = Boolean(s.dashscopeApiKey && s.dashscopeApiKey.trim());
+      aliEl.textContent = (hasKey ? '設定済' : '未設定') + ' / ' + (s.aliRegion || 'cn');
+    }
+    const falEl = document.getElementById('settingsFalAccSummary');
+    if (falEl) {
+      falEl.textContent = (s.falApiKey && s.falApiKey.trim()) ? '設定済' : '未設定';
+    }
+    const gemEl = document.getElementById('settingsGeminiAccSummary');
+    if (gemEl) {
+      const hasKey = Boolean(s.geminiApiKey && s.geminiApiKey.trim());
+      gemEl.textContent = hasKey ? ('設定済 / ' + (s.geminiModel || DEFAULT_GEMINI_MODEL)) : '未設定';
+    }
+    const aiEl = document.getElementById('settingsAiAssistAccSummary');
+    if (aiEl) {
+      const vTxt = (s.aiVisionProvider === 'gemini') ? 'Gemini' : 'Qwen-VL';
+      const tTxt = (s.aiTextProvider === 'qwen') ? 'Alibaba Qwen' : 'Gemini';
+      aiEl.textContent = '提案:' + vTxt + ' / 翻訳:' + tTxt;
+    }
+    const fxEl = document.getElementById('settingsFxAccSummary');
+    if (fxEl) {
+      fxEl.textContent = 'USD ' + (Number(s.fxRate) || 162) + '円 / CNY ' + (Number(s.cnyFxRate) || 22) + '円 / ' + state.clipsCache.length + '件';
+    }
+    const tipsEl = document.getElementById('settingsTipsAccSummary');
+    if (tipsEl) {
+      const total = TIP_DEFINITIONS.length;
+      const shown = TIP_DEFINITIONS.filter((t) => !isTipDismissed(t.id)).length;
+      tipsEl.textContent = '表示中 ' + shown + ' / ' + total + ' 件';
+    }
+  }
+
+  /* ============================================================
+   * Dismissible Tips System (localStorage persisted + Settings Manager)
+   * ============================================================ */
+  function loadDismissedTips() {
+    const saved = safeGetLS(LS_KEYS.dismissedTips, {});
+    state.dismissedTips = (saved && typeof saved === 'object') ? saved : {};
+  }
+
+  function saveDismissedTips() {
+    safeSetLS(LS_KEYS.dismissedTips, state.dismissedTips);
+  }
+
+  function isTipDismissed(tipId) {
+    return Boolean(state.dismissedTips && state.dismissedTips[tipId]);
+  }
+
+  function applyTipsVisibility() {
+    document.querySelectorAll('[data-tip-id]').forEach((el) => {
+      const id = el.getAttribute('data-tip-id');
+      el.classList.toggle('tip-hidden', isTipDismissed(id));
+    });
+    renderTipsManager();
+    updateSettingsAccordionSummaries();
+  }
+
+  function dismissTip(tipId) {
+    if (!tipId) return;
+    state.dismissedTips[tipId] = true;
+    saveDismissedTips();
+    applyTipsVisibility();
+  }
+
+  function toggleTipVisibility(tipId) {
+    if (!tipId) return;
+    if (isTipDismissed(tipId)) {
+      delete state.dismissedTips[tipId];
+    } else {
+      state.dismissedTips[tipId] = true;
+    }
+    saveDismissedTips();
+    applyTipsVisibility();
+  }
+
+  function renderTipsManager() {
+    const countEl = document.getElementById('tipsVisibleCountText');
+    const listEl = document.getElementById('tipsToggleList');
+    const total = TIP_DEFINITIONS.length;
+    const shown = TIP_DEFINITIONS.filter((t) => !isTipDismissed(t.id)).length;
+    if (countEl) countEl.textContent = '表示中 ' + shown + ' / ' + total + ' 件';
+    if (!listEl) return;
+
+    listEl.innerHTML = '';
+    TIP_DEFINITIONS.forEach((tip) => {
+      const visible = !isTipDismissed(tip.id);
+      const row = document.createElement('div');
+      row.className = 'tips-mgr-row';
+
+      const lbl = document.createElement('span');
+      lbl.className = 'tips-mgr-label';
+      lbl.textContent = tip.label;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toggle-btn' + (visible ? ' on' : '');
+      btn.textContent = visible ? '表示' : '非表示';
+      btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      btn.addEventListener('click', () => toggleTipVisibility(tip.id));
+
+      row.appendChild(lbl);
+      row.appendChild(btn);
+      listEl.appendChild(row);
+    });
   }
 
   function getActiveAssistProvider() {
@@ -6207,9 +6606,18 @@ body {
         refvSum.textContent = '未選択';
       }
     }
+    const durAutoBtn = document.getElementById('refVideoDurAutoBtn');
+    if (durAutoBtn) {
+      const rv = state.refVideo;
+      if (rv && rv.blob && rv.durationSec > 0) {
+        durAutoBtn.textContent = '元動画(' + computeAutoRefDurationSec(rv.durationSec) + 's)';
+      } else {
+        durAutoBtn.textContent = '元動画(自動)';
+      }
+    }
     const durStudioBtn = document.getElementById('refVideoDurStudioBtn');
     if (durStudioBtn) {
-      durStudioBtn.textContent = 'Studio連動(' + (Number(state.studio.duration) || 5) + 's)';
+      durStudioBtn.textContent = '生成設定(' + (Number(state.studio.duration) || 5) + 's)';
     }
 
     // 4. Motion Prompt summary
@@ -6429,6 +6837,54 @@ body {
     }
   }
 
+  function insertPartIntoStudioPrompt(part) {
+    const area = document.getElementById('promptInput');
+    if (!area || !part) return;
+    const snippet = (part.textEn && part.textEn.trim()) ? part.textEn.trim() : String(part.labelJa || '').trim();
+    if (!snippet) return;
+
+    const cur = area.value.trim();
+    const role = inferPartInsertRole(part);
+    let next = '';
+
+    if (!cur) {
+      next = role === 'audio' ? ('Audio: ' + snippet) : snippet;
+    } else if (role === 'camera') {
+      // Camera direction goes cleanly at the beginning
+      const cleanSnip = snippet.replace(/[.\s]+$/, '');
+      next = cleanSnip + '. ' + cur;
+    } else if (role === 'audio') {
+      // Audio direction goes near the end, before continuous single shot suffix if present
+      const suffixRe = /,?\s*continuous single shot,\s*no scene cuts\.?$/i;
+      const hasAudioPrefix = /\bAudio\s*:/i.test(cur);
+      const audioChunk = hasAudioPrefix ? snippet : ('Audio: ' + snippet);
+      if (suffixRe.test(cur)) {
+        next = cur.replace(suffixRe, '. ' + audioChunk.replace(/[.\s]+$/, '') + ', continuous single shot, no scene cuts');
+      } else {
+        next = cur.replace(/[.\s]+$/, '') + '. ' + audioChunk;
+      }
+    } else {
+      // Action / subtle motion inserts into body before Audio: or trailing shot suffix
+      const audioIdx = cur.search(/\bAudio\s*:/i);
+      const suffixRe = /,?\s*continuous single shot,\s*no scene cuts\.?$/i;
+      if (audioIdx > 0) {
+        const before = cur.slice(0, audioIdx).trim().replace(/[,.\s]+$/, '');
+        const after = cur.slice(audioIdx).trim();
+        next = before + ', ' + snippet + '. ' + after;
+      } else if (suffixRe.test(cur)) {
+        next = cur.replace(suffixRe, ', ' + snippet + ', continuous single shot, no scene cuts');
+      } else {
+        next = /[,、。\s]$/.test(cur) ? (cur + ' ' + snippet) : (cur + ', ' + snippet);
+      }
+    }
+
+    area.value = next;
+    state.studio.prompt = next;
+    renderStudioJaPreview();
+    saveStudioDraft();
+    updateStudioAccordionSummaries();
+  }
+
   function renderStudioMotionParts() {
     setActiveSeg('studioPartCatPills', state.studioPartCategory);
     const box = document.getElementById('studioPartChips');
@@ -6447,9 +6903,8 @@ body {
       b.className = 'chip-btn';
       b.textContent = part.labelJa;
       b.addEventListener('click', () => {
-        const insertVal = (part.textEn && part.textEn.trim()) ? part.textEn.trim() : part.labelJa;
-        insertTextIntoPrompt(insertVal, true);
-        showToast('「' + part.labelJa + '」を追記しました', 'ok');
+        insertPartIntoStudioPrompt(part);
+        showToast('「' + part.labelJa + '」をプロンプトへ挿入しました', 'ok');
       });
       box.appendChild(b);
     });
@@ -6510,7 +6965,7 @@ body {
     state.studio.timeline = tl;
 
     const accLabel = document.getElementById('timelineAccLabel');
-    if (accLabel) accLabel.textContent = '5. ⏱ タイムライン組立（秒数連動・' + state.studio.duration + 's）';
+    if (accLabel) accLabel.textContent = '⏱ タイムライン組立（' + state.studio.duration + 's）';
     updateStudioAccordionSummaries();
 
     setActiveSeg('tlPresetPills', tl.preset || '3_slow_start');
@@ -6647,14 +7102,15 @@ body {
   }
 
   function openPartPickerModal(slot, targetType, phaseIdx) {
+    const defaultCat = slot === 'camera' ? 'cinematic' : (slot === 'audio' ? 'audio' : 'ALL');
     state.partPickerState = {
       slot: slot || 'action',
       targetType: targetType || 'phase',
       phaseIdx: Number(phaseIdx) || 0,
-      catFilter: 'ALL'
+      catFilter: defaultCat
     };
-    const slotMeta = PART_SLOT_META[state.partPickerState.slot] || PART_SLOT_META.action;
-    document.getElementById('partPickerModalTitle').textContent = '📦 パーツを選択（' + slotMeta.label + '）';
+    const titleSuffix = slot === 'camera' ? 'カメラ演出' : (slot === 'audio' ? '音声・環境音' : '動き・演技');
+    document.getElementById('partPickerModalTitle').textContent = '📦 パーツを選択（' + titleSuffix + '）';
     renderPartPickerList();
     document.getElementById('partPickerModal').classList.add('open');
     syncModalScrollLock();
@@ -6706,10 +7162,10 @@ body {
 
     const listEl = document.getElementById('partPickerList');
     const matched = state.motionParts.filter((p) => {
-      const pSlot = inferMotionPartSlot(p);
-      if (pSlot !== ps.slot) return false;
-      if (ps.catFilter !== 'ALL' && p.category !== ps.catFilter) return false;
-      return true;
+      if (ps.catFilter !== 'ALL') return p.category === ps.catFilter;
+      if (ps.slot === 'camera') return p.category === 'cinematic';
+      if (ps.slot === 'audio') return p.category === 'audio';
+      return p.category === 'subtle' || p.category === 'expressive';
     });
 
     if (matched.length === 0) {
@@ -6719,7 +7175,10 @@ body {
 
     listEl.innerHTML = '';
     matched.forEach((part) => {
-      const catMeta = PROMPT_GROUP_META[part.category] || PROMPT_GROUP_META.subtle;
+      const catMeta = PART_CATEGORY_META[part.category] || PART_CATEGORY_META.subtle;
+      const jaHtml = (part.textJa && part.textJa.trim())
+        ? '<div class="part-ja-line" style="margin-bottom:6px;">' + escapeHtml(part.textJa.trim()) + '</div>'
+        : '';
       const card = document.createElement('div');
       card.className = 'picker-item-card';
       card.innerHTML =
@@ -6727,7 +7186,8 @@ body {
           '<div class="prompt-vault-title">' + escapeHtml(part.labelJa) + '</div>' +
           '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
         '</div>' +
-        '<div class="prompt-vault-body" style="margin-bottom:6px;">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
+        '<div class="prompt-vault-body" style="margin-bottom:5px;">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
+        jaHtml +
         '<div class="btn-grid-2" data-picker-actions></div>';
 
       const act = card.querySelector('[data-picker-actions]');
@@ -7257,8 +7717,11 @@ body {
         actionsEl.appendChild(cancelBtn);
 
         const note = document.createElement('div');
-        note.className = 'job-note-inline';
-        note.textContent = '※Alibabaは待機中(PENDING)のみ中止可／fal.aiは生成中も中止リクエスト送信可（7秒おき自動更新）';
+        note.className = 'tip-box' + (isTipDismissed('gallery_cancel_note') ? ' tip-hidden' : '');
+        note.setAttribute('data-tip-id', 'gallery_cancel_note');
+        note.innerHTML =
+          '<span class="tip-text">※Alibabaは待機中(PENDING)のみ中止可／fal.aiは生成中も中止リクエスト送信可（7秒おき自動更新）</span>' +
+          '<button type="button" class="tip-close-btn" data-dismiss-tip="gallery_cancel_note" aria-label="ヒントを非表示">✕</button>';
         card.appendChild(note);
       } else if (job.status === 'DOWNLOADING') {
         const note = document.createElement('div');
@@ -7335,7 +7798,8 @@ body {
         : '<div class="job-thumb-placeholder">MP4</div>';
 
       const providerKey = clip.provider || 'alibaba';
-      const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : (clip.resolution || 'auto');
+      const resTag = (providerKey === 'alibaba' && ['480P', '720P', '1080P'].includes(clip.resolution)) ? (clip.resolution + ' / ') : '';
+      const dims = resTag + ((clip.width && clip.height) ? (clip.width + '×' + clip.height) : (clip.resolution || 'auto'));
       const modelLabel = getModelDisplayName(providerKey, clip.model);
       const provLabel = providerKey === 'fal' ? '[fal.ai] ' : '[Wan3] ';
 
@@ -7408,24 +7872,28 @@ body {
       row2.appendChild(restoreBtn);
       card.appendChild(row2);
 
-      // Row 3: [720P本番化] + 削除
-      const canPromote720 = (providerKey === 'alibaba' && clip.resolution === '480P');
+      // Row 3: 720P / 1080P / 削除 (360px-safe 3-col grid)
       const row3 = document.createElement('div');
-      row3.className = canPromote720 ? 'btn-grid-2' : 'btn-row';
+      row3.className = 'btn-grid-3';
       row3.style.marginTop = '5px';
 
-      if (canPromote720) {
-        const upBtn = document.createElement('button');
-        upBtn.type = 'button';
-        upBtn.className = 'btn btn-success btn-sm';
-        upBtn.textContent = '720P本番化';
-        upBtn.addEventListener('click', () => restoreClipToStudio(clip, '720P'));
-        row3.appendChild(upBtn);
-      }
+      const btn720 = document.createElement('button');
+      btn720.type = 'button';
+      btn720.className = 'btn btn-success btn-sm';
+      btn720.textContent = '720P';
+      btn720.addEventListener('click', () => handleRegenerateClipAtResolution(clip, '720P'));
+      row3.appendChild(btn720);
+
+      const btn1080 = document.createElement('button');
+      btn1080.type = 'button';
+      btn1080.className = 'btn btn-cyan btn-sm';
+      btn1080.textContent = '1080P';
+      btn1080.addEventListener('click', () => handleRegenerateClipAtResolution(clip, '1080P'));
+      row3.appendChild(btn1080);
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'btn btn-danger btn-sm' + (canPromote720 ? '' : ' btn-block');
+      delBtn.className = 'btn btn-danger btn-sm';
       delBtn.textContent = '削除';
       delBtn.addEventListener('click', () => handleDeleteGalleryClip(clip));
       row3.appendChild(delBtn);
@@ -7689,7 +8157,231 @@ body {
     saveStudioDraft();
     syncStudioControls();
     switchTab('studio');
-    showToast(overrideResolution === '720P' ? '720P本番設定でStudioへセットしました' : 'クリップの設定をStudioへ戻しました', 'ok');
+    const resMsg = (overrideResolution === '720P' || overrideResolution === '1080P')
+      ? (overrideResolution + '設定でStudioへセットしました')
+      : 'クリップの設定をStudioへ戻しました';
+    showToast(resMsg, 'ok');
+  }
+
+  function supportsExplicitResolution(providerKey, modelId, targetResolution) {
+    if (providerKey === 'alibaba') {
+      return ['480P', '720P', '1080P'].includes(targetResolution);
+    }
+    // Current fal.ai models (Kling 3.0 Standard / MiniMax H3 / Grok 1.5) do not accept explicit 720P/1080P resolution switching
+    return false;
+  }
+
+  async function handleRegenerateClipAtResolution(clip, targetResolution) {
+    if (!clip) return;
+    const providerKey = clip.provider === 'fal' ? 'fal' : 'alibaba';
+    const modelId = clip.model || (providerKey === 'fal' ? 'fal_kling3' : 'wan3.0-video');
+
+    if (!supportsExplicitResolution(providerKey, modelId, targetResolution)) {
+      const modelLabel = getModelDisplayName(providerKey, modelId);
+      const htmlBody =
+        '<p style="margin:0 0 8px; font-size:0.78rem; color:var(--text-sub); line-height:1.45;">' +
+        'このクリップの生成モデル（<strong>' + escapeHtml(modelLabel) + '</strong>）は、API仕様上 <strong>' + escapeHtml(targetResolution) + '</strong> の解像度指定再生成に対応していません。' +
+        '</p>' +
+        '<p style="margin:0; font-size:0.75rem; color:var(--text-muted); line-height:1.45;">' +
+        'Alibaba Wan 3.0（wan3.0-video / wan3.0-video-prime）へ切り替えて ' + escapeHtml(targetResolution) + ' で生成する場合は下のボタンからStudioへ復元できます。' +
+        '</p>';
+      const choice = await openConfirmModal({
+        title: targetResolution + ' 非対応モデル',
+        html: htmlBody,
+        buttons: [
+          { label: 'Wan 3.0 (' + targetResolution + ') でStudioへ復元', value: 'switch_wan', cls: 'btn-primary' },
+          { label: '閉じる', value: 'close', cls: 'btn-ghost' }
+        ]
+      });
+      if (choice === 'switch_wan') {
+        const clone = Object.assign({}, clip, { provider: 'alibaba', model: 'wan3.0-video' });
+        await restoreClipToStudio(clone, targetResolution);
+      }
+      return;
+    }
+
+    if (!state.settings.workerUrl || !state.settings.relayToken.trim()) {
+      showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
+      switchTab('settings');
+      openSettingsAccordion('relay');
+      return;
+    }
+    if (!state.settings.dashscopeApiKey.trim()) {
+      showToast('SettingsタブのAlibaba Cloud設定で DashScope API Key を設定してください', 'warn');
+      switchTab('settings');
+      openSettingsAccordion('alibaba');
+      return;
+    }
+    if (countActiveJobs() >= MAX_CONCURRENT_JOBS) {
+      showToast('同時実行の上限（' + MAX_CONCURRENT_JOBS + 'スロット）に達しています。完了をお待ちください', 'warn');
+      return;
+    }
+
+    // Restore original input blobs from motionflow_internal_db (fallback to clip.posterBlob)
+    let cached = null;
+    if (clip.sourceJobId) {
+      try {
+        cached = await idbGet(openInternalDB, 'job_inputs', clip.sourceJobId);
+      } catch (e) {}
+    }
+
+    const isMultiRef = clip.inputMode === 'multi_ref' || (cached && cached.inputMode === 'multi_ref');
+    let firstBlob = null;
+    let lastBlob = null;
+    let refBlobs = [];
+    let usedPosterFallback = false;
+
+    if (isMultiRef) {
+      refBlobs = (cached && Array.isArray(cached.refImageBlobs)) ? cached.refImageBlobs.filter(Boolean) : [];
+      if (refBlobs.length === 0 && clip.posterBlob) {
+        refBlobs = [clip.posterBlob];
+        usedPosterFallback = true;
+      }
+      if (refBlobs.length === 0) {
+        showToast('元の参照画像が見つからないため再生成できません', 'err');
+        return;
+      }
+    } else {
+      firstBlob = (cached && cached.firstFrameBlob) || null;
+      lastBlob = (cached && cached.lastFrameBlob) || null;
+      if (!firstBlob && clip.posterBlob) {
+        firstBlob = clip.posterBlob;
+        usedPosterFallback = true;
+      }
+      if (!firstBlob) {
+        showToast('元の開始画像が見つからないため再生成できません', 'err');
+        return;
+      }
+    }
+
+    const allowedDurs = getAllowedDurations('alibaba', modelId);
+    const clipDur = Math.round(Number(clip.durationSec) || 5);
+    const dur = allowedDurs.includes(clipDur) ? clipDur : allowedDurs[0];
+    const ratio = (clip.ratio && ['adaptive', '9:16', '16:9', '3:4', '1:1'].includes(clip.ratio)) ? clip.ratio : 'adaptive';
+
+    const jobParams = {
+      inputMode: isMultiRef ? 'multi_ref' : 'first_last',
+      refCount: isMultiRef ? refBlobs.length : 0,
+      provider: 'alibaba',
+      model: modelId,
+      resolution: targetResolution,
+      duration: dur,
+      ratio: ratio,
+      audio: Boolean(clip.hasAudio),
+      promptExtend: false,
+      prompt: clip.prompt || '',
+      projectTag: clip.projectTag || 'default',
+      hasLastFrame: Boolean(!isMultiRef && lastBlob)
+    };
+
+    const estCost = PROVIDERS.alibaba.estimateCost(jobParams, state.settings);
+    const currentResLabel = ['480P', '720P', '1080P'].includes(clip.resolution) ? clip.resolution : '不明';
+
+    const rows = [
+      ['プロバイダ', 'Alibaba Wan 3.0'],
+      ['モデル', getModelDisplayName('alibaba', modelId)],
+      ['解像度変更', currentResLabel + ' → ' + targetResolution],
+      ['秒数 / 比率', dur + '秒 / ' + ratio],
+      ['音声生成', jobParams.audio ? 'ON' : 'OFF'],
+      ['リージョン', state.settings.aliRegion === 'intl' ? 'intl（シンガポール）' : 'cn（中国北京）'],
+      ['単価内訳', estCost.breakdownText],
+      ['概算コスト', estCost.displayText]
+    ];
+
+    const fallbackWarn = usedPosterFallback
+      ? '<div class="job-error-box" style="margin-top:6px; margin-bottom:6px; background:var(--warn-bg); border-color:var(--warn); color:#fcd34d;">※元入力画像キャッシュが見つからなかったため、クリップのサムネイル画像から生成します。</div>'
+      : '';
+
+    const tableHtml = '<table class="confirm-table">' +
+      rows.map((r) => '<tr><th>' + escapeHtml(r[0]) + '</th><td>' + escapeHtml(r[1]) + '</td></tr>').join('') +
+      '</table>' +
+      fallbackWarn +
+      '<div style="font-size:0.74rem; color:var(--text-sub); word-break:break-word;">プロンプト: ' +
+      escapeHtml(jobParams.prompt || '（未入力）') + '</div>';
+
+    const choice = await openConfirmModal({
+      title: targetResolution + ' 再生成の最終確認',
+      html: tableHtml,
+      buttons: [
+        { label: targetResolution + ' で生成を実行する', value: 'run', cls: 'btn-primary' },
+        { label: 'Studioで設定を確認する', value: 'studio', cls: 'btn' },
+        { label: 'キャンセル', value: 'cancel', cls: 'btn-ghost' }
+      ]
+    });
+
+    if (choice === 'studio') {
+      await restoreClipToStudio(clip, targetResolution);
+      return;
+    }
+    if (choice !== 'run') return;
+
+    showToast(targetResolution + ' の生成タスクを送信中...', '');
+    try {
+      let mediaPayload = null;
+      let thumbDataUrl = '';
+      if (isMultiRef) {
+        const optRefs = await optimizeRefImagesForWan(refBlobs);
+        mediaPayload = { refImageDataUrls: optRefs.dataUrls };
+        thumbDataUrl = optRefs.thumbDataUrl;
+      } else {
+        const firstOpt = await optimizeImageForI2V(firstBlob);
+        const lastOpt = lastBlob ? await optimizeImageForI2V(lastBlob) : null;
+        mediaPayload = {
+          firstFrameDataUrl: firstOpt.dataUrl,
+          lastFrameDataUrl: lastOpt ? lastOpt.dataUrl : null,
+          firstWidth: firstOpt.width,
+          firstHeight: firstOpt.height
+        };
+        thumbDataUrl = firstOpt.thumbDataUrl;
+      }
+
+      const res = await PROVIDERS.alibaba.submit(jobParams, mediaPayload, state.settings);
+      const jobId = makeId('job');
+      const now = Date.now();
+      const jobRecord = {
+        jobId: jobId,
+        taskId: res.taskId,
+        statusUrl: res.statusUrl || '',
+        responseUrl: res.responseUrl || '',
+        cancelUrl: res.cancelUrl || '',
+        status: 'PENDING',
+        createdAt: now,
+        startedAt: now,
+        completedAt: null,
+        params: jobParams,
+        thumbDataUrl: thumbDataUrl,
+        estimatedCostJpy: estCost.jpyCost,
+        estimatedCostNative: estCost.nativeCost,
+        estimatedCurrency: estCost.currency,
+        clipId: null,
+        actualWidth: 0,
+        actualHeight: 0,
+        actualDuration: jobParams.duration,
+        fileSizeBytes: 0,
+        errorCode: '',
+        errorMessage: '',
+        isContentFilter: false
+      };
+
+      try {
+        await idbPut(openInternalDB, 'job_inputs', {
+          jobId: jobId,
+          inputMode: jobParams.inputMode,
+          firstFrameBlob: !isMultiRef ? firstBlob : null,
+          lastFrameBlob: !isMultiRef ? lastBlob : null,
+          refImageBlobs: isMultiRef ? refBlobs : [],
+          createdAt: now
+        });
+      } catch (e) {}
+
+      state.queue.unshift(jobRecord);
+      saveQueue();
+      renderGalleryView();
+      ensurePollingRunning();
+      showToast(targetResolution + ' タスクを投入しました（進捗を確認中）', 'ok');
+    } catch (e) {
+      showToast(targetResolution + ' 送信エラー: ' + (e.message || '不明なエラー'), 'err');
+    }
   }
 
   async function sendLastFrameToStudioByClipId(clipId) {
@@ -8559,10 +9251,10 @@ body {
         const textEn = getF('textEn');
         if (textEn) {
           arr.push({
-            slot: getF('slot'),
             category: getF('category'),
             labelJa: getF('labelJa'),
-            textEn: textEn
+            textEn: textEn,
+            textJa: getF('textJa') || getF('ja')
           });
         }
       });
@@ -8572,17 +9264,14 @@ body {
       .filter((p) => p && typeof p.textEn === 'string' && p.textEn.trim())
       .map((p) => {
         let textEn = String(p.textEn || '').trim();
-        textEn = textEn.replace(/^\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?s\s*:\s*/i, '');
+        textEn = textEn.replace(/^\[?\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?s\]?\s*:?\s*/i, '');
         textEn = textEn.replace(/^(?:Audio|Sound)\s*:\s*/i, '');
         textEn = textEn.replace(/,?\s*continuous single shot,\s*no scene cuts\.?$/i, '').trim();
-        const rawSlot = String(p.slot || '').toLowerCase();
-        const slot = ['camera', 'action', 'audio'].includes(rawSlot) ? rawSlot : inferMotionPartSlot({ textEn: textEn, labelJa: p.labelJa });
         const rawCat = String(p.category || '').toLowerCase();
-        const category = ['subtle', 'expressive', 'cinematic'].includes(rawCat)
-          ? rawCat
-          : (slot === 'camera' ? 'cinematic' : (slot === 'audio' ? 'subtle' : 'expressive'));
-        const labelJa = String(p.labelJa || '').trim().slice(0, 18) || (PART_SLOT_META[slot].label + 'パーツ');
-        return { slot, category, labelJa, textEn };
+        const category = migrateMotionPartCategory(rawCat, { labelJa: p.labelJa, textEn: textEn, slot: p.slot });
+        const labelJa = String(p.labelJa || '').trim().slice(0, 18) || ((PART_CATEGORY_LABELS[category] || '動作') + 'パーツ');
+        const textJa = String(p.textJa || p.ja || '').trim();
+        return { category, labelJa, textEn, textJa };
       })
       .filter((p) => p.textEn.length > 0);
   }
@@ -8642,8 +9331,7 @@ body {
     let selectedCount = 0;
     parts.forEach((p) => {
       if (p.selected) selectedCount++;
-      const slotMeta = PART_SLOT_META[p.slot] || PART_SLOT_META.action;
-      const catMeta = PROMPT_GROUP_META[p.category] || PROMPT_GROUP_META.subtle;
+      const catMeta = PART_CATEGORY_META[p.category] || PART_CATEGORY_META.subtle;
 
       const card = document.createElement('div');
       card.className = 'decompose-item-card' + (p.selected ? '' : ' excluded');
@@ -8654,7 +9342,6 @@ body {
       const badges = document.createElement('div');
       badges.className = 'badge-row-inline';
       badges.innerHTML =
-        '<span class="slot-badge ' + slotMeta.cls + '">' + escapeHtml(slotMeta.label) + '</span>' +
         '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
         (p.isDup ? '<span class="decomposed-badge">登録済</span>' : '');
 
@@ -8704,10 +9391,10 @@ body {
     selected.slice().reverse().forEach((p, idx) => {
       state.motionParts.unshift({
         id: makeId('mp'),
-        category: p.category,
-        slot: p.slot,
+        category: PART_CATEGORY_LABELS[p.category] ? p.category : 'expressive',
         labelJa: p.labelJa,
         textEn: p.textEn,
+        textJa: p.textJa || '',
         createdAt: now + idx
       });
     });
@@ -8975,14 +9662,70 @@ body {
   }
 
   /* ============================================================
-   * Feature 3-C: Vault Motion Parts Subtab & Modal
+   * Vault Motion Parts Subtab & Modal (4-Category 1-Axis + EN<->JA Translation)
    * ============================================================ */
+  async function translatePartEnToJaText(enText) {
+    const src = String(enText || '').trim();
+    if (!src) throw new Error('英語プロンプトが空です');
+    const res = await callAssistLlm({
+      systemPrompt: PART_EN_TO_JA_SYSTEM_PROMPT,
+      userPrompt: src,
+      visionImages: [],
+      responseMimeType: ''
+    });
+    const ja = cleanJaTranslation(res.text);
+    if (!ja) throw new Error('日本語訳が空でした');
+    return { text: ja, providerLabel: res.providerLabel };
+  }
+
+  async function translatePartJaToEnText(jaText, category) {
+    const src = String(jaText || '').trim();
+    if (!src) throw new Error('日本語訳が空です');
+    const catLabel = PART_CATEGORY_LABELS[category] || '自然・安定';
+    const userPrompt = 'Category: ' + (category || 'subtle') + ' (' + catLabel + ')\nJapanese description:\n' + src;
+    const res = await callAssistLlm({
+      systemPrompt: PART_JA_TO_EN_SYSTEM_PROMPT,
+      userPrompt: userPrompt,
+      visionImages: [],
+      responseMimeType: ''
+    });
+    let en = String(res.text || '')
+      .replace(/<think>[\s\S]*?<\/think>/gi, '')
+      .replace(/```(?:[a-z]+)?\s*/gi, '')
+      .replace(/```/g, '')
+      .replace(/^[\s"'「『`]+|[\s"'」』`]+$/g, '')
+      .replace(/\s*\n+\s*/g, ' ')
+      .replace(/,?\s*continuous single shot,\s*no scene cuts\.?$/i, '')
+      .trim();
+    if (!en) throw new Error('英語フレーズが空でした');
+    return { text: en, providerLabel: res.providerLabel };
+  }
+
+  async function translateSingleVaultPartCard(part, btn) {
+    if (!part || !part.textEn || !part.textEn.trim()) {
+      showToast('翻訳元の英語フレーズが空です', 'warn');
+      return;
+    }
+    if (!ensureAssistLlmReady()) return;
+    btn.disabled = true;
+    btn.textContent = '⏳ 翻訳中...';
+    try {
+      const out = await translatePartEnToJaText(part.textEn);
+      part.textJa = out.text;
+      saveMotionParts();
+      renderVaultParts();
+      showToast('「' + part.labelJa + '」を日本語化しました（' + out.providerLabel + '）', 'ok');
+    } catch (e) {
+      showToast('日本語化エラー: ' + (e.message || '不明なエラー'), 'err');
+      btn.disabled = false;
+      btn.textContent = '日本語化';
+    }
+  }
+
   function renderVaultParts() {
     const filterBox = document.getElementById('vaultPartCatFilterPills');
-    const slotFilterBox = document.getElementById('vaultPartSlotFilterPills');
     const countSub = document.getElementById('vaultPartCountSub');
     const cats = [{ id: 'ALL', label: 'すべて' }].concat(PART_CATEGORIES);
-    const slots = [{ id: 'ALL', label: 'すべて' }].concat(PART_SLOTS);
 
     if (filterBox) {
       filterBox.innerHTML = '';
@@ -8999,25 +9742,8 @@ body {
       });
     }
 
-    if (slotFilterBox) {
-      slotFilterBox.innerHTML = '';
-      slots.forEach((s) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip-btn' + (state.vaultPartSlotFilter === s.id ? ' active' : '');
-        b.textContent = s.label;
-        b.addEventListener('click', () => {
-          state.vaultPartSlotFilter = s.id;
-          renderVaultParts();
-        });
-        slotFilterBox.appendChild(b);
-      });
-    }
-
     const filtered = state.motionParts.filter((p) => {
-      const catOk = state.vaultPartCatFilter === 'ALL' || p.category === state.vaultPartCatFilter;
-      const slotOk = state.vaultPartSlotFilter === 'ALL' || inferMotionPartSlot(p) === state.vaultPartSlotFilter;
-      return catOk && slotOk;
+      return state.vaultPartCatFilter === 'ALL' || p.category === state.vaultPartCatFilter;
     });
 
     if (countSub) countSub.textContent = filtered.length + '件';
@@ -9030,35 +9756,45 @@ body {
 
     listEl.innerHTML = '';
     filtered.forEach((part) => {
-      const catMeta = PROMPT_GROUP_META[part.category] || PROMPT_GROUP_META.subtle;
-      const slotMeta = PART_SLOT_META[inferMotionPartSlot(part)] || PART_SLOT_META.action;
+      const catMeta = PART_CATEGORY_META[part.category] || PART_CATEGORY_META.subtle;
+      const hasJa = Boolean(part.textJa && part.textJa.trim());
+      const jaHtml = hasJa
+        ? '<div class="part-ja-line">🇯🇵 ' + escapeHtml(part.textJa.trim()) + '</div>'
+        : '<div class="part-ja-line part-ja-empty">🇯🇵 未翻訳（「日本語化」または「編集」から翻訳可）</div>';
+
       const card = document.createElement('article');
       card.className = 'prompt-vault-card';
       card.innerHTML =
         '<div class="prompt-vault-head">' +
           '<div class="prompt-vault-title">' + escapeHtml(part.labelJa) + '</div>' +
-          '<div class="badge-row-inline">' +
-            '<span class="slot-badge ' + slotMeta.cls + '">' + escapeHtml(slotMeta.label) + '</span>' +
-            '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
-          '</div>' +
+          '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
         '</div>' +
-        '<div class="prompt-vault-body">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
-        '<div class="btn-grid-3" data-part-actions></div>';
+        '<div class="prompt-vault-body" style="margin-bottom:6px;">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
+        jaHtml +
+        '<div class="' + (hasJa ? 'btn-grid-3' : 'btn-grid-4') + '" data-part-actions></div>';
 
       const act = card.querySelector('[data-part-actions]');
 
       const appendBtn = document.createElement('button');
       appendBtn.type = 'button';
       appendBtn.className = 'btn btn-primary btn-sm';
-      appendBtn.textContent = 'Studioに追加';
+      appendBtn.textContent = 'Studio追加';
       appendBtn.addEventListener('click', () => {
-        const insertVal = (part.textEn && part.textEn.trim()) ? part.textEn.trim() : part.labelJa;
-        insertTextIntoPrompt(insertVal, true);
+        insertPartIntoStudioPrompt(part);
         if (PROMPT_GROUP_META[part.category]) setMotionStyle(part.category);
         switchTab('studio');
-        showToast('「' + part.labelJa + '」をStudioへ追加しました', 'ok');
+        showToast('「' + part.labelJa + '」をStudioへ挿入しました', 'ok');
       });
       act.appendChild(appendBtn);
+
+      if (!hasJa) {
+        const jaBtn = document.createElement('button');
+        jaBtn.type = 'button';
+        jaBtn.className = 'btn btn-purple btn-sm';
+        jaBtn.textContent = '日本語化';
+        jaBtn.addEventListener('click', () => translateSingleVaultPartCard(part, jaBtn));
+        act.appendChild(jaBtn);
+      }
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
@@ -9082,15 +9818,12 @@ body {
     state.editingPartId = existingPart ? existingPart.id : null;
     state.partModalCategory = (existingPart && PART_CATEGORY_LABELS[existingPart.category])
       ? existingPart.category
-      : (PROMPT_GROUP_META[state.vaultPartCatFilter] ? state.vaultPartCatFilter : (state.studio.motionStyle || 'subtle'));
-    state.partModalSlot = existingPart
-      ? inferMotionPartSlot(existingPart)
-      : (PART_SLOT_META[state.vaultPartSlotFilter] ? state.vaultPartSlotFilter : 'action');
+      : (PART_CATEGORY_LABELS[state.vaultPartCatFilter] ? state.vaultPartCatFilter : (state.studio.motionStyle || 'subtle'));
     setActiveSeg('partModalCatPills', state.partModalCategory);
-    setActiveSeg('partModalSlotPills', state.partModalSlot);
     document.getElementById('partModalTitle').textContent = existingPart ? '動作パーツを編集' : '動作パーツを追加';
     document.getElementById('partLabelJaInput').value = existingPart ? existingPart.labelJa : '';
     document.getElementById('partTextEnInput').value = existingPart ? (existingPart.textEn || '') : '';
+    document.getElementById('partTextJaInput').value = existingPart ? (existingPart.textJa || '') : '';
     document.getElementById('partModal').classList.add('open');
     syncModalScrollLock();
   }
@@ -9104,10 +9837,10 @@ body {
   function handleSavePartModal() {
     const labelJa = document.getElementById('partLabelJaInput').value.trim();
     const textEn = document.getElementById('partTextEnInput').value.trim();
+    const textJa = document.getElementById('partTextJaInput').value.trim();
     const category = PART_CATEGORY_LABELS[state.partModalCategory] ? state.partModalCategory : 'subtle';
-    const slot = PART_SLOT_META[state.partModalSlot] ? state.partModalSlot : 'action';
     if (!labelJa) {
-      showToast('表示名（日本語）を入力してください', 'warn');
+      showToast('タイトル（表示名）を入力してください', 'warn');
       return;
     }
 
@@ -9115,18 +9848,19 @@ body {
       const target = state.motionParts.find((p) => p.id === state.editingPartId);
       if (target) {
         target.category = category;
-        target.slot = slot;
         target.labelJa = labelJa;
         target.textEn = textEn || labelJa;
+        target.textJa = textJa;
+        delete target.slot;
       }
       showToast('動作パーツを更新しました', 'ok');
     } else {
       state.motionParts.unshift({
         id: makeId('mp'),
         category: category,
-        slot: slot,
         labelJa: labelJa,
         textEn: textEn || labelJa,
+        textJa: textJa,
         createdAt: Date.now()
       });
       showToast('動作パーツを追加しました', 'ok');
@@ -9233,6 +9967,7 @@ body {
     Object.keys(SETTINGS_SAVE_META).forEach((k) => setSettingsSectionDirty(k, false));
     updateHeaderMeta();
     renderSettingsStats();
+    updateSettingsAccordionSummaries();
   }
 
   function renderSettingsStats() {
@@ -9243,6 +9978,7 @@ body {
     const totalBytes = state.clipsCache.reduce((acc, c) => acc + (Number(c.fileSizeBytes) || (c.videoBlob ? c.videoBlob.size : 0)), 0);
     document.getElementById('storageCountDisplay').textContent = state.clipsCache.length + '件';
     document.getElementById('storageSizeDisplay').textContent = formatBytesMB(totalBytes);
+    updateSettingsAccordionSummaries();
   }
 
   async function runWorkerHealthCheck() {
@@ -9398,10 +10134,10 @@ body {
           .filter((p) => p && p.labelJa)
           .map((p) => ({
             id: p.id || makeId('mp'),
-            category: migrateMotionPartCategory(p.category),
-            slot: inferMotionPartSlot(p),
+            category: migrateMotionPartCategory(p.category, p),
             labelJa: String(p.labelJa),
             textEn: String(p.textEn || p.labelJa),
+            textJa: String(p.textJa || p.ja || '').trim(),
             createdAt: Number(p.createdAt) || Date.now()
           }));
         if (validParts.length > 0) {
@@ -9478,10 +10214,21 @@ body {
    * (Memory-safe: zero Base64 persistence, <=4MB transient direct encode only,
    *  strict try-finally release of video decoders, canvases & ObjectURLs)
    * ============================================================ */
+  function computeAutoRefDurationSec(durationSec) {
+    const d = Number(durationSec) || 0;
+    if (d <= 0) return Number(state.studio.duration) || 8;
+    if (d < 6.5) return 5;
+    if (d < 9.0) return 8;
+    return 10;
+  }
+
   function getRefVideoTargetDurationSec() {
     const rv = state.refVideo;
     if (rv.targetDuration === '5' || rv.targetDuration === '8' || rv.targetDuration === '10') {
       return Number(rv.targetDuration);
+    }
+    if (rv.targetDuration === 'auto') {
+      return computeAutoRefDurationSec(rv.durationSec);
     }
     return Number(state.studio.duration) || 5;
   }
@@ -9994,12 +10741,8 @@ body {
         const label = String(p.label || p.labelJa || '').trim().slice(0, 22) || '動作パーツ';
         const ja = String(p.ja || '').trim();
         const catRaw = String(p.category || '').toLowerCase();
-        const category = ['subtle', 'expressive', 'cinematic'].includes(catRaw) ? catRaw : 'expressive';
-        const slotRaw = String(p.slot || '').toLowerCase();
-        const slot = ['camera', 'action', 'audio'].includes(slotRaw)
-          ? slotRaw
-          : inferMotionPartSlot({ textEn, labelJa: label });
-        return { category, slot, label, en: textEn, ja };
+        const category = migrateMotionPartCategory(catRaw, { labelJa: label, textEn: textEn, slot: p.slot });
+        return { category, label, en: textEn, ja };
       });
 
     return {
@@ -10080,13 +10823,13 @@ body {
           { label: '閉じる', value: false, cls: 'btn-ghost' }
         ]
       });
-      if (go) switchTab('settings');
+      if (go) { switchTab('settings'); openSettingsAccordion('relay'); }
       return false;
     }
     if (providerKey === 'gemini' && !state.settings.geminiApiKey.trim()) {
       const go = await openConfirmModal({
         title: 'Gemini API Key が未設定です',
-        message: 'Gemini（推奨・音声可）を使用するには、Settingsタブの「4. Gemini設定」に API Key を入力してください。',
+        message: 'Gemini（推奨・音声可）を使用するには、Settingsタブの「Gemini設定」に API Key を入力してください。',
         buttons: [
           { label: 'Settingsで設定する', value: true, cls: 'btn-primary' },
           { label: '閉じる', value: false, cls: 'btn-ghost' }
@@ -10101,13 +10844,13 @@ body {
     if (providerKey === 'qwen' && !state.settings.dashscopeApiKey.trim()) {
       const go = await openConfirmModal({
         title: 'DashScope API Key が未設定です',
-        message: 'Qwen-VL（キーフレーム専用）を使用するには、Settingsタブの「2. Alibaba Cloud設定」に DashScope API Key を入力してください。',
+        message: 'Qwen-VL（キーフレーム専用）を使用するには、Settingsタブの「Alibaba Cloud設定」に DashScope API Key を入力してください。',
         buttons: [
           { label: 'Settingsで設定する', value: true, cls: 'btn-primary' },
           { label: '閉じる', value: false, cls: 'btn-ghost' }
         ]
       });
-      if (go) switchTab('settings');
+      if (go) { switchTab('settings'); openSettingsAccordion('alibaba'); }
       return false;
     }
     return true;
@@ -10429,8 +11172,7 @@ body {
         partsList.innerHTML = '';
         const existingSet = new Set(state.motionParts.map((p) => String(p.textEn || '').trim().toLowerCase()));
         parts.forEach((p) => {
-          const catMeta = PROMPT_GROUP_META[p.category] || PROMPT_GROUP_META.expressive;
-          const slotMeta = PART_SLOT_META[p.slot] || PART_SLOT_META.action;
+          const catMeta = PART_CATEGORY_META[p.category] || PART_CATEGORY_META.expressive;
           const isSaved = existingSet.has(String(p.en || '').trim().toLowerCase());
 
           const item = document.createElement('div');
@@ -10438,7 +11180,6 @@ body {
           item.innerHTML =
             '<div class="refv-part-head">' +
               '<div class="badge-row-inline">' +
-                '<span class="slot-badge ' + slotMeta.cls + '">' + escapeHtml(slotMeta.label) + '</span>' +
                 '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
                 '<span style="font-size:0.73rem; font-weight:700; color:var(--text);">' + escapeHtml(p.label) + '</span>' +
               '</div>' +
@@ -10447,7 +11188,7 @@ body {
               '</button>' +
             '</div>' +
             '<div class="refv-part-en">' + escapeHtml(p.en) + '</div>' +
-            (p.ja ? '<div class="refv-part-ja">' + escapeHtml(p.ja) + '</div>' : '');
+            (p.ja ? '<div class="refv-part-ja">🇯🇵 ' + escapeHtml(p.ja) + '</div>' : '');
 
           const saveBtn = item.querySelector('[data-save-part]');
           if (isSaved) saveBtn.disabled = true;
@@ -10462,9 +11203,9 @@ body {
             state.motionParts.unshift({
               id: makeId('mp'),
               category: PART_CATEGORY_LABELS[p.category] ? p.category : 'expressive',
-              slot: PART_SLOT_META[p.slot] ? p.slot : 'action',
               labelJa: p.label,
               textEn: p.en,
+              textJa: p.ja || '',
               createdAt: Date.now()
             });
             saveMotionParts();
@@ -10807,6 +11548,7 @@ body {
     attachDragResizeHandle(document.getElementById('vaultPromptTranslationWrap'), document.getElementById('vaultPromptTranslationInput'), { minHeight: 56, maxHeight: 420 });
     attachDragResizeHandle(document.getElementById('vaultPromptBodyWrap'), document.getElementById('vaultPromptBodyInput'), { minHeight: 56, maxHeight: 420 });
     attachDragResizeHandle(document.getElementById('partTextEnWrap'), document.getElementById('partTextEnInput'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('partTextJaWrap'), document.getElementById('partTextJaInput'), { minHeight: 56, maxHeight: 420 });
 
     document.getElementById('promptInput').addEventListener('input', (ev) => {
       state.studio.prompt = ev.target.value;
@@ -10873,7 +11615,12 @@ body {
 
     bindAccordion('motionChipsAccBtn', 'motionChipsAccBody', 'motionChipsAccChevron');
     bindSegGroup('studioPartCatPills', (val) => {
-      setMotionStyle(val);
+      state.studioPartCategory = PART_CATEGORY_LABELS[val] ? val : 'subtle';
+      if (PROMPT_GROUP_META[val]) {
+        setMotionStyle(val);
+      } else {
+        renderStudioMotionParts();
+      }
     });
     document.getElementById('openPartsVaultBtn').addEventListener('click', () => {
       state.vaultSubTab = 'parts';
@@ -10916,12 +11663,51 @@ body {
     document.getElementById('promptModalCancelBtn').addEventListener('click', closePromptModal);
     document.getElementById('promptModalSaveBtn').addEventListener('click', handleSavePromptModal);
 
-    // Part Modal
+    // Part Modal (4-Category + EN<->JA Translation)
     bindSegGroup('partModalCatPills', (val) => {
       state.partModalCategory = val;
     });
-    bindSegGroup('partModalSlotPills', (val) => {
-      state.partModalSlot = val;
+    document.getElementById('partEnToJaBtn').addEventListener('click', async () => {
+      const enVal = document.getElementById('partTextEnInput').value.trim();
+      if (!enVal) {
+        showToast('英語プロンプトを入力してください', 'warn');
+        return;
+      }
+      if (!ensureAssistLlmReady()) return;
+      const btn = document.getElementById('partEnToJaBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 翻訳中...';
+      try {
+        const out = await translatePartEnToJaText(enVal);
+        document.getElementById('partTextJaInput').value = out.text;
+        showToast('日本語訳を生成しました（' + out.providerLabel + '）', 'ok');
+      } catch (e) {
+        showToast('翻訳エラー: ' + (e.message || '不明なエラー'), 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🇯🇵 英→日 翻訳（日本語化）';
+      }
+    });
+    document.getElementById('partJaToEnBtn').addEventListener('click', async () => {
+      const jaVal = document.getElementById('partTextJaInput').value.trim();
+      if (!jaVal) {
+        showToast('日本語訳を入力してください', 'warn');
+        return;
+      }
+      if (!ensureAssistLlmReady()) return;
+      const btn = document.getElementById('partJaToEnBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 再翻訳中...';
+      try {
+        const out = await translatePartJaToEnText(jaVal, state.partModalCategory);
+        document.getElementById('partTextEnInput').value = out.text;
+        showToast('英語フレーズを再翻訳しました（' + out.providerLabel + '）', 'ok');
+      } catch (e) {
+        showToast('再翻訳エラー: ' + (e.message || '不明なエラー'), 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🇺🇸 日→英 再翻訳';
+      }
     });
     document.getElementById('partModalCloseBtn').addEventListener('click', closePartModal);
     document.getElementById('partModalCancelBtn').addEventListener('click', closePartModal);
@@ -10979,6 +11765,7 @@ body {
       state.settings.sceneflowUrl = document.getElementById('settingSceneflowUrl').value.trim() || DEFAULT_SCENEFLOW_URL;
       saveSettings();
       setSettingsSectionDirty('relay', false);
+      updateSettingsAccordionSummaries();
       showToast('Relay設定を保存しました', 'ok');
     });
 
@@ -10996,6 +11783,7 @@ body {
       state.settings.qwenTextModel = document.getElementById('settingQwenTextModel').value.trim() || DEFAULT_QWEN_TEXT_MODEL;
       saveSettings();
       setSettingsSectionDirty('alibaba', false);
+      updateSettingsAccordionSummaries();
       showToast('Alibaba Cloud設定を保存しました', 'ok');
     });
 
@@ -11016,6 +11804,7 @@ body {
       saveStudioDraft();
       setSettingsSectionDirty('aiAssist', false);
       updateStudioAccordionSummaries();
+      updateSettingsAccordionSummaries();
       showToast('AIアシスト設定を保存しました', 'ok');
     });
 
@@ -11038,6 +11827,7 @@ body {
       };
       saveSettings();
       setSettingsSectionDirty('fal', false);
+      updateSettingsAccordionSummaries();
       showToast('fal.ai設定を保存しました', 'ok');
     });
 
@@ -11049,11 +11839,42 @@ body {
       state.settings.geminiModel = document.getElementById('settingGeminiModel').value.trim() || DEFAULT_GEMINI_MODEL;
       saveSettings();
       setSettingsSectionDirty('gemini', false);
+      updateSettingsAccordionSummaries();
       showToast('Gemini設定を保存しました', 'ok');
     });
 
     bindAccordion('falEndpointsAccBtn', 'falEndpointsAccBody', 'falEndpointsAccChevron');
-    bindAccordion('geminiSettingsAccBtn', 'geminiSettingsAccBody', 'geminiSettingsAccChevron');
+    Object.keys(SETTINGS_ACC_MAP).forEach((key) => {
+      const m = SETTINGS_ACC_MAP[key];
+      const btn = document.getElementById(m.btn);
+      if (!btn) return;
+      applySettingsAccordionState(key);
+      btn.addEventListener('click', () => {
+        state.settingsAccordions[key] = !state.settingsAccordions[key];
+        applySettingsAccordionState(key);
+        saveSettingsAccordions();
+      });
+    });
+
+    // Global delegated Tips dismiss ("✕") + Settings Tips Manager buttons
+    document.addEventListener('click', (ev) => {
+      const closeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-dismiss-tip]') : null;
+      if (!closeBtn) return;
+      const tipId = closeBtn.getAttribute('data-dismiss-tip');
+      if (tipId) dismissTip(tipId);
+    });
+    document.getElementById('tipsShowAllBtn').addEventListener('click', () => {
+      state.dismissedTips = {};
+      saveDismissedTips();
+      applyTipsVisibility();
+      showToast('すべてのヒントを再表示しました', 'ok');
+    });
+    document.getElementById('tipsHideAllBtn').addEventListener('click', () => {
+      TIP_DEFINITIONS.forEach((t) => { state.dismissedTips[t.id] = true; });
+      saveDismissedTips();
+      applyTipsVisibility();
+      showToast('すべてのヒントを非表示にしました', 'ok');
+    });
     bindPasswordToggle('settingRelayToken', 'toggleRelayTokenBtn');
     bindPasswordToggle('settingApiKey', 'toggleApiKeyBtn');
     bindPasswordToggle('settingFalApiKey', 'toggleFalApiKeyBtn');
@@ -11084,6 +11905,7 @@ body {
       state.settings.cnyFxRate = Number(state.pendingSettings.cnyFxRate) || 22;
       saveSettings();
       setSettingsSectionDirty('fx', false);
+      updateSettingsAccordionSummaries();
       showToast('為替レート設定を保存しました', 'ok');
     });
 
@@ -11177,12 +11999,17 @@ body {
 
   async function init() {
     loadStudioAccordions();
+    loadSettingsAccordions();
+    loadDismissedTips();
     restoreStudioDraft();
     bindAllEvents();
     syncSettingsUI();
     await refreshClipsCache();
     syncStudioControls();
+    renderRefVideoUI();
     updateStudioAccordionSummaries();
+    updateSettingsAccordionSummaries();
+    applyTipsVisibility();
     updateQueueBadge();
 
     // Phase 4.5 startup migration: remove legacy SUCCEEDED jobs from queue (clips live in Gallery)
