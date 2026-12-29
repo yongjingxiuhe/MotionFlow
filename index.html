@@ -1702,6 +1702,222 @@ body {
   font-weight: 700;
   color: var(--text);
 }
+
+/* Reference Video Analyzer (360px Mobile-First, Zero Prohibited CSS) */
+.refv-preview-card {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 7px;
+  margin-top: 7px;
+  margin-bottom: 7px;
+}
+.refv-thumb-wrap {
+  position: relative;
+  width: 92px;
+  height: 70px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.refv-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.refv-play-overlay-btn {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  min-height: 20px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: rgba(13, 17, 23, 0.86);
+  color: var(--text);
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.refv-meta-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.refv-filename {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.refv-specs {
+  font-size: 0.69rem;
+  color: var(--text-sub);
+  word-break: break-word;
+}
+.refv-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+.refv-mode-direct {
+  background: var(--success-bg);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #86efac;
+}
+.refv-mode-keyframe {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: #93c5fd;
+}
+.refv-inline-video-wrap {
+  margin-bottom: 7px;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.refv-inline-video {
+  width: 100%;
+  max-height: 210px;
+  display: block;
+  background: #000;
+}
+.refv-custom-range-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.refv-mini-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 3px 5px;
+}
+.refv-mini-step-btn {
+  min-width: 28px;
+  min-height: 26px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.refv-mini-step-btn:active { opacity: 0.72; }
+.refv-mini-step-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  min-width: 34px;
+}
+.refv-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 8px;
+  margin-top: 7px;
+  background: var(--bg-input);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  color: #dbeafe;
+}
+.refv-result-card {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-strong);
+}
+.refv-result-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+.refv-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-sub);
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 100%;
+  word-break: break-word;
+}
+.refv-summary-lines {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  margin-bottom: 7px;
+  font-size: 0.71rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+  word-break: break-word;
+}
+.refv-part-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  margin-bottom: 5px;
+}
+.refv-part-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.refv-part-en {
+  font-size: 0.71rem;
+  color: var(--text);
+  word-break: break-word;
+  line-height: 1.35;
+}
+.refv-part-ja {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-break: break-word;
+}
 </style>
 </head>
 <body>
@@ -1885,6 +2101,179 @@ body {
         </div>
         <button type="button" class="btn btn-purple btn-block" id="aiSuggestRunBtn">開始画像から3案を提案</button>
         <div id="aiSuggestResults" class="ai-suggest-list"></div>
+      </div>
+    </section>
+
+    <!-- 3.5. Reference Video Motion Analyzer (Accordion, Default Closed) -->
+    <section class="card" id="refVideoCard">
+      <button type="button" class="studio-acc-trigger" id="refVideoAccBtn" aria-expanded="false">
+        <div class="studio-acc-left">
+          <div class="studio-acc-title-row">
+            <span class="studio-acc-title">🎬 参考動画からモーション分析</span>
+          </div>
+          <span class="studio-acc-summary" id="refVideoAccSummary">未選択</span>
+        </div>
+        <span class="accordion-chevron" id="refVideoAccChevron">開く ▼</span>
+      </button>
+      <div class="accordion-body" id="refVideoAccBody">
+        <div class="btn-grid-2">
+          <button type="button" class="btn btn-primary" id="refVideoPickBtn">動画を選択</button>
+          <button type="button" class="btn btn-ghost" id="refVideoClearBtn">クリア</button>
+        </div>
+        <input type="file" accept="video/*" id="refVideoFileInput" class="hidden-file-input">
+
+        <!-- Loaded Video Meta & Thumbnail -->
+        <div id="refVideoPreviewCard" class="refv-preview-card" style="display:none;">
+          <div class="refv-thumb-wrap">
+            <img id="refVideoThumbImg" class="refv-thumb-img" alt="参考動画サムネイル">
+            <button type="button" class="refv-play-overlay-btn" id="refVideoTogglePlayBtn">▶ 再生</button>
+          </div>
+          <div class="refv-meta-col">
+            <div class="refv-filename" id="refVideoFileName">-</div>
+            <div class="refv-specs" id="refVideoSpecs">-</div>
+            <span class="refv-mode-badge refv-mode-direct" id="refVideoModeBadge">-</span>
+          </div>
+        </div>
+
+        <!-- Lightweight On-Demand Inline Video Preview -->
+        <div id="refVideoInlineWrap" class="refv-inline-video-wrap" style="display:none;">
+          <video id="refVideoPreviewPlayer" class="refv-inline-video" controls playsinline preload="metadata"></video>
+        </div>
+
+        <!-- Manual Keyframe Toggle (Shown when <= 4.0MB & Gemini) -->
+        <div id="refVideoForceKfRow" style="display:none; margin-bottom:7px;">
+          <button type="button" class="chip-btn" id="refVideoForceKfBtn" style="width:100%;">キーフレーム解析に切替（通信節約）: OFF</button>
+        </div>
+
+        <!-- Analysis Settings -->
+        <div class="field-group">
+          <div class="field-label"><span>解析プロバイダ</span></div>
+          <div class="seg-group seg-2" id="refVideoProviderPills">
+            <button type="button" class="seg-btn active" data-val="gemini">Gemini（推奨・音声可）</button>
+            <button type="button" class="seg-btn" data-val="qwen">Qwen-VL（キーフレーム専用）</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>出力ターゲット秒数</span></div>
+          <div class="seg-group seg-4" id="refVideoDurPills">
+            <button type="button" class="seg-btn active" data-val="studio" id="refVideoDurStudioBtn">Studio連動(5s)</button>
+            <button type="button" class="seg-btn" data-val="5">5秒</button>
+            <button type="button" class="seg-btn" data-val="8">8秒</button>
+            <button type="button" class="seg-btn" data-val="10">10秒</button>
+          </div>
+        </div>
+
+        <!-- Range Selector (Keyframe mode or >15s video) -->
+        <div class="field-group" id="refVideoRangeGroup" style="display:none;">
+          <div class="field-label">
+            <span>解析区間</span>
+            <span class="card-sub" id="refVideoRangeLabel">全体</span>
+          </div>
+          <div class="seg-group seg-4" id="refVideoRangePills">
+            <button type="button" class="seg-btn active" data-val="all">全体</button>
+            <button type="button" class="seg-btn" data-val="first10">前半10秒</button>
+            <button type="button" class="seg-btn" data-val="last10">後半10秒</button>
+            <button type="button" class="seg-btn" data-val="custom">カスタム</button>
+          </div>
+          <div id="refVideoCustomRangeBox" class="refv-custom-range-grid" style="display:none;">
+            <div>
+              <div class="field-label" style="margin-bottom:3px;"><span>開始秒</span></div>
+              <div class="refv-mini-stepper">
+                <button type="button" class="refv-mini-step-btn" id="refVideoStartMinusBtn">-1s</button>
+                <span class="refv-mini-step-val" id="refVideoStartVal">0s</span>
+                <button type="button" class="refv-mini-step-btn" id="refVideoStartPlusBtn">+1s</button>
+              </div>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom:3px;"><span>終了秒</span></div>
+              <div class="refv-mini-stepper">
+                <button type="button" class="refv-mini-step-btn" id="refVideoEndMinusBtn">-1s</button>
+                <span class="refv-mini-step-val" id="refVideoEndVal">10s</span>
+                <button type="button" class="refv-mini-step-btn" id="refVideoEndPlusBtn">+1s</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generalization Toggle Chips -->
+        <div class="field-group">
+          <div class="field-label"><span>汎用化オプション</span></div>
+          <div class="chip-group">
+            <button type="button" class="chip-btn active" id="refVideoOptGenBtn">✓ 人物・衣装・背景を除去</button>
+            <button type="button" class="chip-btn active" id="refVideoOptCompBtn">✓ 構図・カメラ・光維持</button>
+            <button type="button" class="chip-btn active" id="refVideoOptAudioBtn">✓ 音声演出を抽出／補完</button>
+          </div>
+        </div>
+
+        <!-- Optional Extra Request -->
+        <div class="field-group">
+          <div class="field-label"><span>追加リクエスト（任意）</span></div>
+          <div class="prompt-box-wrap" id="refVideoExtraWrap">
+            <textarea id="refVideoExtraInput" class="text-area" style="height:58px; min-height:56px;" placeholder="例：後半の微笑みを長めに / 完全固定POVにして"></textarea>
+          </div>
+        </div>
+
+        <!-- Run Button & Live Progress -->
+        <button type="button" class="btn btn-purple btn-block" id="refVideoAnalyzeBtn">🎬 動画を分析してプロンプト生成</button>
+        <div id="refVideoStatusBar" class="refv-status-bar" style="display:none;">
+          <span id="refVideoStatusText">準備中...</span>
+          <button type="button" class="btn btn-xs btn-warn" id="refVideoCancelBtn">中止</button>
+        </div>
+
+        <!-- Result Card -->
+        <div id="refVideoResultCard" class="refv-result-card" style="display:none;">
+          <div class="refv-result-badges" id="refVideoResultBadges"></div>
+          <div class="refv-summary-lines" id="refVideoResultSummaries"></div>
+
+          <div class="field-group">
+            <div class="field-label"><span>シーンタイトル（編集可）</span></div>
+            <input type="text" id="refVideoResultTitle" class="text-input" placeholder="シーン名">
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>英語プロンプト（編集可）</span></div>
+            <div class="prompt-box-wrap" id="refVideoResultEnWrap">
+              <textarea id="refVideoResultEn" class="text-area" style="height:108px; min-height:56px;"></textarea>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>日本語訳（編集可）</span></div>
+            <div class="prompt-box-wrap" id="refVideoResultJaWrap">
+              <textarea id="refVideoResultJa" class="text-area" style="height:82px; min-height:56px;"></textarea>
+            </div>
+          </div>
+
+          <!-- Extracted Motion Parts (Collapsible) -->
+          <div style="margin-bottom:8px; padding-top:6px; border-top:1px solid var(--border);">
+            <button type="button" class="accordion-trigger" id="refVideoPartsAccBtn" aria-expanded="false">
+              <span id="refVideoPartsAccLabel">🧩 抽出された動作パーツ（0件）</span>
+              <span class="accordion-chevron" id="refVideoPartsAccChevron">開く ▼</span>
+            </button>
+            <div class="accordion-body" id="refVideoPartsAccBody">
+              <div id="refVideoPartsList"></div>
+            </div>
+          </div>
+
+          <!-- Vault Save Group Selection -->
+          <div class="field-group">
+            <div class="field-label"><span>Vault保存先グループ</span></div>
+            <div class="seg-group seg-4" id="refVideoVaultGroupPills">
+              <button type="button" class="seg-btn active" data-val="">指定なし</button>
+              <button type="button" class="seg-btn" data-val="subtle">自然・安定</button>
+              <button type="button" class="seg-btn" data-val="expressive">演技・角度</button>
+              <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
+            </div>
+          </div>
+
+          <!-- Main Actions -->
+          <div class="btn-grid-2" style="margin-bottom:5px;">
+            <button type="button" class="btn btn-primary" id="refVideoApplyStudioBtn">Studio へ適用</button>
+            <button type="button" class="btn btn-success" id="refVideoSaveVaultBtn">Vault に保存</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm btn-block" id="refVideoRerunBtn">🔄 設定を変えて再解析</button>
+        </div>
       </div>
     </section>
 
@@ -2549,6 +2938,39 @@ body {
   const VISION_PAYLOAD_BUDGET_BYTES = 3.5 * 1024 * 1024;
   const FILMSTRIP_THUMB_MAX_EDGE = 320;
   const FILMSTRIP_STEP_SEC = 0.5;
+  const DIRECT_VIDEO_MAX_BYTES = 4 * 1024 * 1024;
+  const PAYLOAD_SAFE_MAX_BYTES = Math.floor(5.6 * 1024 * 1024);
+  const REF_VIDEO_API_TIMEOUT_MS = 90000;
+  const REF_VIDEO_ANALYZE_SYSTEM_PROMPT = [
+    'You are an expert Image-to-Video (I2V) motion analyst and prompt architect for Wan 3.0 and Kling 3.0.',
+    'Analyze the provided reference video (or sequential timestamped keyframes) and generate a reusable, high-craft generic motion prompt in English, a natural Japanese summary, and modular motion parts.',
+    'Output STRICTLY a single valid JSON object with NO markdown fences and NO extra commentary:',
+    '{',
+    '  "title": "15〜28文字の簡潔な日本語シーン名",',
+    '  "recommendedDuration": 8,',
+    '  "recommendedAudioStyle": "voice_ambient",',
+    '  "cameraSummary": "日本語のカメラワーク要約",',
+    '  "audioSummary": "日本語の音声演出要約",',
+    '  "englishPrompt": "High-craft English I2V prompt with timecodes...",',
+    '  "japaneseSummary": "englishPromptに対応する自然な日本語訳（秒数タイムライン対応）",',
+    '  "motionParts": [',
+    '    {"category":"subtle|expressive|cinematic","slot":"camera|action|audio","label":"18文字以内の日本語名","en":"reusable English phrase","ja":"簡潔な日本語説明"}',
+    '  ]',
+    '}',
+    'CRITICAL RULES:',
+    '1. recommendedDuration MUST be one of 5, 8, or 10 (respect the requested target duration).',
+    '2. recommendedAudioStyle MUST be one of "voice_ambient", "ambient_only", or "auto_bgm".',
+    '3. englishPrompt MUST use clear timecoded phases matching the target duration (e.g., [0-2s] ..., [2-5s] ..., [5-8s] ...) describing beat progression: anticipation/hold -> expression or posture shift -> main action/follow-through.',
+    '4. When generalization is ON: REMOVE all specific subject identity traits from the source video (face features, hair color/length/style, specific outfit/clothing, specific background/location names) and refer strictly to "The subject", focusing purely on motion, expression, gaze, hand/body gestures, and pacing.',
+    '5. When composition/lighting preservation is ON: retain camera framing/distance (close-up, medium shot, POV, etc.), camera movement, and general lighting direction (e.g., soft window side lighting) in reusable generic terms.',
+    '6. ANTI-NOISE & AUDIO RULES:',
+    '   - AVOID repeating "camera lens" or "Static camera"; for fixed shots use natural phrasing like "Locked-off POV shot" and "toward the viewer".',
+    '   - When audio extraction/completion is ON (non-BGM): describe only natural human/environmental sounds along the timeline (breathing, soft giggle, subtle clothing rustle, quiet lip/footstep sounds, calm ambiance), AVOID "wind" or "breeze", and ALWAYS include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
+    '   - Only allow BGM if recommendedAudioStyle is explicitly "auto_bgm".',
+    '   - If audio extraction is OFF: omit all audio/sound descriptions from englishPrompt.',
+    '7. englishPrompt MUST end with "continuous single shot, no scene cuts".',
+    '8. motionParts MUST contain 1 to 6 reusable parts (stripped of timecodes) with category strictly in ["subtle","expressive","cinematic"] and slot in ["camera","action","audio"].'
+  ].join('\n');
 
   const LS_KEYS = {
     settings: 'mf_settings_v1',
@@ -2797,6 +3219,9 @@ body {
       videoModal: new Set(),
       filmstripThumbs: new Set(),
       filmstripVideo: new Set(),
+      refVideoThumb: new Set(),
+      refVideoPreview: new Set(),
+      refVideoTemp: new Set(),
       temp: new Set()
     },
     create(poolName, blob) {
@@ -3590,10 +4015,37 @@ body {
       extractVideoEl: null,
       previewSeq: 0
     },
+    refVideo: {
+      blob: null,
+      name: '',
+      mimeType: 'video/mp4',
+      sizeBytes: 0,
+      durationSec: 0,
+      width: 0,
+      height: 0,
+      previewPlaying: false,
+      provider: 'gemini',
+      forceKeyframe: false,
+      targetDuration: 'studio',
+      rangeMode: 'all',
+      customStartSec: 0,
+      customEndSec: 10,
+      generalize: true,
+      keepComposition: true,
+      extractAudio: true,
+      extraRequest: '',
+      analyzing: false,
+      abortController: null,
+      elapsedTimerId: null,
+      extractCancelled: false,
+      vaultGroup: '',
+      result: null
+    },
     studioAccordions: {
       input: true,
       params: false,
       aiSuggest: false,
+      refVideo: false,
       prompt: true,
       timeline: false
     },
@@ -5658,7 +6110,7 @@ body {
 
 
   function loadStudioAccordions() {
-    const defaults = { input: true, params: false, aiSuggest: false, prompt: true, timeline: false };
+    const defaults = { input: true, params: false, aiSuggest: false, refVideo: false, prompt: true, timeline: false };
     const saved = safeGetLS(LS_KEYS.studioAccordions, null);
     if (saved && typeof saved === 'object') {
       Object.keys(defaults).forEach((k) => {
@@ -5690,6 +6142,9 @@ body {
       state.studioAccordions[key] = !state.studioAccordions[key];
       applyStudioAccordionState(key, btnId, bodyId, chevId);
       saveStudioAccordions();
+      if (key === 'refVideo' && !state.studioAccordions[key]) {
+        stopRefVideoInlinePreview();
+      }
     });
   }
 
@@ -5737,6 +6192,24 @@ body {
       const vLabel = (state.studio.aiVisionProvider === 'gemini') ? 'Gemini Vision' : 'Qwen-VL';
       const cnt = Array.isArray(state.studio.aiSuggestions) ? state.studio.aiSuggestions.length : 0;
       suggestSum.textContent = vLabel + ' / ' + (cnt > 0 ? (cnt + '案生成済') : '未生成');
+    }
+
+    // 3.5. Reference Video Analyzer summary
+    const refvSum = document.getElementById('refVideoAccSummary');
+    if (refvSum) {
+      const rv = state.refVideo;
+      if (rv && rv.blob) {
+        const modeInfo = getRefVideoEffectiveMode();
+        const durTxt = rv.durationSec > 0 ? (rv.durationSec.toFixed(1) + '秒') : '読込済';
+        const modeTxt = modeInfo.mode === 'direct' ? '直接解析' : 'キーフレーム解析';
+        refvSum.textContent = '読込済：' + durTxt + '・' + modeTxt;
+      } else {
+        refvSum.textContent = '未選択';
+      }
+    }
+    const durStudioBtn = document.getElementById('refVideoDurStudioBtn');
+    if (durStudioBtn) {
+      durStudioBtn.textContent = 'Studio連動(' + (Number(state.studio.duration) || 5) + 's)';
     }
 
     // 4. Motion Prompt summary
@@ -6882,7 +7355,7 @@ body {
           '</div>' +
         '</div>';
 
-      // Row 1: 再生 / MP4保存 / 最終フレーム→次カット
+      // Row 1: 再生 / 分析 / MP4保存 (360px-safe 3-col)
       const row1 = document.createElement('div');
       row1.className = 'btn-grid-3';
 
@@ -6893,25 +7366,24 @@ body {
       playBtn.addEventListener('click', () => openVideoModal(clip));
       row1.appendChild(playBtn);
 
+      const analyzeBtn = document.createElement('button');
+      analyzeBtn.type = 'button';
+      analyzeBtn.className = 'btn btn-cyan btn-sm';
+      analyzeBtn.textContent = '分析';
+      analyzeBtn.addEventListener('click', () => loadGalleryClipIntoRefAnalyzer(clip));
+      row1.appendChild(analyzeBtn);
+
       const dlBtn = document.createElement('button');
       dlBtn.type = 'button';
       dlBtn.className = 'btn btn-sm';
       dlBtn.textContent = 'MP4保存';
       dlBtn.addEventListener('click', () => triggerClipDownload(clip));
       row1.appendChild(dlBtn);
-
-      const nextBtn = document.createElement('button');
-      nextBtn.type = 'button';
-      nextBtn.className = 'btn btn-sm';
-      nextBtn.textContent = '最終→次カット';
-      nextBtn.addEventListener('click', () => sendLastFrameToStudioByClipId(clip.id));
-      row1.appendChild(nextBtn);
       card.appendChild(row1);
 
-      // Row 2: 🎞 コマ割り(0.5s) / [720P本番化] / 設定をStudioへ戻す / 削除
-      const canPromote720 = (providerKey === 'alibaba' && clip.resolution === '480P');
+      // Row 2: 🎞 コマ割り / 最終→次カット / Studio戻す
       const row2 = document.createElement('div');
-      row2.className = canPromote720 ? 'btn-grid-4' : 'btn-grid-3';
+      row2.className = 'btn-grid-3';
       row2.style.marginTop = '5px';
 
       const stripBtn = document.createElement('button');
@@ -6921,30 +7393,44 @@ body {
       stripBtn.addEventListener('click', () => openFilmstripModal(clip));
       row2.appendChild(stripBtn);
 
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn btn-sm';
+      nextBtn.textContent = '最終→次カット';
+      nextBtn.addEventListener('click', () => sendLastFrameToStudioByClipId(clip.id));
+      row2.appendChild(nextBtn);
+
+      const restoreBtn = document.createElement('button');
+      restoreBtn.type = 'button';
+      restoreBtn.className = 'btn btn-sm';
+      restoreBtn.textContent = 'Studioへ戻す';
+      restoreBtn.addEventListener('click', () => restoreClipToStudio(clip));
+      row2.appendChild(restoreBtn);
+      card.appendChild(row2);
+
+      // Row 3: [720P本番化] + 削除
+      const canPromote720 = (providerKey === 'alibaba' && clip.resolution === '480P');
+      const row3 = document.createElement('div');
+      row3.className = canPromote720 ? 'btn-grid-2' : 'btn-row';
+      row3.style.marginTop = '5px';
+
       if (canPromote720) {
         const upBtn = document.createElement('button');
         upBtn.type = 'button';
         upBtn.className = 'btn btn-success btn-sm';
         upBtn.textContent = '720P本番化';
         upBtn.addEventListener('click', () => restoreClipToStudio(clip, '720P'));
-        row2.appendChild(upBtn);
+        row3.appendChild(upBtn);
       }
-
-      const restoreBtn = document.createElement('button');
-      restoreBtn.type = 'button';
-      restoreBtn.className = 'btn btn-sm';
-      restoreBtn.textContent = '設定をStudioへ戻す';
-      restoreBtn.addEventListener('click', () => restoreClipToStudio(clip));
-      row2.appendChild(restoreBtn);
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'btn btn-danger btn-sm';
+      delBtn.className = 'btn btn-danger btn-sm' + (canPromote720 ? '' : ' btn-block');
       delBtn.textContent = '削除';
       delBtn.addEventListener('click', () => handleDeleteGalleryClip(clip));
-      row2.appendChild(delBtn);
+      row3.appendChild(delBtn);
 
-      card.appendChild(row2);
+      card.appendChild(row3);
       listEl.appendChild(card);
     });
   }
@@ -8965,6 +9451,9 @@ body {
       btn.classList.toggle('active', btn.dataset.tab === resolved);
     });
 
+    if (resolved !== 'studio') {
+      stopRefVideoInlinePreview();
+    }
     if (resolved === 'gallery') {
       await refreshClipsCache();
       renderGalleryView();
@@ -8982,6 +9471,1098 @@ body {
       UrlPool.revokePool('vaultThumbs');
       renderProjectTagPills();
     }
+  }
+
+  /* ============================================================
+   * Reference Video Motion Analyzer -> Generic Motion Prompt Generator
+   * (Memory-safe: zero Base64 persistence, <=4MB transient direct encode only,
+   *  strict try-finally release of video decoders, canvases & ObjectURLs)
+   * ============================================================ */
+  function getRefVideoTargetDurationSec() {
+    const rv = state.refVideo;
+    if (rv.targetDuration === '5' || rv.targetDuration === '8' || rv.targetDuration === '10') {
+      return Number(rv.targetDuration);
+    }
+    return Number(state.studio.duration) || 5;
+  }
+
+  function getRefVideoRangeBounds() {
+    const rv = state.refVideo;
+    const total = Math.max(0.5, Number(rv.durationSec) || 0);
+    if (total <= 0.5) return { start: 0, end: 0, span: 0 };
+    if (rv.rangeMode === 'first10') {
+      const end = Math.min(total, 10);
+      return { start: 0, end: end, span: Math.max(0.5, end) };
+    }
+    if (rv.rangeMode === 'last10') {
+      const start = Math.max(0, total - 10);
+      return { start: start, end: total, span: Math.max(0.5, total - start) };
+    }
+    if (rv.rangeMode === 'custom') {
+      const s = Math.max(0, Math.min(Math.max(0, total - 1), Number(rv.customStartSec) || 0));
+      const e = Math.max(s + 1, Math.min(total, Number(rv.customEndSec) || total));
+      return { start: s, end: e, span: Math.max(0.5, e - s) };
+    }
+    return { start: 0, end: total, span: total };
+  }
+
+  function computeKeyframeCountForSpan(spanSec) {
+    if (spanSec <= 6) return 8;
+    if (spanSec <= 12) return 10;
+    return 12;
+  }
+
+  function getRefVideoEffectiveMode() {
+    const rv = state.refVideo;
+    const range = getRefVideoRangeBounds();
+    const kfCount = computeKeyframeCountForSpan(range.span || rv.durationSec || 8);
+    if (rv.provider === 'gemini' && rv.sizeBytes > 0 && rv.sizeBytes <= DIRECT_VIDEO_MAX_BYTES && !rv.forceKeyframe) {
+      return { mode: 'direct', kfCount: kfCount };
+    }
+    return { mode: 'keyframe', kfCount: kfCount };
+  }
+
+  function stopRefVideoInlinePreview() {
+    const player = document.getElementById('refVideoPreviewPlayer');
+    const wrap = document.getElementById('refVideoInlineWrap');
+    const toggleBtn = document.getElementById('refVideoTogglePlayBtn');
+    releaseDetachedVideo(player);
+    UrlPool.revokePool('refVideoPreview');
+    state.refVideo.previewPlaying = false;
+    if (wrap) wrap.style.display = 'none';
+    if (toggleBtn) toggleBtn.textContent = '▶ 再生';
+  }
+
+  function toggleRefVideoInlinePreview() {
+    const rv = state.refVideo;
+    if (!rv.blob) return;
+    if (rv.previewPlaying) {
+      stopRefVideoInlinePreview();
+      return;
+    }
+    const player = document.getElementById('refVideoPreviewPlayer');
+    const wrap = document.getElementById('refVideoInlineWrap');
+    const toggleBtn = document.getElementById('refVideoTogglePlayBtn');
+    if (!player || !wrap) return;
+    UrlPool.revokePool('refVideoPreview');
+    const url = UrlPool.create('refVideoPreview', rv.blob);
+    player.src = url;
+    player.load();
+    wrap.style.display = 'block';
+    rv.previewPlaying = true;
+    if (toggleBtn) toggleBtn.textContent = '■ 停止';
+    player.play().catch(() => {});
+  }
+
+  function clearRefVideoState() {
+    if (state.refVideo.analyzing) {
+      cancelRefVideoAnalysis();
+    }
+    stopRefVideoInlinePreview();
+    UrlPool.revokePool('refVideoThumb');
+    UrlPool.revokePool('refVideoTemp');
+    state.refVideo.blob = null;
+    state.refVideo.name = '';
+    state.refVideo.mimeType = 'video/mp4';
+    state.refVideo.sizeBytes = 0;
+    state.refVideo.durationSec = 0;
+    state.refVideo.width = 0;
+    state.refVideo.height = 0;
+    state.refVideo.forceKeyframe = false;
+    state.refVideo.rangeMode = 'all';
+    state.refVideo.customStartSec = 0;
+    state.refVideo.customEndSec = 10;
+    state.refVideo.result = null;
+    const thumbImg = document.getElementById('refVideoThumbImg');
+    if (thumbImg) thumbImg.removeAttribute('src');
+    renderRefVideoUI();
+  }
+
+  async function extractRefVideoMetaAndThumb(videoBlob) {
+    const videoEl = document.createElement('video');
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.preload = 'auto';
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('muted', '');
+    const tempUrl = UrlPool.create('refVideoTemp', videoBlob);
+    const canvas = document.createElement('canvas');
+    try {
+      videoEl.src = tempUrl;
+      videoEl.load();
+      await waitVideoMetadata(videoEl);
+      const durationSec = (isFinite(videoEl.duration) && videoEl.duration > 0) ? Number(videoEl.duration.toFixed(2)) : 0;
+      const width = videoEl.videoWidth || 0;
+      const height = videoEl.videoHeight || 0;
+
+      const seekTarget = durationSec > 0 ? Math.min(0.15, Math.max(0, durationSec * 0.05)) : 0;
+      try {
+        await seekVideoElement(videoEl, seekTarget);
+      } catch (e) {}
+
+      let thumbBlob = null;
+      if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+        const scale = Math.min(1, 320 / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+        canvas.width = Math.max(1, Math.round(videoEl.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(videoEl.videoHeight * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+        thumbBlob = await canvasToJpegBlob(canvas, 0.78);
+      }
+      return { durationSec, width, height, thumbBlob };
+    } finally {
+      releaseCanvas(canvas);
+      releaseDetachedVideo(videoEl);
+      UrlPool.revoke(tempUrl);
+    }
+  }
+
+  async function loadRefVideoBlob(videoBlob, displayName) {
+    if (!videoBlob) return false;
+    stopRefVideoInlinePreview();
+    UrlPool.revokePool('refVideoThumb');
+
+    try {
+      const meta = await extractRefVideoMetaAndThumb(videoBlob);
+      const rv = state.refVideo;
+      rv.blob = videoBlob;
+      rv.name = String(displayName || videoBlob.name || 'reference_video.mp4');
+      rv.mimeType = (videoBlob.type && videoBlob.type.startsWith('video/')) ? videoBlob.type : 'video/mp4';
+      rv.sizeBytes = Number(videoBlob.size) || 0;
+      rv.durationSec = meta.durationSec || 0;
+      rv.width = meta.width || 0;
+      rv.height = meta.height || 0;
+      rv.forceKeyframe = false;
+      rv.result = null;
+
+      if (rv.durationSec > 15) {
+        rv.rangeMode = 'first10';
+        rv.customStartSec = 0;
+        rv.customEndSec = 10;
+      } else {
+        rv.rangeMode = 'all';
+        rv.customStartSec = 0;
+        rv.customEndSec = Math.max(1, Math.round(rv.durationSec || 10));
+      }
+
+      const thumbImg = document.getElementById('refVideoThumbImg');
+      if (thumbImg) {
+        if (meta.thumbBlob) {
+          thumbImg.src = UrlPool.create('refVideoThumb', meta.thumbBlob);
+        } else {
+          thumbImg.removeAttribute('src');
+        }
+      }
+
+      renderRefVideoUI();
+      showToast('参考動画を読み込みました（' + (rv.durationSec ? rv.durationSec.toFixed(1) + '秒 / ' : '') + formatBytesMB(rv.sizeBytes) + '）', 'ok');
+      return true;
+    } catch (e) {
+      showToast('動画メタデータの読み込みに失敗しました: ' + (e.message || ''), 'err');
+      return false;
+    }
+  }
+
+  async function loadGalleryClipIntoRefAnalyzer(clip) {
+    if (!clip || !clip.videoBlob) {
+      showToast('クリップの動画データが見つかりません', 'warn');
+      return;
+    }
+    const label = '#' + (clip.projectTag || 'default') + ' (' + formatTimestamp(clip.createdAt) + ')';
+    const ok = await loadRefVideoBlob(clip.videoBlob, label);
+    if (!ok) return;
+    await switchTab('studio');
+    state.studioAccordions.refVideo = true;
+    applyStudioAccordionState('refVideo', 'refVideoAccBtn', 'refVideoAccBody', 'refVideoAccChevron');
+    saveStudioAccordions();
+    const card = document.getElementById('refVideoCard');
+    if (card && card.scrollIntoView) {
+      card.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }
+
+  function renderRefVideoUI() {
+    const rv = state.refVideo;
+    const hasVideo = Boolean(rv.blob);
+    const previewCard = document.getElementById('refVideoPreviewCard');
+    const forceKfRow = document.getElementById('refVideoForceKfRow');
+    const forceKfBtn = document.getElementById('refVideoForceKfBtn');
+    const rangeGroup = document.getElementById('refVideoRangeGroup');
+    const customBox = document.getElementById('refVideoCustomRangeBox');
+    const modeInfo = getRefVideoEffectiveMode();
+
+    setActiveSeg('refVideoProviderPills', rv.provider);
+    setActiveSeg('refVideoDurPills', rv.targetDuration);
+    setActiveSeg('refVideoRangePills', rv.rangeMode);
+    setActiveSeg('refVideoVaultGroupPills', rv.vaultGroup || '');
+
+    const optGenBtn = document.getElementById('refVideoOptGenBtn');
+    const optCompBtn = document.getElementById('refVideoOptCompBtn');
+    const optAudioBtn = document.getElementById('refVideoOptAudioBtn');
+    if (optGenBtn) {
+      optGenBtn.classList.toggle('active', rv.generalize);
+      optGenBtn.textContent = (rv.generalize ? '✓ ' : '') + '人物・衣装・背景を除去';
+    }
+    if (optCompBtn) {
+      optCompBtn.classList.toggle('active', rv.keepComposition);
+      optCompBtn.textContent = (rv.keepComposition ? '✓ ' : '') + '構図・カメラ・光維持';
+    }
+    if (optAudioBtn) {
+      optAudioBtn.classList.toggle('active', rv.extractAudio);
+      optAudioBtn.textContent = (rv.extractAudio ? '✓ ' : '') + '音声演出を抽出／補完';
+    }
+
+    if (previewCard) previewCard.style.display = hasVideo ? 'flex' : 'none';
+    if (hasVideo) {
+      const fnEl = document.getElementById('refVideoFileName');
+      const spEl = document.getElementById('refVideoSpecs');
+      const badgeEl = document.getElementById('refVideoModeBadge');
+      const mbStr = (rv.sizeBytes / (1024 * 1024)).toFixed(1) + 'MB';
+      const dimStr = (rv.width && rv.height) ? (rv.width + '×' + rv.height) : '解像度不明';
+      const durStr = rv.durationSec > 0 ? (rv.durationSec.toFixed(1) + '秒') : '時間不明';
+      if (fnEl) fnEl.textContent = rv.name;
+      if (spEl) spEl.textContent = durStr + ' / ' + dimStr + ' / ' + mbStr;
+      if (badgeEl) {
+        if (modeInfo.mode === 'direct') {
+          badgeEl.className = 'refv-mode-badge refv-mode-direct';
+          badgeEl.textContent = mbStr + ' → 直接解析（音声込み）';
+        } else {
+          badgeEl.className = 'refv-mode-badge refv-mode-keyframe';
+          const reason = rv.provider === 'qwen'
+            ? 'Qwen-VL'
+            : (rv.forceKeyframe ? '手動切替' : mbStr);
+          badgeEl.textContent = reason + ' → 自動キーフレーム解析（最大' + modeInfo.kfCount + '枚）';
+        }
+      }
+    }
+
+    const canManualKf = hasVideo && rv.provider === 'gemini' && rv.sizeBytes <= DIRECT_VIDEO_MAX_BYTES;
+    if (forceKfRow) forceKfRow.style.display = canManualKf ? 'block' : 'none';
+    if (forceKfBtn) {
+      forceKfBtn.classList.toggle('active', rv.forceKeyframe);
+      forceKfBtn.textContent = 'キーフレーム解析に切替（通信節約）: ' + (rv.forceKeyframe ? 'ON' : 'OFF');
+    }
+
+    const showRange = hasVideo && (modeInfo.mode === 'keyframe' || rv.durationSec > 15);
+    if (rangeGroup) rangeGroup.style.display = showRange ? 'block' : 'none';
+    if (showRange) {
+      const bounds = getRefVideoRangeBounds();
+      const rangeLbl = document.getElementById('refVideoRangeLabel');
+      if (rangeLbl) {
+        rangeLbl.textContent = bounds.start.toFixed(0) + 's 〜 ' + bounds.end.toFixed(1) + 's（' + modeInfo.kfCount + '枚抽出）';
+      }
+      if (customBox) customBox.style.display = rv.rangeMode === 'custom' ? 'grid' : 'none';
+      const sVal = document.getElementById('refVideoStartVal');
+      const eVal = document.getElementById('refVideoEndVal');
+      if (sVal) sVal.textContent = Math.round(bounds.start) + 's';
+      if (eVal) eVal.textContent = Math.round(bounds.end) + 's';
+    }
+
+    const resultCard = document.getElementById('refVideoResultCard');
+    if (resultCard) resultCard.style.display = rv.result ? 'block' : 'none';
+    if (rv.result) {
+      renderRefVideoResultCard();
+    }
+
+    updateStudioAccordionSummaries();
+  }
+
+  function blobToBase64Transient(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const comma = res.indexOf(',');
+        resolve(comma >= 0 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = () => reject(new Error('動画のエンコードに失敗しました'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function seekVideoWithGuard(videoEl, targetSec, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          cleanup();
+          reject(new Error('seek_timeout'));
+        }
+      }, timeoutMs || 5000);
+      const onSeeked = () => {
+        if (!settled) {
+          settled = true;
+          cleanup();
+          resolve();
+        }
+      };
+      const onErr = () => {
+        if (!settled) {
+          settled = true;
+          cleanup();
+          reject(new Error('seek_error'));
+        }
+      };
+      const cleanup = () => {
+        clearTimeout(timer);
+        videoEl.removeEventListener('seeked', onSeeked);
+        videoEl.removeEventListener('error', onErr);
+      };
+      videoEl.addEventListener('seeked', onSeeked, { once: true });
+      videoEl.addEventListener('error', onErr, { once: true });
+      try {
+        videoEl.currentTime = Math.max(0, targetSec);
+      } catch (e) {
+        if (!settled) {
+          settled = true;
+          cleanup();
+          reject(e);
+        }
+      }
+    });
+  }
+
+  async function extractRefVideoKeyframes(videoBlob, rangeBounds, targetCount, maxEdge, quality, onProgress) {
+    const videoEl = document.createElement('video');
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.preload = 'auto';
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('muted', '');
+    const tempUrl = UrlPool.create('refVideoTemp', videoBlob);
+    const canvas = document.createElement('canvas');
+    const frames = [];
+
+    try {
+      videoEl.src = tempUrl;
+      videoEl.load();
+      await waitVideoMetadata(videoEl);
+
+      const dur = (isFinite(videoEl.duration) && videoEl.duration > 0) ? videoEl.duration : (rangeBounds.end || 5);
+      const start = Math.max(0, Math.min(dur - 0.1, rangeBounds.start || 0));
+      const end = Math.max(start + 0.1, Math.min(dur - 0.05, rangeBounds.end || dur));
+      const count = Math.max(3, Math.min(12, targetCount || 8));
+
+      for (let i = 0; i < count; i++) {
+        if (state.refVideo.extractCancelled) {
+          throw new Error('USER_ABORTED');
+        }
+        const ratio = count === 1 ? 0 : (i / (count - 1));
+        const ts = Number((start + (end - start) * ratio).toFixed(2));
+        if (onProgress) onProgress(i + 1, count, ts);
+
+        try {
+          await seekVideoWithGuard(videoEl, ts, 5000);
+          if (videoEl.readyState < 2) {
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          const vw = videoEl.videoWidth;
+          const vh = videoEl.videoHeight;
+          if (!vw || !vh) continue;
+
+          const scale = Math.min(1, maxEdge / Math.max(vw, vh));
+          const dstW = Math.max(1, Math.round(vw * scale));
+          const dstH = Math.max(1, Math.round(vh * scale));
+          canvas.width = dstW;
+          canvas.height = dstH;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, dstW, dstH);
+          ctx.drawImage(videoEl, 0, 0, dstW, dstH);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, '');
+          frames.push({
+            timestampSec: ts,
+            relSec: Number((ts - start).toFixed(2)),
+            dataUrl: dataUrl,
+            base64: base64
+          });
+        } catch (frameErr) {
+          if (frameErr && frameErr.message === 'USER_ABORTED') throw frameErr;
+          // Skip individual seek failure and continue
+        }
+      }
+      return frames;
+    } finally {
+      releaseCanvas(canvas);
+      releaseDetachedVideo(videoEl);
+      UrlPool.revoke(tempUrl);
+    }
+  }
+
+  function recompressDataUrl(dataUrl, maxEdge, quality) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        try {
+          const w = img.naturalWidth || img.width;
+          const h = img.naturalHeight || img.height;
+          const sc = Math.min(1, maxEdge / Math.max(1, w, h));
+          canvas.width = Math.max(1, Math.round(w * sc));
+          canvas.height = Math.max(1, Math.round(h * sc));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const outUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({
+            dataUrl: outUrl,
+            base64: outUrl.replace(/^data:image\/jpeg;base64,/, '')
+          });
+        } finally {
+          releaseCanvas(canvas);
+        }
+      };
+      img.onerror = () => reject(new Error('frame_recompress_error'));
+      img.src = dataUrl;
+    });
+  }
+
+  function buildRefVideoUserPrompt(mode, timestamps) {
+    const rv = state.refVideo;
+    const targetDur = getRefVideoTargetDurationSec();
+    const extraReq = (document.getElementById('refVideoExtraInput')?.value || '').trim();
+    const lines = [
+      'Target I2V Duration: ' + targetDur + ' seconds (recommendedDuration should be ' + targetDur + ').',
+      'Analysis Mode: ' + (mode === 'direct'
+        ? 'Direct full video analysis (you can inspect motion pacing, transitions, and real audio).'
+        : 'Sequential keyframe analysis (' + timestamps.length + ' frames at timestamps: ' + timestamps.map((t) => t.toFixed(1) + 's').join(', ') + ').'),
+      'Generalize subject/outfit/background (remove specific identity/clothes/location, use "The subject"): ' + (rv.generalize ? 'ON' : 'OFF'),
+      'Preserve composition, camera distance/movement, and lighting direction in generic terms: ' + (rv.keepComposition ? 'ON' : 'OFF'),
+      'Audio extraction/completion: ' + (rv.extractAudio
+        ? (mode === 'direct'
+          ? 'ON (listen to actual video audio for breathing, voice/giggle, clothing rustle, natural ambiance; exclude BGM/motor/wind noise unless BGM is clearly essential).'
+          : 'ON (infer natural action/ambient sounds from visuals; exclude BGM/motor/wind noise).')
+        : 'OFF (omit all sound/audio descriptions from englishPrompt).')
+    ];
+    if (extraReq) {
+      lines.push('Additional User Request: ' + extraReq);
+    }
+    lines.push('Return strictly a single valid JSON object matching the required schema.');
+    return lines.join('\n');
+  }
+
+  function safeParseRefVideoJson(rawText, fallbackDur) {
+    let cleaned = String(rawText || '');
+    cleaned = cleaned.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    cleaned = cleaned.replace(/```(?:json)?\s*/gi, '').replace(/```/g, '').trim();
+
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    const candidate = (firstBrace !== -1 && lastBrace > firstBrace)
+      ? cleaned.slice(firstBrace, lastBrace + 1)
+      : cleaned;
+
+    let obj = null;
+    try {
+      obj = JSON.parse(sanitizeJsonText(candidate));
+    } catch (e1) {
+      try {
+        obj = JSON.parse(candidate);
+      } catch (e2) {}
+    }
+    if (!obj || typeof obj !== 'object') {
+      throw new Error('AIから有効なJSONレスポンスを取得できませんでした');
+    }
+
+    let en = cleanTranslatedPrompt(obj.englishPrompt || obj.promptEn || obj.prompt || '');
+    if (!en) {
+      throw new Error('英語プロンプトが空でした');
+    }
+
+    const rawDur = Number(obj.recommendedDuration);
+    const recommendedDuration = [5, 8, 10].includes(rawDur) ? rawDur : ([5, 8, 10].includes(fallbackDur) ? fallbackDur : 8);
+
+    const rawAudio = String(obj.recommendedAudioStyle || '').trim();
+    const recommendedAudioStyle = ['voice_ambient', 'ambient_only', 'auto_bgm'].includes(rawAudio)
+      ? rawAudio
+      : 'voice_ambient';
+
+    if (state.refVideo.extractAudio && recommendedAudioStyle !== 'auto_bgm') {
+      en = ensureNoNoiseBgmBan(en);
+    }
+
+    const rawParts = Array.isArray(obj.motionParts) ? obj.motionParts : [];
+    const motionParts = rawParts
+      .filter((p) => p && (p.en || p.textEn))
+      .slice(0, 6)
+      .map((p) => {
+        const textEn = String(p.en || p.textEn || '').trim();
+        const label = String(p.label || p.labelJa || '').trim().slice(0, 22) || '動作パーツ';
+        const ja = String(p.ja || '').trim();
+        const catRaw = String(p.category || '').toLowerCase();
+        const category = ['subtle', 'expressive', 'cinematic'].includes(catRaw) ? catRaw : 'expressive';
+        const slotRaw = String(p.slot || '').toLowerCase();
+        const slot = ['camera', 'action', 'audio'].includes(slotRaw)
+          ? slotRaw
+          : inferMotionPartSlot({ textEn, labelJa: label });
+        return { category, slot, label, en: textEn, ja };
+      });
+
+    return {
+      title: String(obj.title || '参考動画モーション').trim().slice(0, 40),
+      recommendedDuration,
+      recommendedAudioStyle,
+      cameraSummary: String(obj.cameraSummary || '指定なし').trim(),
+      audioSummary: String(obj.audioSummary || (state.refVideo.extractAudio ? '自然な環境音・動作音' : '音声なし')).trim(),
+      englishPrompt: en,
+      japaneseSummary: cleanJaTranslation(obj.japaneseSummary || obj.translationJa || ''),
+      motionParts
+    };
+  }
+
+  function buildGeminiRefPayload(modelName, mode, dataObj, userPrompt) {
+    const parts = [];
+    if (mode === 'direct') {
+      parts.push({
+        inlineData: {
+          mimeType: dataObj.mimeType || 'video/mp4',
+          data: dataObj.base64
+        }
+      });
+    } else {
+      dataObj.frames.forEach((fr) => {
+        parts.push({
+          inlineData: {
+            mimeType: 'image/jpeg',
+            data: fr.base64
+          }
+        });
+      });
+    }
+    parts.push({ text: REF_VIDEO_ANALYZE_SYSTEM_PROMPT + '\n\n' + userPrompt });
+    // Strictly NO temperature in generationConfig
+    return JSON.stringify({
+      model: modelName,
+      contents: [{ role: 'user', parts: parts }],
+      generationConfig: {
+        responseMimeType: 'application/json'
+      }
+    });
+  }
+
+  function buildQwenRefPayload(modelName, frames, userPrompt) {
+    const content = frames.map((fr) => ({
+      type: 'image_url',
+      image_url: { url: fr.dataUrl }
+    }));
+    content.push({ type: 'text', text: userPrompt });
+    return JSON.stringify({
+      model: modelName,
+      messages: [
+        { role: 'system', content: REF_VIDEO_ANALYZE_SYSTEM_PROMPT },
+        { role: 'user', content: content }
+      ],
+      response_format: { type: 'json_object' },
+      enable_thinking: false,
+      temperature: 0.4
+    });
+  }
+
+  function cancelRefVideoAnalysis() {
+    state.refVideo.extractCancelled = true;
+    if (state.refVideo.abortController) {
+      try { state.refVideo.abortController.abort(); } catch (e) {}
+    }
+  }
+
+  async function ensureRefVideoProviderReady(providerKey) {
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    if (!workerUrl || !state.settings.relayToken.trim()) {
+      const go = await openConfirmModal({
+        title: 'Relay設定が未入力です',
+        message: '参考動画分析を実行するには、Settingsタブで Worker URL と X-Relay-Token を設定してください。',
+        buttons: [
+          { label: 'Settingsを開く', value: true, cls: 'btn-primary' },
+          { label: '閉じる', value: false, cls: 'btn-ghost' }
+        ]
+      });
+      if (go) switchTab('settings');
+      return false;
+    }
+    if (providerKey === 'gemini' && !state.settings.geminiApiKey.trim()) {
+      const go = await openConfirmModal({
+        title: 'Gemini API Key が未設定です',
+        message: 'Gemini（推奨・音声可）を使用するには、Settingsタブの「4. Gemini設定」に API Key を入力してください。',
+        buttons: [
+          { label: 'Settingsで設定する', value: true, cls: 'btn-primary' },
+          { label: '閉じる', value: false, cls: 'btn-ghost' }
+        ]
+      });
+      if (go) {
+        switchTab('settings');
+        openGeminiSettingsAccordion();
+      }
+      return false;
+    }
+    if (providerKey === 'qwen' && !state.settings.dashscopeApiKey.trim()) {
+      const go = await openConfirmModal({
+        title: 'DashScope API Key が未設定です',
+        message: 'Qwen-VL（キーフレーム専用）を使用するには、Settingsタブの「2. Alibaba Cloud設定」に DashScope API Key を入力してください。',
+        buttons: [
+          { label: 'Settingsで設定する', value: true, cls: 'btn-primary' },
+          { label: '閉じる', value: false, cls: 'btn-ghost' }
+        ]
+      });
+      if (go) switchTab('settings');
+      return false;
+    }
+    return true;
+  }
+
+  async function showRefVideoErrorModal(errInfo) {
+    const sizeTxt = errInfo.payloadBytes >= 1024 * 1024
+      ? ((errInfo.payloadBytes / (1024 * 1024)).toFixed(2) + ' MB')
+      : (Math.round((errInfo.payloadBytes || 0) / 1024) + ' KB');
+
+    const htmlBody =
+      '<div class="job-error-box" style="margin-bottom:8px;">' + escapeHtml(errInfo.message || '不明なエラー') + '</div>' +
+      '<table class="confirm-table">' +
+        '<tr><th>解析モード</th><td>' + escapeHtml(errInfo.modeLabel || '-') + '</td></tr>' +
+        '<tr><th>使用モデル</th><td>' + escapeHtml(errInfo.modelName || '-') + '</td></tr>' +
+        '<tr><th>送信サイズ</th><td>' + escapeHtml(sizeTxt) + '</td></tr>' +
+        '<tr><th>実測経過</th><td>' + escapeHtml(String(errInfo.elapsedMs || 0) + ' ms') + '</td></tr>' +
+      '</table>';
+
+    const buttons = [];
+    const canRetryQwen = errInfo.provider === 'gemini' && Boolean(state.settings.dashscopeApiKey && state.settings.dashscopeApiKey.trim());
+    if (canRetryQwen) {
+      buttons.push({ label: 'Qwen-VL（キーフレーム解析）で再試行', value: 'retry_qwen', cls: 'btn-primary' });
+    }
+    buttons.push({ label: '閉じる', value: 'close', cls: 'btn-ghost' });
+
+    const choice = await openConfirmModal({
+      title: '参考動画の分析に失敗しました',
+      html: htmlBody,
+      buttons: buttons
+    });
+    if (choice === 'retry_qwen') {
+      state.refVideo.provider = 'qwen';
+      renderRefVideoUI();
+      await runRefVideoAnalysis();
+    }
+  }
+
+  async function runRefVideoAnalysis() {
+    const rv = state.refVideo;
+    if (!rv.blob) {
+      showToast('先に参考動画を選択してください', 'warn');
+      return;
+    }
+    if (rv.analyzing) return;
+    if (!(await ensureRefVideoProviderReady(rv.provider))) return;
+
+    stopRefVideoInlinePreview();
+    rv.analyzing = true;
+    rv.extractCancelled = false;
+
+    const runBtn = document.getElementById('refVideoAnalyzeBtn');
+    const rerunBtn = document.getElementById('refVideoRerunBtn');
+    const statusBar = document.getElementById('refVideoStatusBar');
+    const statusText = document.getElementById('refVideoStatusText');
+    if (runBtn) runBtn.disabled = true;
+    if (rerunBtn) rerunBtn.disabled = true;
+    if (statusBar) statusBar.style.display = 'flex';
+
+    const startTime = Date.now();
+    let currentStatusPrefix = '準備中...';
+    const updateStatus = (prefix) => {
+      currentStatusPrefix = prefix;
+      if (statusText) {
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        statusText.textContent = prefix + (sec > 0 ? (' (' + sec + 's)') : '');
+      }
+    };
+    rv.elapsedTimerId = setInterval(() => updateStatus(currentStatusPrefix), 1000);
+
+    const providerKey = rv.provider;
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    const geminiModel = (state.settings.geminiModel || DEFAULT_GEMINI_MODEL).trim();
+    const qwenModel = (state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL).trim() || DEFAULT_QWEN_VL_MODEL;
+    const modelName = providerKey === 'gemini' ? geminiModel : qwenModel;
+    const modeInfo = getRefVideoEffectiveMode();
+    let activeMode = modeInfo.mode;
+    let payloadBytes = 0;
+    let usedFrameCount = 0;
+
+    try {
+      let bodyStr = '';
+
+      // 1. Direct Video Mode (ONLY when Gemini & <= 4.0MB & !forceKeyframe)
+      if (activeMode === 'direct' && rv.sizeBytes <= DIRECT_VIDEO_MAX_BYTES) {
+        updateStatus('動画を準備中...');
+        let b64 = await blobToBase64Transient(rv.blob);
+        const userPrompt = buildRefVideoUserPrompt('direct', []);
+        bodyStr = buildGeminiRefPayload(modelName, 'direct', { mimeType: rv.mimeType, base64: b64 }, userPrompt);
+        b64 = ''; // immediately release Base64 reference
+        payloadBytes = new Blob([bodyStr]).size;
+
+        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES) {
+          bodyStr = '';
+          activeMode = 'keyframe';
+          showToast('送信サイズが5.6MBを超えるため自動キーフレーム解析へ切り替えます', 'warn');
+        }
+      } else {
+        activeMode = 'keyframe';
+      }
+
+      // 2. Keyframe Mode (4.0MB+, manual switch, Qwen-VL, or direct >5.6MB fallback)
+      if (activeMode === 'keyframe') {
+        const range = getRefVideoRangeBounds();
+        const targetCount = computeKeyframeCountForSpan(range.span || rv.durationSec || 8);
+        let frames = await extractRefVideoKeyframes(
+          rv.blob,
+          range,
+          targetCount,
+          640,
+          0.72,
+          (cur, tot) => updateStatus('キーフレーム抽出中 (' + cur + '/' + tot + ')...')
+        );
+        if (frames.length < 3) {
+          throw new Error('キーフレームを十分に抽出できませんでした（取得: ' + frames.length + '枚 / 最低3枚必要）。別の動画または区間でお試しください');
+        }
+
+        const buildKfBody = (frList) => {
+          const tsList = frList.map((f) => f.relSec);
+          const uPrompt = buildRefVideoUserPrompt('keyframe', tsList);
+          return providerKey === 'gemini'
+            ? buildGeminiRefPayload(modelName, 'keyframe', { frames: frList }, uPrompt)
+            : buildQwenRefPayload(modelName, frList, uPrompt);
+        };
+
+        bodyStr = buildKfBody(frames);
+        payloadBytes = new Blob([bodyStr]).size;
+
+        // Auto-compress stage 1: 512px, quality 0.58
+        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES) {
+          updateStatus('ペイロード最適化中 (1/2)...');
+          const nextFrames = [];
+          for (let i = 0; i < frames.length; i++) {
+            const rc = await recompressDataUrl(frames[i].dataUrl, 512, 0.58);
+            nextFrames.push(Object.assign({}, frames[i], rc));
+          }
+          frames = nextFrames;
+          bodyStr = buildKfBody(frames);
+          payloadBytes = new Blob([bodyStr]).size;
+        }
+
+        // Auto-compress stage 2: subsample to max 8 frames, 512px, quality 0.55
+        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES && frames.length > 8) {
+          updateStatus('ペイロード最適化中 (2/2)...');
+          const reduced = [];
+          for (let i = 0; i < 8; i++) {
+            const idx = Math.round((i / 7) * (frames.length - 1));
+            const rc = await recompressDataUrl(frames[idx].dataUrl, 512, 0.55);
+            reduced.push(Object.assign({}, frames[idx], rc));
+          }
+          frames = reduced;
+          bodyStr = buildKfBody(frames);
+          payloadBytes = new Blob([bodyStr]).size;
+        }
+
+        usedFrameCount = frames.length;
+        frames = null; // release frame Base64 arrays before fetch
+      }
+
+      // 3. Send API request with 90s timeout & manual AbortController
+      const controller = new AbortController();
+      rv.abortController = controller;
+      let timedOut = false;
+      const timeoutId = setTimeout(() => {
+        timedOut = true;
+        try { controller.abort(); } catch (e) {}
+      }, REF_VIDEO_API_TIMEOUT_MS);
+
+      updateStatus(activeMode === 'direct' ? '動画を送信・AI解析中...' : 'キーフレームを送信・AI解析中...');
+
+      let res;
+      let resText = '';
+      try {
+        const endpoint = providerKey === 'gemini' ? '/gemini/llm/generate' : '/ali/llm/chat';
+        const headers = {
+          'Content-Type': 'application/json',
+          'X-Relay-Token': state.settings.relayToken.trim(),
+          'Authorization': 'Bearer ' + (providerKey === 'gemini' ? state.settings.geminiApiKey.trim() : state.settings.dashscopeApiKey.trim())
+        };
+        if (providerKey === 'qwen') {
+          headers['X-Ali-Region'] = state.settings.aliRegion || 'cn';
+        }
+        const fetchPromise = fetch(workerUrl + endpoint, {
+          method: 'POST',
+          headers: headers,
+          body: bodyStr,
+          signal: controller.signal
+        });
+        bodyStr = ''; // immediately drop payload string reference for GC
+        res = await fetchPromise;
+        resText = await res.text();
+      } catch (fetchErr) {
+        if (timedOut) {
+          throw new Error('APIリクエストがタイムアウトしました（90秒）');
+        }
+        if (fetchErr && fetchErr.name === 'AbortError') {
+          throw new Error('USER_ABORTED');
+        }
+        throw fetchErr;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+
+      let data = null;
+      try { data = JSON.parse(resText); } catch (e) {}
+
+      if (!res.ok) {
+        const msg = (data && ((data.error && data.error.message) || data.message || data.error)) || resText.slice(0, 240) || ('HTTP ' + res.status);
+        throw new Error((providerKey === 'gemini' ? 'Gemini' : 'Qwen-VL') + ' HTTP ' + res.status + ': ' + msg);
+      }
+
+      let rawContent = '';
+      if (providerKey === 'gemini') {
+        const blockReason = data && data.promptFeedback && data.promptFeedback.blockReason;
+        if (blockReason) {
+          throw new Error('Gemini安全フィルタによりブロックされました（blockReason: ' + blockReason + '）');
+        }
+        const cand = data && data.candidates && data.candidates[0];
+        const finishReason = cand && cand.finishReason;
+        const candParts = cand && cand.content && cand.content.parts;
+        rawContent = Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
+        if (!rawContent.trim()) {
+          throw new Error('Geminiから空応答が返されました（finishReason: ' + (finishReason || 'EMPTY') + '）');
+        }
+      } else {
+        const msgContent = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        rawContent = Array.isArray(msgContent)
+          ? msgContent.map((p) => (typeof p === 'string' ? p : (p.text || ''))).join('\n')
+          : String(msgContent || '');
+        if (!rawContent.trim()) {
+          throw new Error('Qwen-VLから空応答が返されました');
+        }
+      }
+
+      const parsed = safeParseRefVideoJson(rawContent, getRefVideoTargetDurationSec());
+      rv.result = Object.assign({}, parsed, {
+        analysisMode: activeMode,
+        frameCount: usedFrameCount,
+        provider: providerKey,
+        modelName: modelName,
+        payloadBytes: payloadBytes,
+        elapsedMs: Date.now() - startTime
+      });
+
+      renderRefVideoUI();
+      showToast('参考動画の分析が完了しました！', 'ok');
+    } catch (err) {
+      if (err && err.message === 'USER_ABORTED') {
+        showToast('動画分析を中止しました', 'warn');
+      } else {
+        await showRefVideoErrorModal({
+          provider: providerKey,
+          modelName: modelName,
+          modeLabel: activeMode === 'direct' ? '直接解析（音声込）' : ('キーフレーム解析' + (usedFrameCount ? ' (' + usedFrameCount + '枚)' : '')),
+          payloadBytes: payloadBytes,
+          elapsedMs: Date.now() - startTime,
+          message: (err && err.message) ? err.message : String(err)
+        });
+      }
+    } finally {
+      if (rv.elapsedTimerId) {
+        clearInterval(rv.elapsedTimerId);
+        rv.elapsedTimerId = null;
+      }
+      rv.abortController = null;
+      rv.analyzing = false;
+      if (runBtn) runBtn.disabled = false;
+      if (rerunBtn) rerunBtn.disabled = false;
+      if (statusBar) statusBar.style.display = 'none';
+    }
+  }
+
+  function formatAudioStyleJa(key) {
+    if (key === 'ambient_only') return '環境音のみ';
+    if (key === 'auto_bgm') return 'BGMあり';
+    return '声・息＋環境音';
+  }
+
+  function renderRefVideoResultCard() {
+    const r = state.refVideo.result;
+    if (!r) return;
+
+    const badgesEl = document.getElementById('refVideoResultBadges');
+    const sumEl = document.getElementById('refVideoResultSummaries');
+    const titleInput = document.getElementById('refVideoResultTitle');
+    const enArea = document.getElementById('refVideoResultEn');
+    const jaArea = document.getElementById('refVideoResultJa');
+    const partsLabel = document.getElementById('refVideoPartsAccLabel');
+    const partsList = document.getElementById('refVideoPartsList');
+
+    if (badgesEl) {
+      const modeTxt = r.analysisMode === 'direct'
+        ? '直接解析（音声込）'
+        : ('キーフレーム' + (r.frameCount || '') + '枚解析');
+      const provTxt = r.provider === 'gemini' ? 'Gemini' : 'Qwen-VL';
+      badgesEl.innerHTML =
+        '<span class="refv-meta-pill">' + escapeHtml(modeTxt) + '</span>' +
+        '<span class="refv-meta-pill">' + escapeHtml(provTxt) + '</span>' +
+        '<span class="refv-meta-pill">推奨 ' + escapeHtml(String(r.recommendedDuration)) + '秒</span>' +
+        '<span class="refv-meta-pill">音声: ' + escapeHtml(formatAudioStyleJa(r.recommendedAudioStyle)) + '</span>';
+    }
+
+    if (sumEl) {
+      sumEl.innerHTML =
+        '<div><strong>カメラ:</strong> ' + escapeHtml(r.cameraSummary || '-') + '</div>' +
+        '<div><strong>音声演出:</strong> ' + escapeHtml(r.audioSummary || '-') + '</div>';
+    }
+
+    if (titleInput) titleInput.value = r.title || '';
+    if (enArea) enArea.value = r.englishPrompt || '';
+    if (jaArea) jaArea.value = r.japaneseSummary || '';
+
+    const parts = Array.isArray(r.motionParts) ? r.motionParts : [];
+    if (partsLabel) partsLabel.textContent = '🧩 抽出された動作パーツ（' + parts.length + '件）';
+    if (partsList) {
+      if (parts.length === 0) {
+        partsList.innerHTML = '<div class="muted-note">抽出された動作パーツはありません</div>';
+      } else {
+        partsList.innerHTML = '';
+        const existingSet = new Set(state.motionParts.map((p) => String(p.textEn || '').trim().toLowerCase()));
+        parts.forEach((p) => {
+          const catMeta = PROMPT_GROUP_META[p.category] || PROMPT_GROUP_META.expressive;
+          const slotMeta = PART_SLOT_META[p.slot] || PART_SLOT_META.action;
+          const isSaved = existingSet.has(String(p.en || '').trim().toLowerCase());
+
+          const item = document.createElement('div');
+          item.className = 'refv-part-item';
+          item.innerHTML =
+            '<div class="refv-part-head">' +
+              '<div class="badge-row-inline">' +
+                '<span class="slot-badge ' + slotMeta.cls + '">' + escapeHtml(slotMeta.label) + '</span>' +
+                '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+                '<span style="font-size:0.73rem; font-weight:700; color:var(--text);">' + escapeHtml(p.label) + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn btn-xs ' + (isSaved ? 'btn-success' : 'btn-primary') + '" data-save-part>' +
+                (isSaved ? '✓ 保存済' : 'パーツ保存') +
+              '</button>' +
+            '</div>' +
+            '<div class="refv-part-en">' + escapeHtml(p.en) + '</div>' +
+            (p.ja ? '<div class="refv-part-ja">' + escapeHtml(p.ja) + '</div>' : '');
+
+          const saveBtn = item.querySelector('[data-save-part]');
+          if (isSaved) saveBtn.disabled = true;
+          saveBtn.addEventListener('click', () => {
+            const norm = String(p.en || '').trim().toLowerCase();
+            if (state.motionParts.some((m) => String(m.textEn || '').trim().toLowerCase() === norm)) {
+              showToast('すでに動作パーツへ保存済みです', 'warn');
+              saveBtn.disabled = true;
+              saveBtn.textContent = '✓ 保存済';
+              return;
+            }
+            state.motionParts.unshift({
+              id: makeId('mp'),
+              category: PART_CATEGORY_LABELS[p.category] ? p.category : 'expressive',
+              slot: PART_SLOT_META[p.slot] ? p.slot : 'action',
+              labelJa: p.label,
+              textEn: p.en,
+              createdAt: Date.now()
+            });
+            saveMotionParts();
+            renderStudioMotionParts();
+            if (state.activeTab === 'vault' && state.vaultSubTab === 'parts') renderVaultParts();
+            saveBtn.disabled = true;
+            saveBtn.className = 'btn btn-xs btn-success';
+            saveBtn.textContent = '✓ 保存済';
+            showToast('動作パーツ「' + p.label + '」をVaultへ保存しました', 'ok');
+          });
+          partsList.appendChild(item);
+        });
+      }
+    }
+  }
+
+  function applyRefVideoResultToStudio() {
+    const r = state.refVideo.result;
+    if (!r) return;
+    const enText = (document.getElementById('refVideoResultEn')?.value || '').trim();
+    const jaText = (document.getElementById('refVideoResultJa')?.value || '').trim();
+    if (!enText) {
+      showToast('適用する英語プロンプトが空です', 'warn');
+      return;
+    }
+
+    const area = document.getElementById('promptInput');
+    const prev = area.value.trim();
+    if (prev && prev !== enText) {
+      state.studio.promptUndoText = prev;
+    }
+    area.value = enText;
+    state.studio.prompt = enText;
+    state.studio.lastJaPrompt = jaText;
+
+    // Apply recommended duration (clamped to current provider/model allowed durations)
+    const allowedDurs = getAllowedDurations(state.studio.provider, state.studio.model);
+    const recDur = Number(r.recommendedDuration) || 8;
+    if (allowedDurs.includes(recDur)) {
+      state.studio.duration = recDur;
+    } else {
+      let best = allowedDurs[0];
+      let minDiff = Math.abs(recDur - best);
+      for (let i = 1; i < allowedDurs.length; i++) {
+        const diff = Math.abs(recDur - allowedDurs[i]);
+        if (diff < minDiff) {
+          minDiff = diff;
+          best = allowedDurs[i];
+        }
+      }
+      state.studio.duration = best;
+    }
+
+    // Apply recommended audio style (never touching firstFrame / lastFrame / refImages)
+    if (['voice_ambient', 'ambient_only', 'auto_bgm'].includes(r.recommendedAudioStyle)) {
+      state.studio.audioStyle = r.recommendedAudioStyle;
+    }
+    const isFal = state.studio.provider === 'fal';
+    const falModel = isFal ? (FAL_MODELS[state.studio.model] || FAL_MODELS.fal_kling3) : null;
+    if (state.refVideo.extractAudio && (!isFal || falModel.supportsAudio)) {
+      state.studio.audio = true;
+    }
+
+    renderProviderDynamicControls();
+    recalcTimelineForDuration(state.studio.duration, true, true);
+    renderStudioJaPreview();
+    updatePromptUndoBtn();
+    updateCostUI();
+    updateStudioAccordionSummaries();
+    saveStudioDraft();
+    showToast('分析結果をStudioへ適用しました（元画像は保持）', 'ok');
+  }
+
+  function saveRefVideoResultToVault() {
+    const r = state.refVideo.result;
+    if (!r) return;
+    const title = (document.getElementById('refVideoResultTitle')?.value || '').trim() || '参考動画モーション';
+    const enText = (document.getElementById('refVideoResultEn')?.value || '').trim();
+    const jaText = (document.getElementById('refVideoResultJa')?.value || '').trim();
+    const group = PROMPT_GROUP_META[state.refVideo.vaultGroup] ? state.refVideo.vaultGroup : '';
+    if (!enText) {
+      showToast('保存する英語プロンプトが空です', 'warn');
+      return;
+    }
+    state.vaultPrompts.unshift({
+      id: makeId('vp'),
+      title: title,
+      group: group,
+      translationJa: jaText,
+      summaryJa: jaText,
+      body: enText,
+      createdAt: Date.now()
+    });
+    saveVaultPrompts();
+    if (state.activeTab === 'vault' && state.vaultSubTab === 'prompts') {
+      renderVaultPrompts();
+    }
+    showToast('「' + title + '」をVaultのプロンプト集へ保存しました', 'ok');
   }
 
   /* ============================================================
@@ -9130,8 +10711,84 @@ body {
     bindPersistedStudioAccordion('input', 'studioInputAccBtn', 'studioInputAccBody', 'studioInputAccChevron');
     bindPersistedStudioAccordion('params', 'studioParamsAccBtn', 'studioParamsAccBody', 'studioParamsAccChevron');
     bindPersistedStudioAccordion('aiSuggest', 'aiSuggestAccBtn', 'aiSuggestAccBody', 'aiSuggestAccChevron');
+    bindPersistedStudioAccordion('refVideo', 'refVideoAccBtn', 'refVideoAccBody', 'refVideoAccChevron');
     bindPersistedStudioAccordion('prompt', 'studioPromptAccBtn', 'studioPromptAccBody', 'studioPromptAccChevron');
     bindPersistedStudioAccordion('timeline', 'timelineAccBtn', 'timelineAccBody', 'timelineAccChevron');
+
+    // Reference Video Motion Analyzer Events
+    const refVideoFileInput = document.getElementById('refVideoFileInput');
+    document.getElementById('refVideoPickBtn').addEventListener('click', () => {
+      refVideoFileInput.value = '';
+      refVideoFileInput.click();
+    });
+    refVideoFileInput.addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (file) loadRefVideoBlob(file, file.name);
+    });
+    document.getElementById('refVideoClearBtn').addEventListener('click', clearRefVideoState);
+    document.getElementById('refVideoTogglePlayBtn').addEventListener('click', toggleRefVideoInlinePreview);
+    document.getElementById('refVideoForceKfBtn').addEventListener('click', () => {
+      state.refVideo.forceKeyframe = !state.refVideo.forceKeyframe;
+      renderRefVideoUI();
+    });
+    bindSegGroup('refVideoProviderPills', (val) => {
+      state.refVideo.provider = val === 'qwen' ? 'qwen' : 'gemini';
+      renderRefVideoUI();
+    });
+    bindSegGroup('refVideoDurPills', (val) => {
+      state.refVideo.targetDuration = val;
+      renderRefVideoUI();
+    });
+    bindSegGroup('refVideoRangePills', (val) => {
+      state.refVideo.rangeMode = val;
+      renderRefVideoUI();
+    });
+    bindSegGroup('refVideoVaultGroupPills', (val) => {
+      state.refVideo.vaultGroup = val;
+    });
+    document.getElementById('refVideoStartMinusBtn').addEventListener('click', () => {
+      state.refVideo.customStartSec = Math.max(0, (Number(state.refVideo.customStartSec) || 0) - 1);
+      renderRefVideoUI();
+    });
+    document.getElementById('refVideoStartPlusBtn').addEventListener('click', () => {
+      const maxS = Math.max(0, Math.floor((state.refVideo.durationSec || 10) - 1));
+      state.refVideo.customStartSec = Math.min(maxS, (Number(state.refVideo.customStartSec) || 0) + 1);
+      if (state.refVideo.customEndSec <= state.refVideo.customStartSec) {
+        state.refVideo.customEndSec = Math.min(Math.ceil(state.refVideo.durationSec || 10), state.refVideo.customStartSec + 1);
+      }
+      renderRefVideoUI();
+    });
+    document.getElementById('refVideoEndMinusBtn').addEventListener('click', () => {
+      const minE = (Number(state.refVideo.customStartSec) || 0) + 1;
+      state.refVideo.customEndSec = Math.max(minE, (Number(state.refVideo.customEndSec) || 10) - 1);
+      renderRefVideoUI();
+    });
+    document.getElementById('refVideoEndPlusBtn').addEventListener('click', () => {
+      const maxE = Math.max(1, Math.ceil(state.refVideo.durationSec || 10));
+      state.refVideo.customEndSec = Math.min(maxE, (Number(state.refVideo.customEndSec) || 10) + 1);
+      renderRefVideoUI();
+    });
+    document.getElementById('refVideoOptGenBtn').addEventListener('click', () => {
+      state.refVideo.generalize = !state.refVideo.generalize;
+      renderRefVideoUI();
+    });
+    document.getElementById('refVideoOptCompBtn').addEventListener('click', () => {
+      state.refVideo.keepComposition = !state.refVideo.keepComposition;
+      renderRefVideoUI();
+    });
+    document.getElementById('refVideoOptAudioBtn').addEventListener('click', () => {
+      state.refVideo.extractAudio = !state.refVideo.extractAudio;
+      renderRefVideoUI();
+    });
+    bindAccordion('refVideoPartsAccBtn', 'refVideoPartsAccBody', 'refVideoPartsAccChevron');
+    attachDragResizeHandle(document.getElementById('refVideoExtraWrap'), document.getElementById('refVideoExtraInput'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('refVideoResultEnWrap'), document.getElementById('refVideoResultEn'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('refVideoResultJaWrap'), document.getElementById('refVideoResultJa'), { minHeight: 56, maxHeight: 420 });
+    document.getElementById('refVideoAnalyzeBtn').addEventListener('click', runRefVideoAnalysis);
+    document.getElementById('refVideoRerunBtn').addEventListener('click', runRefVideoAnalysis);
+    document.getElementById('refVideoCancelBtn').addEventListener('click', cancelRefVideoAnalysis);
+    document.getElementById('refVideoApplyStudioBtn').addEventListener('click', applyRefVideoResultToStudio);
+    document.getElementById('refVideoSaveVaultBtn').addEventListener('click', saveRefVideoResultToVault);
 
     bindSegGroup('aiVisionPills', (val) => {
       state.studio.aiVisionProvider = val;
