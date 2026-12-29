@@ -1008,6 +1008,8 @@ body {
 
 #promptModal { z-index: 200; }
 #partModal { z-index: 200; }
+#decomposeModal { z-index: 250; }
+#partPickerModal { z-index: 260; }
 #confirmModal { z-index: 300; }
 #videoModal { z-index: 400; }
 
@@ -1235,16 +1237,16 @@ body {
   overflow: hidden;
 }
 
-/* Phase 3.5: Vault Dual-Box (EN Prompt + JA Translation) */
+/* Phase 4: Vault Dual-Box (EN Prompt + JA Translation, 74px <-> 190px) */
 .vault-text-box {
   width: 100%;
-  height: 72px;
-  min-height: 72px;
+  height: 74px;
+  min-height: 74px;
   background: var(--bg-input);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 6px 8px 26px;
+  padding: 6px 8px 28px;
   font-size: 0.74rem;
   font-family: inherit;
   line-height: 1.38;
@@ -1259,14 +1261,143 @@ body {
 }
 
 .vault-ja-box {
-  height: 62px;
-  min-height: 62px;
+  height: 74px;
+  min-height: 74px;
   color: var(--text-sub);
 }
 
 .vault-ja-box.expanded {
-  height: 168px;
-  min-height: 168px;
+  height: 190px;
+  min-height: 190px;
+}
+
+/* Phase 4: Role Slot Badges & Decomposed Badge */
+.slot-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.slot-camera { background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.5); color: #67e8f9; }
+.slot-action { background: var(--accent-bg); border-color: var(--accent-border); color: #93c5fd; }
+.slot-audio { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.5); color: #f9a8d4; }
+
+.decomposed-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--success-bg);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #86efac;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Phase 4: Timeline Builder */
+.tl-slot-row {
+  margin-bottom: 7px;
+}
+
+.tl-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.tl-slot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.tl-phase-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 7px;
+  margin-bottom: 6px;
+}
+
+.tl-time-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #dbeafe;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.tl-adj-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tl-adj-btn {
+  min-height: 22px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-sub);
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.tl-adj-btn:active { opacity: 0.72; }
+.tl-adj-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.tl-phase-textarea {
+  min-height: 46px;
+  height: 48px;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  resize: none;
+}
+
+.tl-audio-off-note {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* Phase 4: Decompose & Picker Modal Cards */
+.decompose-item-card,
+.picker-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  margin-bottom: 7px;
+}
+
+.decompose-item-card.excluded {
+  opacity: 0.55;
+}
+
+.badge-row-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
 }
 
 .vault-ja-head {
@@ -1439,7 +1570,7 @@ body {
     <div class="brand">
       <div class="brand-mark">M</div>
       <span class="brand-title">MotionFlow</span>
-      <span class="brand-badge">Phase 3.5</span>
+      <span class="brand-badge">Phase 4</span>
     </div>
     <div class="header-meta" id="headerProviderMeta">Wan 3.0 / CN</div>
   </header>
@@ -1626,6 +1757,46 @@ body {
         <button type="button" class="btn btn-sm" id="promptSaveVaultBtn">Vault保存</button>
       </div>
 
+      <!-- Phase 4: Duration-Synced Timeline Builder Accordion -->
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+        <button type="button" class="accordion-trigger" id="timelineAccBtn" aria-expanded="false">
+          <span id="timelineAccLabel">⏱ タイムライン組立（秒数連動・5s）</span>
+          <span class="accordion-chevron" id="timelineAccChevron">開く ▼</span>
+        </button>
+        <div class="accordion-body" id="timelineAccBody">
+          <div class="seg-group seg-4" id="tlPresetPills" style="margin-bottom:8px;">
+            <button type="button" class="seg-btn" data-val="2_even">2分割</button>
+            <button type="button" class="seg-btn" data-val="3_even">3分割均等</button>
+            <button type="button" class="seg-btn active" data-val="3_slow_start">溜め長め</button>
+            <button type="button" class="seg-btn" data-val="3_long_end">終盤長め</button>
+          </div>
+
+          <div class="tl-slot-row">
+            <div class="tl-slot-head">
+              <span class="tl-slot-label">📷 全体カメラ</span>
+              <button type="button" class="btn btn-xs" id="tlPickCameraBtn">📦 パーツ</button>
+            </div>
+            <input type="text" id="tlCameraInput" class="text-input" placeholder="例：Static camera / Slow smooth dolly-in（任意）">
+          </div>
+
+          <div id="tlPhasesContainer"></div>
+
+          <div class="tl-slot-row" style="margin-top:6px;">
+            <div class="tl-slot-head">
+              <span class="tl-slot-label">🔊 音声・環境音 <span id="tlAudioOffNote" class="tl-audio-off-note" style="display:none;">音声OFF中</span></span>
+              <button type="button" class="btn btn-xs" id="tlPickAudioBtn">📦 パーツ</button>
+            </div>
+            <input type="text" id="tlAudioInput" class="text-input" placeholder="例：natural ambient sound only, no BGM（任意）">
+          </div>
+
+          <div class="btn-grid-3" style="margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="tlApplyBtn">プロンプト反映</button>
+            <button type="button" class="btn btn-purple btn-sm" id="tlApplyAiBtn">✨ 反映＋AI清書</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="tlClearBtn">クリア</button>
+          </div>
+        </div>
+      </div>
+
       <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
         <button type="button" class="accordion-trigger" id="motionChipsAccBtn" aria-expanded="false">
           <span>動作パーツ（タップで追記）</span>
@@ -1710,10 +1881,17 @@ body {
     <div id="vaultPartsPane" style="display:none;">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">系統絞り込み</h2>
+          <h2 class="card-title">系統・役割絞り込み</h2>
           <span class="card-sub" id="vaultPartCountSub">0件</span>
         </div>
-        <div class="chip-group" id="vaultPartCatFilterPills"></div>
+        <div class="field-group" style="margin-bottom:6px;">
+          <div class="field-label"><span>系統</span></div>
+          <div class="chip-group" id="vaultPartCatFilterPills"></div>
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>役割スロット</span></div>
+          <div class="chip-group" id="vaultPartSlotFilterPills"></div>
+        </div>
       </div>
       <div style="margin-bottom:8px;">
         <button type="button" class="btn btn-primary btn-block" id="addVaultPartBtn">＋ 新規動作パーツを追加</button>
@@ -1810,7 +1988,7 @@ body {
     <!-- 4. Gemini Settings (Optional, Collapsible) -->
     <section class="card">
       <button type="button" class="accordion-trigger" id="geminiSettingsAccBtn" aria-expanded="false">
-        <span>4. Gemini設定（任意・AI提案用）</span>
+        <span>4. Gemini設定（翻訳・AI演出・分解用）</span>
         <span class="accordion-chevron" id="geminiSettingsAccChevron">開く ▼</span>
       </button>
       <div class="accordion-body" id="geminiSettingsAccBody">
@@ -1842,7 +2020,7 @@ body {
       </div>
 
       <div class="field-group">
-        <div class="field-label"><span>換算為替レート（デフォルト 162円）</span></div>
+        <div class="field-label"><span>USD→JPY レート（デフォルト 162円）</span></div>
         <div class="stepper-box">
           <div class="stepper-btns">
             <button type="button" class="stepper-btn" data-fx-delta="-5">-5</button>
@@ -1856,9 +2034,32 @@ body {
         </div>
       </div>
 
+      <div class="field-group">
+        <div class="field-label"><span>CNY→JPY レート（人民元・デフォルト 22円）</span></div>
+        <div class="stepper-box">
+          <div class="stepper-btns">
+            <button type="button" class="stepper-btn" data-cny-fx-delta="-5">-5</button>
+            <button type="button" class="stepper-btn" data-cny-fx-delta="-1">-1</button>
+          </div>
+          <div class="stepper-val" id="cnyFxRateDisplay">22円</div>
+          <div class="stepper-btns">
+            <button type="button" class="stepper-btn" data-cny-fx-delta="1">+1</button>
+            <button type="button" class="stepper-btn" data-cny-fx-delta="5">+5</button>
+          </div>
+        </div>
+      </div>
+
       <div class="stat-grid">
         <div class="stat-box">
-          <div class="stat-label">累計概算コスト（成功のみ）</div>
+          <div class="stat-label">Alibaba CN累計</div>
+          <div class="stat-val" id="totalCnyDisplay">0.00元</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">fal / USD累計</div>
+          <div class="stat-val" id="totalUsdDisplay">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">合計（円換算）</div>
           <div class="stat-val" id="totalCostDisplay">¥0</div>
         </div>
         <div class="stat-box">
@@ -1971,6 +2172,14 @@ body {
       </div>
     </div>
     <div class="field-group">
+      <div class="field-label"><span>役割スロット</span></div>
+      <div class="seg-group seg-3" id="partModalSlotPills">
+        <button type="button" class="seg-btn" data-val="camera">カメラ</button>
+        <button type="button" class="seg-btn active" data-val="action">動き・演技</button>
+        <button type="button" class="seg-btn" data-val="audio">音声・環境音</button>
+      </div>
+    </div>
+    <div class="field-group">
       <div class="field-label"><span>表示名（日本語）</span></div>
       <input type="text" id="partLabelJaInput" class="text-input" placeholder="例：ゆっくりドリーイン">
     </div>
@@ -1982,6 +2191,35 @@ body {
       <button type="button" class="btn btn-ghost" id="partModalCancelBtn">キャンセル</button>
       <button type="button" class="btn btn-primary" id="partModalSaveBtn">保存する</button>
     </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: DECOMPOSE PARTS (z=250) ==================== -->
+<div id="decomposeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="decomposeModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 class="modal-title" id="decomposeModalTitle">🧩 パーツ分解結果</h3>
+      <button type="button" class="modal-close-btn" id="decomposeModalCloseBtn" aria-label="閉じる">×</button>
+    </div>
+    <div id="decomposeModalSub" class="muted-note" style="margin-top:0; margin-bottom:8px;">登録したいパーツを選んで一括追加できます</div>
+    <div id="decomposePartList"></div>
+    <div class="btn-row" style="flex-direction:column; margin-top:8px;">
+      <button type="button" class="btn btn-primary btn-block" id="decomposeConfirmBtn">選択した 0 件を動作パーツへ一括登録</button>
+      <button type="button" class="btn btn-ghost btn-block" id="decomposeCancelBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PART PICKER (z=260) ==================== -->
+<div id="partPickerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="partPickerModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 class="modal-title" id="partPickerModalTitle">📦 パーツを選択</h3>
+      <button type="button" class="modal-close-btn" id="partPickerModalCloseBtn" aria-label="閉じる">×</button>
+    </div>
+    <div class="chip-group" id="partPickerCatFilterPills" style="margin-bottom:8px;"></div>
+    <div id="partPickerList"></div>
+    <button type="button" class="btn btn-ghost btn-block" id="partPickerCancelBtn" style="margin-top:6px;">閉じる</button>
   </div>
 </div>
 
@@ -2134,27 +2372,53 @@ body {
     cinematic: { label: 'カメラ演出', cls: 'ai-type-cinematic' }
   };
 
-  const DEFAULT_MOTION_PARTS = [
-    { id: 'mp_sub_1', category: 'subtle', labelJa: 'まばたきと微かな呼吸', textEn: 'natural blinking and subtle breathing', createdAt: 1767000000001 },
-    { id: 'mp_sub_2', category: 'subtle', labelJa: '髪と服が風に揺れる', textEn: 'hair and clothing gently swaying in the breeze', createdAt: 1767000000002 },
-    { id: 'mp_sub_3', category: 'subtle', labelJa: '環境音のみ・BGM禁止', textEn: 'natural ambient sound only, no background music, no BGM', createdAt: 1767000000003 },
-    { id: 'mp_sub_4', category: 'subtle', labelJa: '柔らかな光', textEn: 'soft cinematic natural lighting', createdAt: 1767000000004 },
-    { id: 'mp_sub_5', category: 'subtle', labelJa: '浅い被写界深度', textEn: 'shallow depth of field', createdAt: 1767000000005 },
-    { id: 'mp_sub_6', category: 'subtle', labelJa: '穏やかな光のゆらめき', textEn: 'subtle ambient light shimmer', createdAt: 1767000000006 },
-    { id: 'mp_exp_1', category: 'expressive', labelJa: '頭固定・目だけ左右に動かす', textEn: 'head completely still, only eyes dart left and right', createdAt: 1767000000007 },
-    { id: 'mp_exp_2', category: 'expressive', labelJa: 'ゆっくり振り返る', textEn: 'slowly turns head back toward camera', createdAt: 1767000000008 },
-    { id: 'mp_exp_3', category: 'expressive', labelJa: 'カメラに近づき直接キス', textEn: 'leans forward close to camera lens, eyes closed, gentle direct kiss, hands out of frame', createdAt: 1767000000009 },
-    { id: 'mp_exp_4', category: 'expressive', labelJa: '優しい微笑み', textEn: 'warm gentle smile', createdAt: 1767000000010 },
-    { id: 'mp_exp_5', category: 'expressive', labelJa: 'カメラへ視線移動', textEn: 'subtle gaze shift toward camera', createdAt: 1767000000011 },
-    { id: 'mp_exp_6', category: 'expressive', labelJa: '軽くうなずく', textEn: 'soft natural nod with calm expression', createdAt: 1767000000012 },
-    { id: 'mp_exp_7', category: 'expressive', labelJa: '軽く手を振る', textEn: 'light gentle hand wave', createdAt: 1767000000013 },
-    { id: 'mp_cin_1', category: 'cinematic', labelJa: '固定カメラ', textEn: 'static locked camera', createdAt: 1767000000014 },
-    { id: 'mp_cin_2', category: 'cinematic', labelJa: 'ゆっくりドリーイン', textEn: 'slow smooth dolly-in', createdAt: 1767000000015 },
-    { id: 'mp_cin_3', category: 'cinematic', labelJa: '緩やかな回り込み', textEn: 'slow orbital camera movement', createdAt: 1767000000016 },
-    { id: 'mp_cin_4', category: 'cinematic', labelJa: '横パン', textEn: 'gentle horizontal pan', createdAt: 1767000000017 },
-    { id: 'mp_cin_5', category: 'cinematic', labelJa: 'ゆっくりズームアウト', textEn: 'slow smooth pull-back reveal', createdAt: 1767000000018 },
-    { id: 'mp_cin_6', category: 'cinematic', labelJa: 'ゆっくり前に歩く', textEn: 'walks slowly forward with natural posture', createdAt: 1767000000019 }
+  const PART_SLOTS = [
+    { id: 'camera', label: 'カメラ' },
+    { id: 'action', label: '動き・演技' },
+    { id: 'audio', label: '音声・環境音' }
   ];
+
+  const PART_SLOT_META = {
+    camera: { label: 'カメラ', cls: 'slot-camera' },
+    action: { label: '動き・演技', cls: 'slot-action' },
+    audio: { label: '音声・環境音', cls: 'slot-audio' }
+  };
+
+  const DEFAULT_MOTION_PARTS = [
+    { id: 'mp_cam_1', category: 'cinematic', slot: 'camera', labelJa: '固定カメラ', textEn: 'Static camera', createdAt: 1767000000001 },
+    { id: 'mp_cam_2', category: 'cinematic', slot: 'camera', labelJa: 'ゆっくりドリーイン', textEn: 'Slow smooth dolly-in', createdAt: 1767000000002 },
+    { id: 'mp_cam_3', category: 'cinematic', slot: 'camera', labelJa: '緩やかな回り込み', textEn: 'Slow orbital camera movement', createdAt: 1767000000003 },
+    { id: 'mp_cam_4', category: 'cinematic', slot: 'camera', labelJa: '横パン', textEn: 'Gentle horizontal pan', createdAt: 1767000000004 },
+    { id: 'mp_cam_5', category: 'cinematic', slot: 'camera', labelJa: 'ゆっくりズームアウト', textEn: 'Slow smooth pull-back reveal', createdAt: 1767000000005 },
+    { id: 'mp_sub_1', category: 'subtle', slot: 'action', labelJa: 'まばたきと微かな呼吸', textEn: 'natural blinking and subtle breathing', createdAt: 1767000000006 },
+    { id: 'mp_sub_2', category: 'subtle', slot: 'action', labelJa: '髪と服が風に揺れる', textEn: 'hair and clothing gently swaying in the breeze', createdAt: 1767000000007 },
+    { id: 'mp_sub_4', category: 'subtle', slot: 'action', labelJa: '柔らかな光', textEn: 'soft cinematic natural lighting', createdAt: 1767000000008 },
+    { id: 'mp_sub_5', category: 'subtle', slot: 'action', labelJa: '穏やかな光のゆらめき', textEn: 'subtle ambient light shimmer', createdAt: 1767000000009 },
+    { id: 'mp_exp_1', category: 'expressive', slot: 'action', labelJa: '頭固定・目だけ左右に動揺', textEn: 'Her head and neck remain completely still while ONLY her eyes dart quickly left and right with a slightly flustered, hesitant expression', createdAt: 1767000000010 },
+    { id: 'mp_exp_2', category: 'expressive', slot: 'action', labelJa: '視線を戻して微笑む', textEn: 'Her gaze locks back onto the camera lens with a playful, warm smile', createdAt: 1767000000011 },
+    { id: 'mp_exp_3', category: 'expressive', slot: 'action', labelJa: '手を使わずレンズへ接近キス', textEn: 'Keeping both hands down out of frame, she leans her face straight forward toward the camera lens in an extreme close-up, closing her eyes to gently kiss the lens', createdAt: 1767000000012 },
+    { id: 'mp_exp_4', category: 'expressive', slot: 'action', labelJa: 'ゆっくり振り返る', textEn: 'slowly turns head back toward camera', createdAt: 1767000000013 },
+    { id: 'mp_exp_5', category: 'expressive', slot: 'action', labelJa: '優しい微笑み', textEn: 'warm gentle smile', createdAt: 1767000000014 },
+    { id: 'mp_exp_6', category: 'expressive', slot: 'action', labelJa: '軽くうなずく', textEn: 'soft natural nod with calm expression', createdAt: 1767000000015 },
+    { id: 'mp_exp_7', category: 'expressive', slot: 'action', labelJa: '軽く手を振る', textEn: 'light gentle hand wave', createdAt: 1767000000016 },
+    { id: 'mp_cin_6', category: 'cinematic', slot: 'action', labelJa: 'ゆっくり前に歩く', textEn: 'walks slowly forward with natural posture', createdAt: 1767000000017 },
+    { id: 'mp_aud_1', category: 'subtle', slot: 'audio', labelJa: '波と風の環境音のみ・BGM禁止', textEn: 'natural ambient sound only, gentle ocean waves and soft coastal breeze, strictly no background music, no BGM, no guitar, no melody', createdAt: 1767000000018 },
+    { id: 'mp_aud_2', category: 'subtle', slot: 'audio', labelJa: '静かな環境音のみ・BGM禁止', textEn: 'pure quiet natural ambient sound only, faint breathing, strictly no background music, no BGM', createdAt: 1767000000019 },
+    { id: 'mp_aud_3', category: 'subtle', slot: 'audio', labelJa: '環境音のみ・BGM禁止', textEn: 'natural ambient sound only, no background music, no BGM', createdAt: 1767000000020 }
+  ];
+
+  const DECOMPOSE_SYSTEM_PROMPT = [
+    'You are an expert Image-to-Video (I2V) prompt architect.',
+    'Decompose the given English I2V prompt into reusable modular parts categorized by role slot and motion style.',
+    'Output STRICTLY a single valid JSON object with NO markdown fences and NO extra text:',
+    '{"parts":[{"slot":"camera|action|audio","category":"subtle|expressive|cinematic","labelJa":"18文字以内の分かりやすい日本語名","textEn":"reusable English phrase"}]}',
+    'CRITICAL RULES:',
+    '1. Extract independent parts for: overall camera work ("camera"), each distinct motion/acting/expression beat ("action"), and sound/ambient directive ("audio").',
+    '2. STRIP all timecodes (e.g., "0-3s:", "3-5s:"), STRIP "continuous single shot, no scene cuts", and STRIP prefixes like "Audio:" or "Sound:" so every textEn can be reused at any duration.',
+    '3. Keep textEn concise, natural, self-contained English.',
+    '4. labelJa MUST be concise Japanese (max 18 characters).',
+    '5. Assign slot strictly as "camera", "action", or "audio", and category strictly as "subtle", "expressive", or "cinematic".'
+  ].join('\n');
 
   const DIRECTOR_SYSTEM_PROMPT = [
     'You are an expert commercial Image-to-Video (I2V) director for models like Wan 3.0 and Kling 3.0.',
@@ -2335,24 +2599,49 @@ body {
     alibaba: {
       id: 'alibaba',
       label: 'Alibaba Wan 3.0',
+      cnyPerSec: {
+        '480P': 0.30,
+        '720P': 0.60,
+        '1080P': 1.20
+      },
       usdPerSec: {
         '480P': 0.041,
         '720P': 0.083,
         '1080P': 0.165
       },
-      getUnitUsd(params) {
-        return this.usdPerSec[params.resolution] || 0.041;
-      },
-      estimateCostJpy(params, fxRate) {
-        const rate = this.getUnitUsd(params);
+      estimateCost(params, settings) {
         const dur = Number(params.duration) || 5;
-        const fx = Number(fxRate) || 162;
-        return Math.round(rate * dur * fx);
-      },
-      estimateCostUsd(params) {
-        const rate = this.getUnitUsd(params);
-        const dur = Number(params.duration) || 5;
-        return Number((rate * dur).toFixed(3));
+        const region = (settings && settings.aliRegion) || 'cn';
+        if (region === 'intl') {
+          const unitUsd = this.usdPerSec[params.resolution] || 0.041;
+          const fx = Number(settings && settings.fxRate) || 162;
+          const nativeCost = Number((unitUsd * dur).toFixed(3));
+          const jpyCost = Math.round(nativeCost * fx);
+          return {
+            currency: 'USD',
+            unitCost: unitUsd,
+            nativeCost: nativeCost,
+            jpyCost: jpyCost,
+            fxRate: fx,
+            duration: dur,
+            displayText: formatDualCost(nativeCost, 'USD', jpyCost),
+            breakdownText: '$' + unitUsd.toFixed(3) + '/秒 × ' + dur + '秒 = $' + nativeCost.toFixed(2) + ' × ' + fx + '円/USD'
+          };
+        }
+        const unitCny = this.cnyPerSec[params.resolution] || 0.30;
+        const cnyFx = Number(settings && settings.cnyFxRate) || 22;
+        const nativeCost = Number((unitCny * dur).toFixed(2));
+        const jpyCost = Math.round(nativeCost * cnyFx);
+        return {
+          currency: 'CNY',
+          unitCost: unitCny,
+          nativeCost: nativeCost,
+          jpyCost: jpyCost,
+          fxRate: cnyFx,
+          duration: dur,
+          displayText: formatDualCost(nativeCost, 'CNY', jpyCost),
+          breakdownText: unitCny.toFixed(2) + '元/秒 × ' + dur + '秒 = ' + nativeCost.toFixed(2) + '元 × ' + cnyFx + '円/元'
+        };
       },
       async submit(jobParams, mediaDataUrls, settings) {
         const workerUrl = normalizeWorkerUrl(settings.workerUrl);
@@ -2528,20 +2817,23 @@ body {
     fal: {
       id: 'fal',
       label: 'fal.ai',
-      getUnitUsd(params) {
+      estimateCost(params, settings) {
         const m = FAL_MODELS[params.model] || FAL_MODELS.fal_kling3;
-        return m.usdPerSec(Boolean(params.audio));
-      },
-      estimateCostJpy(params, fxRate) {
-        const rate = this.getUnitUsd(params);
+        const unitUsd = m.usdPerSec(Boolean(params.audio));
         const dur = Number(params.duration) || 5;
-        const fx = Number(fxRate) || 162;
-        return Math.round(rate * dur * fx);
-      },
-      estimateCostUsd(params) {
-        const rate = this.getUnitUsd(params);
-        const dur = Number(params.duration) || 5;
-        return Number((rate * dur).toFixed(3));
+        const fx = Number(settings && settings.fxRate) || 162;
+        const nativeCost = Number((unitUsd * dur).toFixed(3));
+        const jpyCost = Math.round(nativeCost * fx);
+        return {
+          currency: 'USD',
+          unitCost: unitUsd,
+          nativeCost: nativeCost,
+          jpyCost: jpyCost,
+          fxRate: fx,
+          duration: dur,
+          displayText: formatDualCost(nativeCost, 'USD', jpyCost),
+          breakdownText: '$' + unitUsd.toFixed(3) + '/秒 × ' + dur + '秒 = $' + nativeCost.toFixed(2) + ' × ' + fx + '円/USD'
+        };
       },
       async submit(jobParams, mediaDataUrls, settings) {
         const workerUrl = normalizeWorkerUrl(settings.workerUrl);
@@ -2931,6 +3223,7 @@ body {
     geminiModel: DEFAULT_GEMINI_MODEL,
     sceneflowUrl: DEFAULT_SCENEFLOW_URL,
     fxRate: 162,
+    cnyFxRate: 22,
     exportIncludeSecrets: false
   };
 
@@ -2963,9 +3256,10 @@ body {
     vaultTagFilter: 'ALL',
     vaultPromptGroupFilter: 'ALL',
     vaultPartCatFilter: 'ALL',
+    vaultPartSlotFilter: 'ALL',
     studioPartCategory: 'subtle',
     settings: loadInitialSettings(),
-    stats: Object.assign({ totalJpy: 0, successCount: 0 }, safeGetLS(LS_KEYS.stats, {})),
+    stats: Object.assign({ totalCny: 0, totalUsd: 0, totalJpy: 0, successCount: 0 }, safeGetLS(LS_KEYS.stats, {})),
     recentTags: safeGetLS(LS_KEYS.tags, ['default']),
     vaultPrompts: loadInitialVaultPrompts(),
     motionParts: loadInitialMotionParts(),
@@ -2991,18 +3285,63 @@ body {
       promptExpanded: false,
       projectTag: 'default',
       aiVisionProvider: 'qwen',
-      aiSuggestions: []
+      aiSuggestions: [],
+      timeline: createDefaultTimeline(5)
     },
     pendingRefSlotIndex: 0,
     editingPromptId: null,
     promptModalGroup: 'subtle',
     editingPartId: null,
     partModalCategory: 'subtle',
+    partModalSlot: 'action',
+    decomposeState: { promptItem: null, parts: [] },
+    partPickerState: { slot: 'action', targetType: 'phase', phaseIdx: 0, catFilter: 'ALL' },
     activeVideoClip: null,
     pollTimerId: null,
     elapsedTimerId: null,
     pollingInFlight: new Set()
   };
+
+  function roundHalfSec(v) {
+    return Math.round(Number(v) * 2) / 2;
+  }
+
+  function formatTimelineSec(v) {
+    const r = roundHalfSec(v);
+    return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  }
+
+  function computePresetEndSecs(preset, durationSec) {
+    const dur = Math.max(2, roundHalfSec(Number(durationSec) || 5));
+    if (preset === '2_even') {
+      const mid = Math.min(dur - 0.5, Math.max(0.5, roundHalfSec(dur * 0.5)));
+      return [mid, dur];
+    }
+    let r1 = 0.38;
+    let r2 = 0.63;
+    if (preset === '3_even') {
+      r1 = 1 / 3;
+      r2 = 2 / 3;
+    } else if (preset === '3_long_end') {
+      r1 = 0.25;
+      r2 = 0.50;
+    }
+    let e1 = Math.max(0.5, roundHalfSec(dur * r1));
+    let e2 = Math.max(e1 + 0.5, roundHalfSec(dur * r2));
+    if (e2 >= dur) e2 = dur - 0.5;
+    if (e1 >= e2) e1 = Math.max(0.5, e2 - 0.5);
+    return [e1, e2, dur];
+  }
+
+  function createDefaultTimeline(durationSec) {
+    const ends = computePresetEndSecs('3_slow_start', durationSec || 5);
+    return {
+      preset: '3_slow_start',
+      camera: '',
+      audio: '',
+      phases: ends.map((e) => ({ endSec: e, text: '' }))
+    };
+  }
 
   function migrateMotionPartCategory(cat) {
     if (cat === 'subtle' || cat === 'expressive' || cat === 'cinematic') return cat;
@@ -3010,6 +3349,20 @@ body {
     if (cat === 'expression' || cat === 'motion') return 'expressive';
     if (cat === 'camera') return 'cinematic';
     return 'subtle';
+  }
+
+  function inferMotionPartSlot(part) {
+    if (part && (part.slot === 'camera' || part.slot === 'action' || part.slot === 'audio')) {
+      return part.slot;
+    }
+    const combined = (String((part && part.textEn) || '') + ' ' + String((part && part.labelJa) || '')).toLowerCase();
+    if (/camera|dolly|pan|orbit|zoom|pull-back|カメラ|ドリー|回り込み|パン|ズーム/.test(combined)) {
+      return 'camera';
+    }
+    if (/audio|sound|bgm|ambient|music|wave|環境音|音声|波/.test(combined)) {
+      return 'audio';
+    }
+    return 'action';
   }
 
   function loadInitialVaultPrompts() {
@@ -3026,9 +3379,10 @@ body {
       const normalized = saved.map((p) => {
         if (!p || typeof p !== 'object') return p;
         const nextCat = migrateMotionPartCategory(p.category);
-        if (nextCat !== p.category) {
+        const nextSlot = inferMotionPartSlot(p);
+        if (nextCat !== p.category || nextSlot !== p.slot) {
           migrated = true;
-          return Object.assign({}, p, { category: nextCat });
+          return Object.assign({}, p, { category: nextCat, slot: nextSlot });
         }
         return p;
       }).filter(Boolean);
@@ -3084,6 +3438,28 @@ body {
     if (typeof draft.lastJaPrompt === 'string') state.studio.lastJaPrompt = draft.lastJaPrompt;
     if (typeof draft.projectTag === 'string' && draft.projectTag.trim()) state.studio.projectTag = draft.projectTag.trim();
     if (draft.aiVisionProvider === 'qwen' || draft.aiVisionProvider === 'gemini') state.studio.aiVisionProvider = draft.aiVisionProvider;
+    if (draft.timeline && typeof draft.timeline === 'object') {
+      const validPresets = ['2_even', '3_even', '3_slow_start', '3_long_end'];
+      const preset = validPresets.includes(draft.timeline.preset) ? draft.timeline.preset : '3_slow_start';
+      const defaultEnds = computePresetEndSecs(preset, state.studio.duration);
+      const savedPhases = Array.isArray(draft.timeline.phases) ? draft.timeline.phases : [];
+      const phases = defaultEnds.map((e, idx) => ({
+        endSec: (savedPhases[idx] && isFinite(Number(savedPhases[idx].endSec))) ? roundHalfSec(savedPhases[idx].endSec) : e,
+        text: (savedPhases[idx] && typeof savedPhases[idx].text === 'string') ? savedPhases[idx].text : ''
+      }));
+      // Ensure final phase endSec matches current duration
+      if (phases.length > 0 && phases[phases.length - 1].endSec !== Number(state.studio.duration)) {
+        phases.forEach((ph, idx) => { ph.endSec = defaultEnds[idx]; });
+      }
+      state.studio.timeline = {
+        preset: preset,
+        camera: typeof draft.timeline.camera === 'string' ? draft.timeline.camera : '',
+        audio: typeof draft.timeline.audio === 'string' ? draft.timeline.audio : '',
+        phases: phases
+      };
+    } else {
+      state.studio.timeline = createDefaultTimeline(state.studio.duration);
+    }
   }
 
   function saveStudioDraft() {
@@ -3101,7 +3477,8 @@ body {
       prompt: state.studio.prompt,
       lastJaPrompt: state.studio.lastJaPrompt,
       projectTag: state.studio.projectTag,
-      aiVisionProvider: state.studio.aiVisionProvider
+      aiVisionProvider: state.studio.aiVisionProvider,
+      timeline: state.studio.timeline
     });
   }
 
@@ -3180,6 +3557,17 @@ body {
     const d = new Date(ts || Date.now());
     const pad = (n) => String(n).padStart(2, '0');
     return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate());
+  }
+
+  function formatDualCost(nativeCost, currency, jpyCost) {
+    const jpy = Math.round(Number(jpyCost) || 0);
+    if (currency === 'CNY' && nativeCost !== undefined && nativeCost !== null && isFinite(Number(nativeCost))) {
+      return '約' + Number(nativeCost).toFixed(2) + '元（約' + jpy + '円）';
+    }
+    if (currency === 'USD' && nativeCost !== undefined && nativeCost !== null && isFinite(Number(nativeCost))) {
+      return '約$' + Number(nativeCost).toFixed(2) + '（約' + jpy + '円）';
+    }
+    return '約' + jpy + '円';
   }
 
   async function copyTextToClipboard(text) {
@@ -4199,12 +4587,56 @@ body {
     box.style.display = 'block';
   }
 
-  function resolveTextLlmEngine() {
-    const preferred = state.studio.aiVisionProvider || 'qwen';
-    const hasQwen = Boolean(state.settings.dashscopeApiKey && state.settings.dashscopeApiKey.trim());
-    const hasGemini = Boolean(state.settings.geminiApiKey && state.settings.geminiApiKey.trim());
-    if (preferred === 'qwen') return hasQwen ? 'qwen' : (hasGemini ? 'gemini' : '');
-    return hasGemini ? 'gemini' : (hasQwen ? 'qwen' : '');
+  function openGeminiSettingsAccordion() {
+    const btn = document.getElementById('geminiSettingsAccBtn');
+    const body = document.getElementById('geminiSettingsAccBody');
+    const chev = document.getElementById('geminiSettingsAccChevron');
+    if (body) body.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (chev) chev.textContent = '閉じる ▲';
+  }
+
+  function ensureGeminiReady() {
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    if (!workerUrl || !state.settings.relayToken.trim()) {
+      showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
+      switchTab('settings');
+      return false;
+    }
+    if (!state.settings.geminiApiKey || !state.settings.geminiApiKey.trim()) {
+      showToast('SettingsのGemini設定にAPIキーを入力してください（翻訳・AI演出・分解はGemini専用です）', 'warn');
+      switchTab('settings');
+      openGeminiSettingsAccordion();
+      return false;
+    }
+    return true;
+  }
+
+  async function callGeminiLlm(parts, responseMimeType) {
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    const generationConfig = responseMimeType ? { responseMimeType: responseMimeType } : {};
+    const res = await fetch(workerUrl + '/gemini/llm/generate', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Relay-Token': state.settings.relayToken.trim(),
+        'Authorization': 'Bearer ' + state.settings.geminiApiKey.trim()
+      },
+      body: JSON.stringify({
+        model: (state.settings.geminiModel || DEFAULT_GEMINI_MODEL).trim(),
+        contents: [{ role: 'user', parts: parts }],
+        generationConfig: generationConfig
+      })
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    if (!res.ok) {
+      const msg = (data && ((data.error && data.error.message) || data.message || data.error)) || text || ('HTTP ' + res.status);
+      throw new Error('Geminiエラー (HTTP ' + res.status + '): ' + msg);
+    }
+    const candParts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+    return Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
   }
 
   async function buildAiDirectedPrompt() {
@@ -4214,20 +4646,7 @@ body {
       showToast('演出のベースになる日本語イメージを入力してください', 'warn');
       return;
     }
-
-    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
-    if (!workerUrl || !state.settings.relayToken.trim()) {
-      showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
-      switchTab('settings');
-      return;
-    }
-
-    const engine = resolveTextLlmEngine();
-    if (!engine) {
-      showToast('Settingsタブで DashScope または Gemini のAPI Keyを設定してください', 'warn');
-      switchTab('settings');
-      return;
-    }
+    if (!ensureGeminiReady()) return;
 
     const btn = document.getElementById('promptTranslateBtn');
     btn.disabled = true;
@@ -4249,17 +4668,17 @@ body {
           const slot = state.studio.refImages[i];
           if (slot && slot.blob) {
             const comp = await compressImageForVision(slot.blob);
-            visionImages.push({ label: 'Image ' + (i + 1), dataUrl: comp.dataUrl, base64: comp.base64, mimeType: comp.mimeType });
+            visionImages.push({ label: 'Image ' + (i + 1), base64: comp.base64, mimeType: comp.mimeType });
           }
         }
       } else {
         if (state.studio.firstFrame && state.studio.firstFrame.blob) {
           const comp = await compressImageForVision(state.studio.firstFrame.blob);
-          visionImages.push({ label: 'Starting Frame', dataUrl: comp.dataUrl, base64: comp.base64, mimeType: comp.mimeType });
+          visionImages.push({ label: 'Starting Frame', base64: comp.base64, mimeType: comp.mimeType });
         }
         if (state.studio.lastFrame && state.studio.lastFrame.blob) {
           const comp = await compressImageForVision(state.studio.lastFrame.blob);
-          visionImages.push({ label: 'Ending Frame', dataUrl: comp.dataUrl, base64: comp.base64, mimeType: comp.mimeType });
+          visionImages.push({ label: 'Ending Frame', base64: comp.base64, mimeType: comp.mimeType });
         }
       }
 
@@ -4271,77 +4690,18 @@ body {
           : (audioMode === 'audio_off' ? ' (No audio/sound description at all.)' : '')),
         isMultiRef ? 'Input Mode: Wan 3.0 Multi-Reference (refer to images strictly as Image 1, Image 2, Image 3, Image 4).' : 'Input Mode: First/Last Frame I2V.',
         visionImages.length > 0 ? ('Attached visual reference(s): ' + visionImages.map((v) => v.label).join(', ') + '. Use them for composition/environment continuity without re-describing the subject appearance.') : 'No image attached; direct from text only.',
-        'User Japanese Scenario / Memo:',
+        'User Japanese Scenario / Draft:',
         sourceText,
         'Return strictly valid JSON: {"promptEn":"...","translationJa":"..."}'
       ];
       const userPrompt = instructionLines.join('\n');
 
-      let rawContent = '';
-      if (engine === 'qwen') {
-        const userContent = visionImages.length > 0
-          ? visionImages.map((v) => ({ type: 'image_url', image_url: { url: v.dataUrl } })).concat([{ type: 'text', text: userPrompt }])
-          : userPrompt;
+      const parts = visionImages.map((v) => ({
+        inlineData: { mimeType: v.mimeType, data: v.base64 }
+      }));
+      parts.push({ text: DIRECTOR_SYSTEM_PROMPT + '\n\n' + userPrompt });
 
-        const res = await fetch(workerUrl + '/ali/llm/chat', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Relay-Token': state.settings.relayToken.trim(),
-            'X-Ali-Region': state.settings.aliRegion || 'cn',
-            'Authorization': 'Bearer ' + state.settings.dashscopeApiKey.trim()
-          },
-          body: JSON.stringify({
-            model: (state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL).trim(),
-            messages: [
-              { role: 'system', content: DIRECTOR_SYSTEM_PROMPT },
-              { role: 'user', content: userContent }
-            ],
-            response_format: { type: 'json_object' },
-            enable_thinking: false
-          })
-        });
-        const text = await res.text();
-        let data = null;
-        try { data = JSON.parse(text); } catch (e) {}
-        if (!res.ok) {
-          const msg = (data && (data.message || (data.error && data.error.message) || data.error)) || text || ('HTTP ' + res.status);
-          throw new Error('Qwen演出生成エラー (HTTP ' + res.status + '): ' + msg);
-        }
-        const msgContent = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-        rawContent = Array.isArray(msgContent)
-          ? msgContent.map((p) => (typeof p === 'string' ? p : (p.text || ''))).join('\n')
-          : String(msgContent || '');
-      } else {
-        const parts = visionImages.map((v) => ({
-          inlineData: { mimeType: v.mimeType, data: v.base64 }
-        }));
-        parts.push({ text: DIRECTOR_SYSTEM_PROMPT + '\n\n' + userPrompt });
-
-        const res = await fetch(workerUrl + '/gemini/llm/generate', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Relay-Token': state.settings.relayToken.trim(),
-            'Authorization': 'Bearer ' + state.settings.geminiApiKey.trim()
-          },
-          body: JSON.stringify({
-            model: (state.settings.geminiModel || DEFAULT_GEMINI_MODEL).trim(),
-            contents: [{ role: 'user', parts: parts }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
-        });
-        const text = await res.text();
-        let data = null;
-        try { data = JSON.parse(text); } catch (e) {}
-        if (!res.ok) {
-          const msg = (data && ((data.error && data.error.message) || data.message || data.error)) || text || ('HTTP ' + res.status);
-          throw new Error('Gemini演出生成エラー (HTTP ' + res.status + '): ' + msg);
-        }
-        const candParts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-        rawContent = Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
-      }
-
+      const rawContent = await callGeminiLlm(parts, 'application/json');
       const parsed = safeParseDirectorJson(rawContent);
       let finalEn = parsed.promptEn;
       if (!finalEn) {
@@ -4358,8 +4718,7 @@ body {
       renderStudioJaPreview();
       saveStudioDraft();
       updatePromptUndoBtn();
-      const usedLabel = engine === 'qwen' ? 'Qwen' : 'Gemini';
-      showToast('AI演出プロンプトを生成しました（' + usedLabel + ' / 「元に戻す」可）', 'ok');
+      showToast('AI演出プロンプトを生成しました（Gemini / 「元に戻す」可）', 'ok');
     } catch (e) {
       showToast('AI演出生成エラー: ' + (e.message || '不明なエラー'), 'err');
     } finally {
@@ -4420,8 +4779,9 @@ body {
             state.studio.duration = m.defaultDuration;
           }
           if (!m.supportsAudio) state.studio.audio = false;
-          saveStudioDraft();
           renderProviderDynamicControls();
+          recalcTimelineForDuration(state.studio.duration, true, true);
+          saveStudioDraft();
           updateCostUI();
           updateHeaderMeta();
         });
@@ -4443,6 +4803,7 @@ body {
         b.addEventListener('click', () => {
           state.studio.duration = d;
           setActiveSeg('durationPills', d);
+          recalcTimelineForDuration(d, true);
           saveStudioDraft();
           updateCostUI();
         });
@@ -4492,6 +4853,7 @@ body {
         b.addEventListener('click', () => {
           state.studio.duration = d;
           setActiveSeg('durationPills', d);
+          recalcTimelineForDuration(d, true);
           saveStudioDraft();
           updateCostUI();
         });
@@ -4514,10 +4876,16 @@ body {
   function syncAudioStyleUI() {
     const group = document.getElementById('audioStyleFieldGroup');
     const audioRow = document.getElementById('audioToggleRow');
-    if (!group) return;
     const audioVisible = !audioRow || audioRow.style.display !== 'none';
-    group.style.display = (audioVisible && state.studio.audio) ? 'block' : 'none';
-    setActiveSeg('audioStylePills', state.studio.audioStyle || 'ambient_only');
+    const isAudioActive = Boolean(audioVisible && state.studio.audio);
+    if (group) {
+      group.style.display = isAudioActive ? 'block' : 'none';
+      setActiveSeg('audioStylePills', state.studio.audioStyle || 'ambient_only');
+    }
+    const tlAudioOff = document.getElementById('tlAudioOffNote');
+    if (tlAudioOff) {
+      tlAudioOff.style.display = isAudioActive ? 'none' : 'inline-block';
+    }
   }
 
   function setMotionStyle(styleVal, opts) {
@@ -4643,9 +5011,7 @@ body {
 
   function updateCostUI() {
     const provider = PROVIDERS[state.studio.provider] || PROVIDERS.alibaba;
-    const jpy = provider.estimateCostJpy(state.studio, state.settings.fxRate);
-    const usd = provider.estimateCostUsd(state.studio);
-    const unit = provider.getUnitUsd(state.studio);
+    const est = provider.estimateCost(state.studio, state.settings);
     const btn = document.getElementById('generateBtn');
     const sub = document.getElementById('costSubline');
     const specLabel = state.studio.provider === 'fal'
@@ -4653,10 +5019,10 @@ body {
       : (state.studio.resolution + '・' + state.studio.duration + '秒');
 
     if (btn) {
-      btn.textContent = '動画生成を開始（概算 約' + jpy + '円 / ' + specLabel + '）';
+      btn.textContent = '動画生成を開始（概算 ' + est.displayText + ' / ' + specLabel + '）';
     }
     if (sub) {
-      sub.textContent = '概算単価: $' + unit.toFixed(3) + '/秒 × ' + state.studio.duration + '秒 (約$' + usd.toFixed(3) + ') × ' + state.settings.fxRate + '円/USD';
+      sub.textContent = '概算単価: ' + est.breakdownText;
     }
   }
 
@@ -4910,6 +5276,7 @@ body {
     document.getElementById('promptInput').value = state.studio.prompt;
     document.getElementById('projectTagInput').value = state.studio.projectTag;
     setMotionStyle(state.studio.motionStyle || 'subtle', { skipSave: true });
+    recalcTimelineForDuration(state.studio.duration, true, true);
     renderStudioJaPreview();
     updatePromptUndoBtn();
     renderStudioFrame('first');
@@ -4917,6 +5284,274 @@ body {
     renderProjectTagPills();
     updateCostUI();
     updateHeaderMeta();
+  }
+
+  /* ============================================================
+   * Phase 4: Duration-Synced Timeline Builder & Part Picker Modal
+   * ============================================================ */
+  function recalcTimelineForDuration(durationSec, preserveTexts, skipSave) {
+    const tl = state.studio.timeline || createDefaultTimeline(durationSec);
+    const ends = computePresetEndSecs(tl.preset || '3_slow_start', durationSec);
+    const oldPhases = Array.isArray(tl.phases) ? tl.phases : [];
+    tl.phases = ends.map((e, idx) => ({
+      endSec: e,
+      text: (preserveTexts && oldPhases[idx] && typeof oldPhases[idx].text === 'string') ? oldPhases[idx].text : ''
+    }));
+    state.studio.timeline = tl;
+    renderTimelineBuilder();
+    if (!skipSave) saveStudioDraft();
+  }
+
+  function adjustTimelinePhaseBoundary(idx, delta) {
+    const tl = state.studio.timeline;
+    if (!tl || !Array.isArray(tl.phases) || idx < 0 || idx >= tl.phases.length - 1) return;
+    const prevEnd = idx === 0 ? 0 : tl.phases[idx - 1].endSec;
+    const nextEnd = tl.phases[idx + 1].endSec;
+    const minVal = roundHalfSec(prevEnd + 0.5);
+    const maxVal = roundHalfSec(nextEnd - 0.5);
+    const candidate = roundHalfSec(tl.phases[idx].endSec + delta);
+    if (candidate < minVal || candidate > maxVal) return;
+    tl.phases[idx].endSec = candidate;
+    renderTimelineBuilder();
+    saveStudioDraft();
+  }
+
+  function renderTimelineBuilder() {
+    const tl = state.studio.timeline || createDefaultTimeline(state.studio.duration);
+    state.studio.timeline = tl;
+
+    const accLabel = document.getElementById('timelineAccLabel');
+    if (accLabel) accLabel.textContent = '⏱ タイムライン組立（秒数連動・' + state.studio.duration + 's）';
+
+    setActiveSeg('tlPresetPills', tl.preset || '3_slow_start');
+
+    const camInput = document.getElementById('tlCameraInput');
+    if (camInput && camInput.value !== tl.camera) camInput.value = tl.camera || '';
+    const audInput = document.getElementById('tlAudioInput');
+    if (audInput && audInput.value !== tl.audio) audInput.value = tl.audio || '';
+
+    const container = document.getElementById('tlPhasesContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    tl.phases.forEach((phase, idx) => {
+      const startSec = idx === 0 ? 0 : tl.phases[idx - 1].endSec;
+      const endSec = phase.endSec;
+      const isLast = idx === tl.phases.length - 1;
+      const rangeLabel = formatTimelineSec(startSec) + '-' + formatTimelineSec(endSec) + 's';
+
+      const card = document.createElement('div');
+      card.className = 'tl-phase-card';
+
+      const head = document.createElement('div');
+      head.className = 'tl-slot-head';
+
+      const left = document.createElement('div');
+      left.style.display = 'inline-flex';
+      left.style.alignItems = 'center';
+      left.style.gap = '5px';
+
+      const badge = document.createElement('span');
+      badge.className = 'tl-time-badge';
+      badge.textContent = rangeLabel;
+      left.appendChild(badge);
+
+      if (!isLast) {
+        const adjGroup = document.createElement('span');
+        adjGroup.className = 'tl-adj-group';
+        const nextEnd = tl.phases[idx + 1].endSec;
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'tl-adj-btn';
+        minusBtn.textContent = '-0.5s';
+        minusBtn.disabled = roundHalfSec(endSec - 0.5) < roundHalfSec(startSec + 0.5);
+        minusBtn.addEventListener('click', () => adjustTimelinePhaseBoundary(idx, -0.5));
+        adjGroup.appendChild(minusBtn);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'tl-adj-btn';
+        plusBtn.textContent = '+0.5s';
+        plusBtn.disabled = roundHalfSec(endSec + 0.5) > roundHalfSec(nextEnd - 0.5);
+        plusBtn.addEventListener('click', () => adjustTimelinePhaseBoundary(idx, 0.5));
+        adjGroup.appendChild(plusBtn);
+
+        left.appendChild(adjGroup);
+      }
+
+      const pickBtn = document.createElement('button');
+      pickBtn.type = 'button';
+      pickBtn.className = 'btn btn-xs';
+      pickBtn.textContent = '📦 パーツ';
+      pickBtn.addEventListener('click', () => openPartPickerModal('action', 'phase', idx));
+
+      head.appendChild(left);
+      head.appendChild(pickBtn);
+      card.appendChild(head);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'text-area tl-phase-textarea';
+      ta.placeholder = 'フェーズ ' + (idx + 1) + ' の動き・表情（英語パーツ／日本語メモ可）';
+      ta.value = phase.text || '';
+      ta.addEventListener('input', (ev) => {
+        phase.text = ev.target.value;
+        saveStudioDraft();
+      });
+      card.appendChild(ta);
+
+      container.appendChild(card);
+    });
+  }
+
+  function applyTimelineToPrompt() {
+    const tl = state.studio.timeline;
+    if (!tl) return false;
+    const chunks = [];
+    const cam = String(tl.camera || '').trim();
+    if (cam) chunks.push(cam.replace(/[.\s]+$/, '') + '.');
+
+    const phaseLines = [];
+    tl.phases.forEach((ph, idx) => {
+      const txt = String(ph.text || '').trim();
+      if (!txt) return;
+      const startSec = idx === 0 ? 0 : tl.phases[idx - 1].endSec;
+      const range = formatTimelineSec(startSec) + '-' + formatTimelineSec(ph.endSec) + 's';
+      phaseLines.push(range + ': ' + txt.replace(/[.\s]+$/, '') + '.');
+    });
+    if (phaseLines.length > 0) chunks.push(phaseLines.join(' '));
+
+    const audioRow = document.getElementById('audioToggleRow');
+    const audioSupported = !audioRow || audioRow.style.display !== 'none';
+    const aud = String(tl.audio || '').trim();
+    if (audioSupported && state.studio.audio && aud) {
+      chunks.push('Audio: ' + aud.replace(/[.\s]+$/, '') + '.');
+    }
+
+    if (chunks.length === 0) {
+      showToast('タイムラインに動き・カメラ・音声のいずれかを入力してください', 'warn');
+      return false;
+    }
+
+    let assembled = chunks.join(' ').replace(/\s{2,}/g, ' ').trim();
+    if (!/continuous single shot,\s*no scene cuts/i.test(assembled)) {
+      assembled = assembled.replace(/[.,\s]+$/, '') + ', continuous single shot, no scene cuts';
+    }
+
+    const area = document.getElementById('promptInput');
+    const prev = area.value.trim();
+    if (prev && prev !== assembled) {
+      state.studio.promptUndoText = prev;
+    }
+    area.value = assembled;
+    state.studio.prompt = assembled;
+    updatePromptUndoBtn();
+    saveStudioDraft();
+    showToast('タイムラインをプロンプト欄へ反映しました', 'ok');
+    return true;
+  }
+
+  function openPartPickerModal(slot, targetType, phaseIdx) {
+    state.partPickerState = {
+      slot: slot || 'action',
+      targetType: targetType || 'phase',
+      phaseIdx: Number(phaseIdx) || 0,
+      catFilter: 'ALL'
+    };
+    const slotMeta = PART_SLOT_META[state.partPickerState.slot] || PART_SLOT_META.action;
+    document.getElementById('partPickerModalTitle').textContent = '📦 パーツを選択（' + slotMeta.label + '）';
+    renderPartPickerList();
+    document.getElementById('partPickerModal').classList.add('open');
+    syncModalScrollLock();
+  }
+
+  function closePartPickerModal() {
+    document.getElementById('partPickerModal').classList.remove('open');
+    syncModalScrollLock();
+  }
+
+  function applyPickedPartToTimeline(part, mode) {
+    const ps = state.partPickerState;
+    const tl = state.studio.timeline;
+    const val = (part.textEn && part.textEn.trim()) ? part.textEn.trim() : part.labelJa;
+    const mergeVal = (cur) => {
+      const c = String(cur || '').trim();
+      if (mode === 'set' || !c) return val;
+      return /[,、。\s]$/.test(c) ? (c + ' ' + val) : (c + ', ' + val);
+    };
+    if (ps.targetType === 'camera') {
+      tl.camera = mergeVal(tl.camera);
+    } else if (ps.targetType === 'audio') {
+      tl.audio = mergeVal(tl.audio);
+    } else if (tl.phases[ps.phaseIdx]) {
+      tl.phases[ps.phaseIdx].text = mergeVal(tl.phases[ps.phaseIdx].text);
+    }
+    renderTimelineBuilder();
+    saveStudioDraft();
+    closePartPickerModal();
+    showToast('「' + part.labelJa + '」を' + (mode === 'set' ? 'セット' : '追加') + 'しました', 'ok');
+  }
+
+  function renderPartPickerList() {
+    const ps = state.partPickerState;
+    const filterBox = document.getElementById('partPickerCatFilterPills');
+    const cats = [{ id: 'ALL', label: 'すべて' }].concat(PART_CATEGORIES);
+    filterBox.innerHTML = '';
+    cats.forEach((c) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (ps.catFilter === c.id ? ' active' : '');
+      b.textContent = c.label;
+      b.addEventListener('click', () => {
+        ps.catFilter = c.id;
+        renderPartPickerList();
+      });
+      filterBox.appendChild(b);
+    });
+
+    const listEl = document.getElementById('partPickerList');
+    const matched = state.motionParts.filter((p) => {
+      const pSlot = inferMotionPartSlot(p);
+      if (pSlot !== ps.slot) return false;
+      if (ps.catFilter !== 'ALL' && p.category !== ps.catFilter) return false;
+      return true;
+    });
+
+    if (matched.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">該当するパーツがありません。<br>Vaultの「動作パーツ」から追加できます。</div>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    matched.forEach((part) => {
+      const catMeta = PROMPT_GROUP_META[part.category] || PROMPT_GROUP_META.subtle;
+      const card = document.createElement('div');
+      card.className = 'picker-item-card';
+      card.innerHTML =
+        '<div class="prompt-vault-head">' +
+          '<div class="prompt-vault-title">' + escapeHtml(part.labelJa) + '</div>' +
+          '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+        '</div>' +
+        '<div class="prompt-vault-body" style="margin-bottom:6px;">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
+        '<div class="btn-grid-2" data-picker-actions></div>';
+
+      const act = card.querySelector('[data-picker-actions]');
+      const setBtn = document.createElement('button');
+      setBtn.type = 'button';
+      setBtn.className = 'btn btn-primary btn-xs';
+      setBtn.textContent = 'セット';
+      setBtn.addEventListener('click', () => applyPickedPartToTimeline(part, 'set'));
+      act.appendChild(setBtn);
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn btn-xs';
+      addBtn.textContent = '追加';
+      addBtn.addEventListener('click', () => applyPickedPartToTimeline(part, 'append'));
+      act.appendChild(addBtn);
+
+      listEl.appendChild(card);
+    });
   }
 
   /* ============================================================
@@ -4966,8 +5601,7 @@ body {
     }
 
     const provider = PROVIDERS[state.studio.provider] || PROVIDERS.alibaba;
-    const estJpy = provider.estimateCostJpy(state.studio, state.settings.fxRate);
-    const estUsd = provider.estimateCostUsd(state.studio);
+    const estCost = provider.estimateCost(state.studio, state.settings);
     const cleanTag = sanitizeTag(document.getElementById('projectTagInput').value);
     state.studio.projectTag = cleanTag;
     document.getElementById('projectTagInput').value = cleanTag;
@@ -5006,7 +5640,7 @@ body {
       rows.push(['リージョン', state.settings.aliRegion === 'intl' ? 'intl（シンガポール）' : 'cn（中国北京）']);
     }
     rows.push(['プロジェクトタグ', '#' + cleanTag]);
-    rows.push(['概算コスト', '約' + estJpy + '円（約$' + estUsd.toFixed(3) + '）']);
+    rows.push(['概算コスト', estCost.displayText]);
 
     const tableHtml = '<table class="confirm-table">' +
       rows.map((r) => '<tr><th>' + escapeHtml(r[0]) + '</th><td>' + escapeHtml(r[1]) + '</td></tr>').join('') +
@@ -5025,10 +5659,10 @@ body {
 
     if (!ok) return;
 
-    await submitNewVideoJob(estJpy);
+    await submitNewVideoJob(estCost);
   }
 
-  async function submitNewVideoJob(estJpy) {
+  async function submitNewVideoJob(estCost) {
     const genBtn = document.getElementById('generateBtn');
     genBtn.disabled = true;
     genBtn.textContent = '⏳ 画像を最適化して送信中...';
@@ -5100,7 +5734,9 @@ body {
         completedAt: null,
         params: jobParams,
         thumbDataUrl: thumbDataUrl,
-        estimatedCostJpy: estJpy,
+        estimatedCostJpy: estCost.jpyCost,
+        estimatedCostNative: estCost.nativeCost,
+        estimatedCurrency: estCost.currency,
         clipId: null,
         actualWidth: 0,
         actualHeight: 0,
@@ -5260,6 +5896,8 @@ body {
             prompt: liveJob.params.prompt || '',
             promptExtend: Boolean(liveJob.params.promptExtend),
             estimatedCostJpy: Number(liveJob.estimatedCostJpy) || 0,
+            estimatedCostNative: liveJob.estimatedCostNative !== undefined ? Number(liveJob.estimatedCostNative) : undefined,
+            estimatedCurrency: liveJob.estimatedCurrency || '',
             fileSizeBytes: mp4Blob.size,
             createdAt: Date.now()
           };
@@ -5274,6 +5912,11 @@ body {
           liveJob.actualDuration = clipRecord.durationSec;
           liveJob.fileSizeBytes = clipRecord.fileSizeBytes;
 
+          if (liveJob.estimatedCurrency === 'CNY' && isFinite(Number(liveJob.estimatedCostNative))) {
+            state.stats.totalCny = Number(((Number(state.stats.totalCny) || 0) + Number(liveJob.estimatedCostNative)).toFixed(2));
+          } else if (liveJob.estimatedCurrency === 'USD' && isFinite(Number(liveJob.estimatedCostNative))) {
+            state.stats.totalUsd = Number(((Number(state.stats.totalUsd) || 0) + Number(liveJob.estimatedCostNative)).toFixed(3));
+          }
           state.stats.totalJpy = (Number(state.stats.totalJpy) || 0) + (Number(liveJob.estimatedCostJpy) || 0);
           state.stats.successCount = (Number(state.stats.successCount) || 0) + 1;
           saveStats();
@@ -5388,7 +6031,7 @@ body {
               '<span class="elapsed-badge" data-elapsed-job="' + escapeHtml(job.jobId) + '">' + formatElapsed(elapsedMs) + '</span>' +
             '</div>' +
             '<div class="job-meta-line">' + escapeHtml(provTag + modelLabel) + ' / ' + escapeHtml(sizeInfo) + '</div>' +
-            '<div class="job-meta-line">#' + escapeHtml(job.params.projectTag || 'default') + ' / 概算 約' + escapeHtml(job.estimatedCostJpy) + '円' +
+            '<div class="job-meta-line">#' + escapeHtml(job.params.projectTag || 'default') + ' / 概算 ' + escapeHtml(formatDualCost(job.estimatedCostNative, job.estimatedCurrency, job.estimatedCostJpy)) +
               (job.params.audio ? ' / 音声ON' : '') + '</div>' +
             '<div class="job-prompt-snippet">' + escapeHtml(job.params.prompt || '（プロンプトなし）') + '</div>' +
           '</div>' +
@@ -5760,7 +6403,7 @@ body {
     const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : clip.resolution;
     const modelName = getModelDisplayName(clip.provider || 'alibaba', clip.model);
     meta.textContent = dims + ' / ' + clip.durationSec + 's / ' + formatBytesMB(clip.fileSizeBytes) +
-      ' / ' + modelName + ' / 約' + (clip.estimatedCostJpy || 0) + '円';
+      ' / ' + modelName + ' / ' + formatDualCost(clip.estimatedCostNative, clip.estimatedCurrency, clip.estimatedCostJpy);
 
     const url = UrlPool.create('videoModal', clip.videoBlob);
     video.src = url;
@@ -6075,7 +6718,7 @@ body {
             '</div>' +
             '<div class="job-meta-line">' + escapeHtml(dims) + ' / ' + escapeHtml(clip.durationSec) + 's / ' +
               formatBytesMB(clip.fileSizeBytes || (clip.videoBlob ? clip.videoBlob.size : 0)) + '</div>' +
-            '<div class="job-meta-line">' + escapeHtml(provLabel + modelLabel) + ' / 概算 約' + escapeHtml(clip.estimatedCostJpy || 0) + '円</div>' +
+            '<div class="job-meta-line">' + escapeHtml(provLabel + modelLabel) + ' / 概算 ' + escapeHtml(formatDualCost(clip.estimatedCostNative, clip.estimatedCurrency, clip.estimatedCostJpy)) + '</div>' +
             '<div class="job-prompt-snippet">' + escapeHtml(clip.prompt || '（プロンプトなし）') + '</div>' +
           '</div>' +
         '</div>' +
@@ -6145,90 +6788,219 @@ body {
       showToast('翻訳元の本文が空です', 'warn');
       return;
     }
-    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
-    if (!workerUrl || !state.settings.relayToken.trim()) {
-      showToast('Settingsタブで Worker URL と Relay Token を設定してください', 'warn');
-      switchTab('settings');
-      return;
-    }
-    const engine = resolveTextLlmEngine();
-    if (!engine) {
-      showToast('Settingsタブで DashScope または Gemini のAPI Keyを設定してください', 'warn');
-      switchTab('settings');
-      return;
-    }
+    if (!ensureGeminiReady()) return;
 
     btn.disabled = true;
     btn.textContent = '⏳ 翻訳中...';
     try {
-      let rawContent = '';
-      if (engine === 'qwen') {
-        const res = await fetch(workerUrl + '/ali/llm/chat', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Relay-Token': state.settings.relayToken.trim(),
-            'X-Ali-Region': state.settings.aliRegion || 'cn',
-            'Authorization': 'Bearer ' + state.settings.dashscopeApiKey.trim()
-          },
-          body: JSON.stringify({
-            model: (state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL).trim(),
-            messages: [
-              { role: 'system', content: JA_TRANSLATE_SYSTEM_PROMPT },
-              { role: 'user', content: item.body }
-            ],
-            enable_thinking: false
-          })
-        });
-        const text = await res.text();
-        let data = null;
-        try { data = JSON.parse(text); } catch (e) {}
-        if (!res.ok) {
-          const msg = (data && (data.message || (data.error && data.error.message) || data.error)) || text || ('HTTP ' + res.status);
-          throw new Error('Qwen翻訳エラー (HTTP ' + res.status + '): ' + msg);
-        }
-        const msgContent = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-        rawContent = Array.isArray(msgContent)
-          ? msgContent.map((p) => (typeof p === 'string' ? p : (p.text || ''))).join('\n')
-          : String(msgContent || '');
-      } else {
-        const res = await fetch(workerUrl + '/gemini/llm/generate', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Relay-Token': state.settings.relayToken.trim(),
-            'Authorization': 'Bearer ' + state.settings.geminiApiKey.trim()
-          },
-          body: JSON.stringify({
-            model: (state.settings.geminiModel || DEFAULT_GEMINI_MODEL).trim(),
-            contents: [{ role: 'user', parts: [{ text: JA_TRANSLATE_SYSTEM_PROMPT + '\n\n' + item.body }] }],
-            generationConfig: {}
-          })
-        });
-        const text = await res.text();
-        let data = null;
-        try { data = JSON.parse(text); } catch (e) {}
-        if (!res.ok) {
-          const msg = (data && ((data.error && data.error.message) || data.message || data.error)) || text || ('HTTP ' + res.status);
-          throw new Error('Gemini翻訳エラー (HTTP ' + res.status + '): ' + msg);
-        }
-        const candParts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-        rawContent = Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
-      }
-
+      const rawContent = await callGeminiLlm([{ text: JA_TRANSLATE_SYSTEM_PROMPT + '\n\n' + item.body }], '');
       const ja = cleanJaTranslation(rawContent);
       if (!ja) throw new Error('日本語訳が空でした');
       item.translationJa = ja;
       item.summaryJa = ja;
       saveVaultPrompts();
       if (jaArea) jaArea.value = ja;
-      showToast('日本語訳を生成・保存しました', 'ok');
+      showToast('日本語訳を生成・保存しました（Gemini）', 'ok');
     } catch (e) {
       showToast('日本語訳エラー: ' + (e.message || '不明なエラー'), 'err');
     } finally {
       btn.disabled = false;
       btn.textContent = '🔄 再生成';
     }
+  }
+
+  function safeParseDecomposeJson(rawText) {
+    let cleaned = String(rawText || '');
+    cleaned = cleaned.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    cleaned = cleaned.replace(/```(?:json)?\s*/gi, '').replace(/```/g, '').trim();
+
+    let arr = [];
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    const firstBracket = cleaned.indexOf('[');
+    const lastBracket = cleaned.lastIndexOf(']');
+    let candidate = cleaned;
+    if (firstBracket !== -1 && lastBracket > firstBracket && (firstBrace === -1 || firstBracket < firstBrace)) {
+      candidate = cleaned.slice(firstBracket, lastBracket + 1);
+    } else if (firstBrace !== -1 && lastBrace > firstBrace) {
+      candidate = cleaned.slice(firstBrace, lastBrace + 1);
+    }
+
+    try {
+      const parsed = JSON.parse(sanitizeJsonText(candidate));
+      arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.parts) ? parsed.parts : []);
+    } catch (e) {
+      const blocks = candidate.match(/\{[^{}]*\}/g) || [];
+      blocks.forEach((blk) => {
+        const getF = (f) => {
+          const m = blk.match(new RegExp('["\']' + f + '["\']\\s*:\\s*"((?:\\\\[\\s\\S]|[^"\\\\])*)"', 'i'));
+          return m ? unescapeJsonFieldValue(m[1]) : '';
+        };
+        const textEn = getF('textEn');
+        if (textEn) {
+          arr.push({
+            slot: getF('slot'),
+            category: getF('category'),
+            labelJa: getF('labelJa'),
+            textEn: textEn
+          });
+        }
+      });
+    }
+
+    return arr
+      .filter((p) => p && typeof p.textEn === 'string' && p.textEn.trim())
+      .map((p) => {
+        let textEn = String(p.textEn || '').trim();
+        textEn = textEn.replace(/^\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?s\s*:\s*/i, '');
+        textEn = textEn.replace(/^(?:Audio|Sound)\s*:\s*/i, '');
+        textEn = textEn.replace(/,?\s*continuous single shot,\s*no scene cuts\.?$/i, '').trim();
+        const rawSlot = String(p.slot || '').toLowerCase();
+        const slot = ['camera', 'action', 'audio'].includes(rawSlot) ? rawSlot : inferMotionPartSlot({ textEn: textEn, labelJa: p.labelJa });
+        const rawCat = String(p.category || '').toLowerCase();
+        const category = ['subtle', 'expressive', 'cinematic'].includes(rawCat)
+          ? rawCat
+          : (slot === 'camera' ? 'cinematic' : (slot === 'audio' ? 'subtle' : 'expressive'));
+        const labelJa = String(p.labelJa || '').trim().slice(0, 18) || (PART_SLOT_META[slot].label + 'パーツ');
+        return { slot, category, labelJa, textEn };
+      })
+      .filter((p) => p.textEn.length > 0);
+  }
+
+  async function decomposeVaultPrompt(item, btn) {
+    if (!item || !item.body || !item.body.trim()) {
+      showToast('分解元のプロンプト本文が空です', 'warn');
+      return;
+    }
+    if (!ensureGeminiReady()) return;
+
+    btn.disabled = true;
+    btn.textContent = '⏳ 分解中...';
+    try {
+      const rawContent = await callGeminiLlm(
+        [{ text: DECOMPOSE_SYSTEM_PROMPT + '\n\nPrompt to decompose:\n' + item.body }],
+        'application/json'
+      );
+      const extracted = safeParseDecomposeJson(rawContent);
+      if (extracted.length === 0) {
+        throw new Error('有効なパーツを抽出できませんでした');
+      }
+
+      const existingSet = new Set(
+        state.motionParts.map((p) => String(p.textEn || '').trim().toLowerCase())
+      );
+
+      state.decomposeState = {
+        promptItem: item,
+        parts: extracted.map((p) => {
+          const isDup = existingSet.has(p.textEn.trim().toLowerCase());
+          return Object.assign({}, p, { selected: !isDup, isDup: isDup });
+        })
+      };
+
+      document.getElementById('decomposeModalTitle').textContent = '🧩 パーツ分解結果（' + extracted.length + '件）';
+      document.getElementById('decomposeModalSub').textContent = '「' + item.title + '」から抽出したパーツを選択して一括登録できます';
+      renderDecomposeModalList();
+      document.getElementById('decomposeModal').classList.add('open');
+      syncModalScrollLock();
+    } catch (e) {
+      showToast('パーツ分解エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🧩 パーツ分解';
+    }
+  }
+
+  function renderDecomposeModalList() {
+    const listEl = document.getElementById('decomposePartList');
+    const confirmBtn = document.getElementById('decomposeConfirmBtn');
+    const parts = state.decomposeState.parts || [];
+    listEl.innerHTML = '';
+
+    let selectedCount = 0;
+    parts.forEach((p) => {
+      if (p.selected) selectedCount++;
+      const slotMeta = PART_SLOT_META[p.slot] || PART_SLOT_META.action;
+      const catMeta = PROMPT_GROUP_META[p.category] || PROMPT_GROUP_META.subtle;
+
+      const card = document.createElement('div');
+      card.className = 'decompose-item-card' + (p.selected ? '' : ' excluded');
+
+      const head = document.createElement('div');
+      head.className = 'prompt-vault-head';
+
+      const badges = document.createElement('div');
+      badges.className = 'badge-row-inline';
+      badges.innerHTML =
+        '<span class="slot-badge ' + slotMeta.cls + '">' + escapeHtml(slotMeta.label) + '</span>' +
+        '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+        (p.isDup ? '<span class="decomposed-badge">登録済</span>' : '');
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = p.selected ? 'btn btn-primary btn-xs' : 'btn btn-ghost btn-xs';
+      toggleBtn.textContent = p.selected ? '登録する' : '除外';
+      toggleBtn.addEventListener('click', () => {
+        p.selected = !p.selected;
+        renderDecomposeModalList();
+      });
+
+      head.appendChild(badges);
+      head.appendChild(toggleBtn);
+      card.appendChild(head);
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'prompt-vault-title';
+      titleDiv.style.marginTop = '4px';
+      titleDiv.textContent = p.labelJa;
+      card.appendChild(titleDiv);
+
+      const bodyDiv = document.createElement('div');
+      bodyDiv.className = 'prompt-vault-body';
+      bodyDiv.style.marginBottom = '0';
+      bodyDiv.textContent = p.textEn;
+      card.appendChild(bodyDiv);
+
+      listEl.appendChild(card);
+    });
+
+    confirmBtn.textContent = '選択した ' + selectedCount + ' 件を動作パーツへ一括登録';
+    confirmBtn.disabled = selectedCount === 0;
+  }
+
+  function closeDecomposeModal() {
+    document.getElementById('decomposeModal').classList.remove('open');
+    state.decomposeState = { promptItem: null, parts: [] };
+    syncModalScrollLock();
+  }
+
+  function handleConfirmDecomposeModal() {
+    const selected = (state.decomposeState.parts || []).filter((p) => p.selected);
+    if (selected.length === 0) return;
+
+    const now = Date.now();
+    selected.slice().reverse().forEach((p, idx) => {
+      state.motionParts.unshift({
+        id: makeId('mp'),
+        category: p.category,
+        slot: p.slot,
+        labelJa: p.labelJa,
+        textEn: p.textEn,
+        createdAt: now + idx
+      });
+    });
+    saveMotionParts();
+
+    if (state.decomposeState.promptItem) {
+      state.decomposeState.promptItem.decomposedCount = selected.length;
+      saveVaultPrompts();
+    }
+
+    closeDecomposeModal();
+    renderStudioMotionParts();
+    if (state.activeTab === 'vault' && state.vaultSubTab === 'prompts') renderVaultPrompts();
+    if (state.activeTab === 'vault' && state.vaultSubTab === 'parts') renderVaultParts();
+    showToast(selected.length + '件のパーツを動作パーツへ一括登録しました', 'ok');
   }
 
   function renderVaultPrompts() {
@@ -6279,6 +7051,9 @@ body {
       const badgeHtml = gMeta
         ? '<span class="ai-type-badge ' + gMeta.cls + '">' + gMeta.label + '</span>'
         : '';
+      const decompHtml = (Number(item.decomposedCount) > 0)
+        ? '<span class="decomposed-badge">🧩 分解済 (' + Number(item.decomposedCount) + ')</span>'
+        : '';
       const dateHtml = '<span class="vault-date-meta">' + formatCompactDate(item.createdAt) + '</span>';
 
       const card = document.createElement('article');
@@ -6289,19 +7064,19 @@ body {
       head.className = 'prompt-vault-head';
       head.innerHTML =
         '<div class="prompt-vault-title">' + escapeHtml(item.title) + '</div>' +
-        '<div class="vault-head-right">' + badgeHtml + dateHtml + '</div>';
+        '<div class="vault-head-right">' + decompHtml + badgeHtml + dateHtml + '</div>';
       card.appendChild(head);
 
-      // 2. EN Prompt Box (readonly + icon-only expand)
+      // 2. EN Prompt Box (same .prompt-box-wrap + icon-only .prompt-expand-btn as Studio)
       const enWrap = document.createElement('div');
-      enWrap.className = 'vault-box-wrap';
+      enWrap.className = 'prompt-box-wrap';
       const enArea = document.createElement('textarea');
       enArea.className = 'vault-text-box';
       enArea.readOnly = true;
       enArea.value = item.body || '';
       const enExpBtn = document.createElement('button');
       enExpBtn.type = 'button';
-      enExpBtn.className = 'mini-expand-btn';
+      enExpBtn.className = 'prompt-expand-btn';
       enExpBtn.textContent = '⤢';
       enExpBtn.setAttribute('aria-label', '英語プロンプトを拡張');
       enExpBtn.addEventListener('click', () => {
@@ -6326,9 +7101,9 @@ body {
       jaHead.appendChild(regenBtn);
       card.appendChild(jaHead);
 
-      // 4. JA Translation Box (readonly + icon-only expand)
+      // 4. JA Translation Box (same .prompt-box-wrap + icon-only .prompt-expand-btn as Studio)
       const jaWrap = document.createElement('div');
-      jaWrap.className = 'vault-box-wrap';
+      jaWrap.className = 'prompt-box-wrap';
       const jaArea = document.createElement('textarea');
       jaArea.className = 'vault-text-box vault-ja-box';
       jaArea.readOnly = true;
@@ -6336,7 +7111,7 @@ body {
       jaArea.value = item.translationJa || item.summaryJa || '';
       const jaExpBtn = document.createElement('button');
       jaExpBtn.type = 'button';
-      jaExpBtn.className = 'mini-expand-btn';
+      jaExpBtn.className = 'prompt-expand-btn';
       jaExpBtn.textContent = '⤢';
       jaExpBtn.setAttribute('aria-label', '日本語訳を拡張');
       jaExpBtn.addEventListener('click', () => {
@@ -6350,7 +7125,7 @@ body {
 
       regenBtn.addEventListener('click', () => regenerateVaultPromptTranslation(item, regenBtn, jaArea));
 
-      // 5. Compact 3-col + 2-col Action Buttons
+      // 5. Compact 3-col x 2-row Action Buttons
       const row1 = document.createElement('div');
       row1.className = 'btn-grid-3';
       row1.style.marginTop = '8px';
@@ -6358,20 +7133,20 @@ body {
       const appendBtn = document.createElement('button');
       appendBtn.type = 'button';
       appendBtn.className = 'btn btn-primary btn-sm';
-      appendBtn.textContent = '追記';
+      appendBtn.textContent = 'Studioに追加';
       appendBtn.addEventListener('click', () => applyVaultPromptToStudio(item, 'append'));
       row1.appendChild(appendBtn);
 
       const overwriteBtn = document.createElement('button');
       overwriteBtn.type = 'button';
       overwriteBtn.className = 'btn btn-sm';
-      overwriteBtn.textContent = '上書き';
+      overwriteBtn.textContent = '上書き適用';
       overwriteBtn.addEventListener('click', () => applyVaultPromptToStudio(item, 'overwrite'));
       row1.appendChild(overwriteBtn);
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
-      copyBtn.className = 'btn btn-cyan btn-sm';
+      copyBtn.className = 'btn btn-sm';
       copyBtn.textContent = 'コピー';
       copyBtn.addEventListener('click', async () => {
         const ok = await copyTextToClipboard(item.body || '');
@@ -6381,8 +7156,15 @@ body {
       card.appendChild(row1);
 
       const row2 = document.createElement('div');
-      row2.className = 'btn-grid-2';
+      row2.className = 'btn-grid-3';
       row2.style.marginTop = '5px';
+
+      const decompBtn = document.createElement('button');
+      decompBtn.type = 'button';
+      decompBtn.className = 'btn btn-purple btn-sm';
+      decompBtn.textContent = '🧩 パーツ分解';
+      decompBtn.addEventListener('click', () => decomposeVaultPrompt(item, decompBtn));
+      row2.appendChild(decompBtn);
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
@@ -6495,8 +7277,10 @@ body {
    * ============================================================ */
   function renderVaultParts() {
     const filterBox = document.getElementById('vaultPartCatFilterPills');
+    const slotFilterBox = document.getElementById('vaultPartSlotFilterPills');
     const countSub = document.getElementById('vaultPartCountSub');
     const cats = [{ id: 'ALL', label: 'すべて' }].concat(PART_CATEGORIES);
+    const slots = [{ id: 'ALL', label: 'すべて' }].concat(PART_SLOTS);
 
     if (filterBox) {
       filterBox.innerHTML = '';
@@ -6513,9 +7297,26 @@ body {
       });
     }
 
-    const filtered = state.vaultPartCatFilter === 'ALL'
-      ? state.motionParts
-      : state.motionParts.filter((p) => p.category === state.vaultPartCatFilter);
+    if (slotFilterBox) {
+      slotFilterBox.innerHTML = '';
+      slots.forEach((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-btn' + (state.vaultPartSlotFilter === s.id ? ' active' : '');
+        b.textContent = s.label;
+        b.addEventListener('click', () => {
+          state.vaultPartSlotFilter = s.id;
+          renderVaultParts();
+        });
+        slotFilterBox.appendChild(b);
+      });
+    }
+
+    const filtered = state.motionParts.filter((p) => {
+      const catOk = state.vaultPartCatFilter === 'ALL' || p.category === state.vaultPartCatFilter;
+      const slotOk = state.vaultPartSlotFilter === 'ALL' || inferMotionPartSlot(p) === state.vaultPartSlotFilter;
+      return catOk && slotOk;
+    });
 
     if (countSub) countSub.textContent = filtered.length + '件';
 
@@ -6528,12 +7329,16 @@ body {
     listEl.innerHTML = '';
     filtered.forEach((part) => {
       const catMeta = PROMPT_GROUP_META[part.category] || PROMPT_GROUP_META.subtle;
+      const slotMeta = PART_SLOT_META[inferMotionPartSlot(part)] || PART_SLOT_META.action;
       const card = document.createElement('article');
       card.className = 'prompt-vault-card';
       card.innerHTML =
         '<div class="prompt-vault-head">' +
           '<div class="prompt-vault-title">' + escapeHtml(part.labelJa) + '</div>' +
-          '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+          '<div class="badge-row-inline">' +
+            '<span class="slot-badge ' + slotMeta.cls + '">' + escapeHtml(slotMeta.label) + '</span>' +
+            '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+          '</div>' +
         '</div>' +
         '<div class="prompt-vault-body">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
         '<div class="btn-grid-3" data-part-actions></div>';
@@ -6543,13 +7348,13 @@ body {
       const appendBtn = document.createElement('button');
       appendBtn.type = 'button';
       appendBtn.className = 'btn btn-primary btn-sm';
-      appendBtn.textContent = '追記';
+      appendBtn.textContent = 'Studioに追加';
       appendBtn.addEventListener('click', () => {
         const insertVal = (part.textEn && part.textEn.trim()) ? part.textEn.trim() : part.labelJa;
         insertTextIntoPrompt(insertVal, true);
         if (PROMPT_GROUP_META[part.category]) setMotionStyle(part.category);
         switchTab('studio');
-        showToast('「' + part.labelJa + '」をStudioへ追記しました', 'ok');
+        showToast('「' + part.labelJa + '」をStudioへ追加しました', 'ok');
       });
       act.appendChild(appendBtn);
 
@@ -6576,7 +7381,11 @@ body {
     state.partModalCategory = (existingPart && PART_CATEGORY_LABELS[existingPart.category])
       ? existingPart.category
       : (PROMPT_GROUP_META[state.vaultPartCatFilter] ? state.vaultPartCatFilter : (state.studio.motionStyle || 'subtle'));
+    state.partModalSlot = existingPart
+      ? inferMotionPartSlot(existingPart)
+      : (PART_SLOT_META[state.vaultPartSlotFilter] ? state.vaultPartSlotFilter : 'action');
     setActiveSeg('partModalCatPills', state.partModalCategory);
+    setActiveSeg('partModalSlotPills', state.partModalSlot);
     document.getElementById('partModalTitle').textContent = existingPart ? '動作パーツを編集' : '動作パーツを追加';
     document.getElementById('partLabelJaInput').value = existingPart ? existingPart.labelJa : '';
     document.getElementById('partTextEnInput').value = existingPart ? (existingPart.textEn || '') : '';
@@ -6594,6 +7403,7 @@ body {
     const labelJa = document.getElementById('partLabelJaInput').value.trim();
     const textEn = document.getElementById('partTextEnInput').value.trim();
     const category = PART_CATEGORY_LABELS[state.partModalCategory] ? state.partModalCategory : 'subtle';
+    const slot = PART_SLOT_META[state.partModalSlot] ? state.partModalSlot : 'action';
     if (!labelJa) {
       showToast('表示名（日本語）を入力してください', 'warn');
       return;
@@ -6603,6 +7413,7 @@ body {
       const target = state.motionParts.find((p) => p.id === state.editingPartId);
       if (target) {
         target.category = category;
+        target.slot = slot;
         target.labelJa = labelJa;
         target.textEn = textEn || labelJa;
       }
@@ -6611,6 +7422,7 @@ body {
       state.motionParts.unshift({
         id: makeId('mp'),
         category: category,
+        slot: slot,
         labelJa: labelJa,
         textEn: textEn || labelJa,
         createdAt: Date.now()
@@ -6685,13 +7497,16 @@ body {
     document.getElementById('settingSceneflowUrl').value = state.settings.sceneflowUrl || DEFAULT_SCENEFLOW_URL;
 
     setActiveSeg('regionPills', state.settings.aliRegion || 'cn');
-    document.getElementById('fxRateDisplay').textContent = state.settings.fxRate + '円';
+    document.getElementById('fxRateDisplay').textContent = (Number(state.settings.fxRate) || 162) + '円';
+    document.getElementById('cnyFxRateDisplay').textContent = (Number(state.settings.cnyFxRate) || 22) + '円';
     updateToggleBtn('exportSecretsToggleBtn', state.settings.exportIncludeSecrets);
     updateHeaderMeta();
     renderSettingsStats();
   }
 
   function renderSettingsStats() {
+    document.getElementById('totalCnyDisplay').textContent = (Number(state.stats.totalCny) || 0).toFixed(2) + '元';
+    document.getElementById('totalUsdDisplay').textContent = '$' + (Number(state.stats.totalUsd) || 0).toFixed(2);
     document.getElementById('totalCostDisplay').textContent = '¥' + (Number(state.stats.totalJpy) || 0).toLocaleString('ja-JP');
     document.getElementById('totalJobsDisplay').textContent = (Number(state.stats.successCount) || 0) + '件';
     const totalBytes = state.clipsCache.reduce((acc, c) => acc + (Number(c.fileSizeBytes) || (c.videoBlob ? c.videoBlob.size : 0)), 0);
@@ -6762,6 +7577,7 @@ body {
       geminiModel: state.settings.geminiModel,
       sceneflowUrl: state.settings.sceneflowUrl,
       fxRate: state.settings.fxRate,
+      cnyFxRate: state.settings.cnyFxRate,
       exportIncludeSecrets: false
     };
     if (includeSecrets) {
@@ -6816,6 +7632,7 @@ body {
           state.settings.falEndpoints = Object.assign({}, DEFAULT_FAL_ENDPOINTS, s.falEndpoints);
         }
         if (Number(s.fxRate) >= 50 && Number(s.fxRate) <= 400) state.settings.fxRate = Math.round(Number(s.fxRate));
+        if (Number(s.cnyFxRate) >= 10 && Number(s.cnyFxRate) <= 50) state.settings.cnyFxRate = Math.round(Number(s.cnyFxRate));
         if (typeof s.relayToken === 'string' && s.relayToken) state.settings.relayToken = s.relayToken;
         if (typeof s.dashscopeApiKey === 'string' && s.dashscopeApiKey) state.settings.dashscopeApiKey = s.dashscopeApiKey;
         if (typeof s.falApiKey === 'string' && s.falApiKey) state.settings.falApiKey = s.falApiKey;
@@ -6836,6 +7653,7 @@ body {
               translationJa: ja,
               summaryJa: ja,
               body: String(p.body),
+              decomposedCount: Number(p.decomposedCount) || 0,
               createdAt: Number(p.createdAt) || Date.now()
             };
           });
@@ -6847,6 +7665,7 @@ body {
           .map((p) => ({
             id: p.id || makeId('mp'),
             category: migrateMotionPartCategory(p.category),
+            slot: inferMotionPartSlot(p),
             labelJa: String(p.labelJa),
             textEn: String(p.textEn || p.labelJa),
             createdAt: Number(p.createdAt) || Date.now()
@@ -6862,6 +7681,8 @@ body {
         safeSetLS(LS_KEYS.tags, state.recentTags);
       }
       if (data.stats && typeof data.stats === 'object') {
+        state.stats.totalCny = Number(data.stats.totalCny) || 0;
+        state.stats.totalUsd = Number(data.stats.totalUsd) || 0;
         state.stats.totalJpy = Number(data.stats.totalJpy) || 0;
         state.stats.successCount = Number(data.stats.successCount) || 0;
         saveStats();
@@ -7025,6 +7846,7 @@ body {
         }
       }
       renderProviderDynamicControls();
+      recalcTimelineForDuration(state.studio.duration, true, true);
       syncInputModeUI();
       saveStudioDraft();
       updateCostUI();
@@ -7112,6 +7934,36 @@ body {
         state.studio.lastJaPrompt || ''
       );
     });
+    // Phase 4: Timeline Builder
+    bindAccordion('timelineAccBtn', 'timelineAccBody', 'timelineAccChevron');
+    bindSegGroup('tlPresetPills', (val) => {
+      state.studio.timeline.preset = val;
+      recalcTimelineForDuration(state.studio.duration, true);
+    });
+    document.getElementById('tlCameraInput').addEventListener('input', (ev) => {
+      state.studio.timeline.camera = ev.target.value;
+      saveStudioDraft();
+    });
+    document.getElementById('tlAudioInput').addEventListener('input', (ev) => {
+      state.studio.timeline.audio = ev.target.value;
+      saveStudioDraft();
+    });
+    document.getElementById('tlPickCameraBtn').addEventListener('click', () => openPartPickerModal('camera', 'camera', 0));
+    document.getElementById('tlPickAudioBtn').addEventListener('click', () => openPartPickerModal('audio', 'audio', 0));
+    document.getElementById('tlApplyBtn').addEventListener('click', () => applyTimelineToPrompt());
+    document.getElementById('tlApplyAiBtn').addEventListener('click', async () => {
+      const ok = applyTimelineToPrompt();
+      if (ok) await buildAiDirectedPrompt();
+    });
+    document.getElementById('tlClearBtn').addEventListener('click', () => {
+      state.studio.timeline.camera = '';
+      state.studio.timeline.audio = '';
+      state.studio.timeline.phases.forEach((ph) => { ph.text = ''; });
+      renderTimelineBuilder();
+      saveStudioDraft();
+      showToast('タイムラインをクリアしました', 'ok');
+    });
+
     bindAccordion('motionChipsAccBtn', 'motionChipsAccBody', 'motionChipsAccChevron');
     bindSegGroup('studioPartCatPills', (val) => {
       setMotionStyle(val);
@@ -7165,9 +8017,21 @@ body {
     bindSegGroup('partModalCatPills', (val) => {
       state.partModalCategory = val;
     });
+    bindSegGroup('partModalSlotPills', (val) => {
+      state.partModalSlot = val;
+    });
     document.getElementById('partModalCloseBtn').addEventListener('click', closePartModal);
     document.getElementById('partModalCancelBtn').addEventListener('click', closePartModal);
     document.getElementById('partModalSaveBtn').addEventListener('click', handleSavePartModal);
+
+    // Decompose Modal (z=250)
+    document.getElementById('decomposeModalCloseBtn').addEventListener('click', closeDecomposeModal);
+    document.getElementById('decomposeCancelBtn').addEventListener('click', closeDecomposeModal);
+    document.getElementById('decomposeConfirmBtn').addEventListener('click', handleConfirmDecomposeModal);
+
+    // Part Picker Modal (z=260)
+    document.getElementById('partPickerModalCloseBtn').addEventListener('click', closePartPickerModal);
+    document.getElementById('partPickerCancelBtn').addEventListener('click', closePartPickerModal);
 
     // Confirm Modal
     document.getElementById('confirmModalCloseBtn').addEventListener('click', () => closeConfirmModal(null));
@@ -7252,7 +8116,7 @@ body {
     });
     document.getElementById('testHealthBtn').addEventListener('click', runWorkerHealthCheck);
 
-    // FX Rate Stepper
+    // FX Rate Steppers (USD & CNY)
     document.querySelectorAll('[data-fx-delta]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const delta = Number(btn.dataset.fxDelta) || 0;
@@ -7262,19 +8126,28 @@ body {
         saveSettings();
       });
     });
+    document.querySelectorAll('[data-cny-fx-delta]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.cnyFxDelta) || 0;
+        const next = Math.min(50, Math.max(10, (Number(state.settings.cnyFxRate) || 22) + delta));
+        state.settings.cnyFxRate = next;
+        document.getElementById('cnyFxRateDisplay').textContent = next + '円';
+        saveSettings();
+      });
+    });
 
     // Reset Cost
     document.getElementById('resetCostBtn').addEventListener('click', async () => {
       const ok = await openConfirmModal({
         title: '累計コストをリセットしますか？',
-        message: '成功ジョブの累計概算コストと件数カウントを0に戻します（保存クリップは消えません）。',
+        message: '成功ジョブの累計概算コスト（元・USD・円）と件数カウントを0に戻します（保存クリップは消えません）。',
         buttons: [
           { label: 'リセットする', value: true, cls: 'btn-warn' },
           { label: 'キャンセル', value: false, cls: 'btn-ghost' }
         ]
       });
       if (!ok) return;
-      state.stats = { totalJpy: 0, successCount: 0 };
+      state.stats = { totalCny: 0, totalUsd: 0, totalJpy: 0, successCount: 0 };
       saveStats();
       renderSettingsStats();
       showToast('累計コストをリセットしました', 'ok');
@@ -7326,6 +8199,10 @@ body {
         closeVideoModal(false);
       } else if (document.getElementById('confirmModal').classList.contains('open')) {
         closeConfirmModal(null);
+      } else if (document.getElementById('partPickerModal').classList.contains('open')) {
+        closePartPickerModal();
+      } else if (document.getElementById('decomposeModal').classList.contains('open')) {
+        closeDecomposeModal();
       } else if (document.getElementById('partModal').classList.contains('open')) {
         closePartModal();
       } else if (document.getElementById('promptModal').classList.contains('open')) {
