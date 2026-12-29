@@ -230,6 +230,7 @@ body {
   text-decoration: none;
   line-height: 1.2;
   text-align: center;
+  white-space: nowrap;
 }
 
 .btn:active {
@@ -512,6 +513,7 @@ body {
 
 .text-area {
   min-height: 82px;
+  padding-bottom: 24px;
   resize: none;
 }
 
@@ -1172,81 +1174,50 @@ body {
   color: var(--text);
 }
 
-/* Phase 3.5: Prompt Expand/Collapse (Icon-Only, No Native Resize Handle) */
+/* Phase 4.5: Unified SceneFlow Drag-Resize Handle (No Tap Toggle, No Native Resize) */
 .prompt-box-wrap {
   position: relative;
 }
 
 #promptInput {
-  height: 92px;
-  min-height: 92px;
-  padding-bottom: 30px;
+  height: 96px;
+  min-height: 56px;
+  padding-bottom: 24px;
   resize: none;
 }
 
-#promptInput.expanded {
-  height: 240px;
-  min-height: 240px;
-}
-
-.prompt-expand-btn,
-.mini-expand-btn {
+.resize-drag-handle {
   position: absolute;
-  right: 5px;
-  bottom: 5px;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  background: rgba(21, 27, 35, 0.78);
-  color: var(--text-sub);
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-family: inherit;
-  line-height: 1;
+  right: 3px;
+  bottom: 3px;
+  width: 26px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--text-muted);
+  border-radius: 4px;
 }
 
-.prompt-expand-btn:active,
-.mini-expand-btn:active {
-  opacity: 0.72;
+.resize-drag-handle:active {
+  color: var(--accent);
+  background: rgba(59, 130, 246, 0.14);
 }
 
-/* Phase 3.5: Studio JA Translation Preview */
-.studio-ja-preview {
-  margin-top: 6px;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-input);
-  font-size: 0.71rem;
-  color: var(--text-sub);
-  line-height: 1.4;
-  cursor: pointer;
-  word-break: break-word;
-}
-
-.studio-ja-preview.clamped {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Phase 4: Vault Dual-Box (EN Prompt + JA Translation, 74px <-> 190px) */
+/* Phase 4.5: Dual-Box (EN Prompt + JA Translation, Drag-Resizable) */
 .vault-text-box {
   width: 100%;
   height: 74px;
-  min-height: 74px;
+  min-height: 56px;
   background: var(--bg-input);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 6px 8px 28px;
+  padding: 6px 8px 24px;
   font-size: 0.74rem;
   font-family: inherit;
   line-height: 1.38;
@@ -1255,20 +1226,10 @@ body {
   display: block;
 }
 
-.vault-text-box.expanded {
-  height: 190px;
-  min-height: 190px;
-}
-
 .vault-ja-box {
   height: 74px;
-  min-height: 74px;
+  min-height: 56px;
   color: var(--text-sub);
-}
-
-.vault-ja-box.expanded {
-  height: 190px;
-  min-height: 190px;
 }
 
 /* Phase 4: Role Slot Badges & Decomposed Badge */
@@ -1361,9 +1322,9 @@ body {
 .tl-adj-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .tl-phase-textarea {
-  min-height: 46px;
-  height: 48px;
-  padding: 5px 8px;
+  min-height: 56px;
+  height: 62px;
+  padding: 5px 8px 24px;
   font-size: 0.76rem;
   line-height: 1.35;
   resize: none;
@@ -1570,7 +1531,7 @@ body {
     <div class="brand">
       <div class="brand-mark">M</div>
       <span class="brand-title">MotionFlow</span>
-      <span class="brand-badge">Phase 4</span>
+      <span class="brand-badge">Phase 4.5</span>
     </div>
     <div class="header-meta" id="headerProviderMeta">Wan 3.0 / CN</div>
   </header>
@@ -1694,11 +1655,11 @@ body {
       </div>
 
       <div class="field-group" id="audioStyleFieldGroup" style="display:none; margin-top:4px;">
-        <div class="field-label"><span>音声スタイル（BGM混入対策）</span></div>
+        <div class="field-label"><span>音声スタイル（ノイズ・BGM対策）</span></div>
         <div class="seg-group seg-3" id="audioStylePills">
-          <button type="button" class="seg-btn active" data-val="ambient_only">環境音のみ(BGM無)</button>
-          <button type="button" class="seg-btn" data-val="voice_ambient">声＋環境音</button>
-          <button type="button" class="seg-btn" data-val="auto_bgm">BGMおまかせ</button>
+          <button type="button" class="seg-btn active" data-val="voice_ambient">声・息＋環境音</button>
+          <button type="button" class="seg-btn" data-val="ambient_only">環境音のみ</button>
+          <button type="button" class="seg-btn" data-val="auto_bgm">BGMあり</button>
         </div>
       </div>
 
@@ -1745,13 +1706,20 @@ body {
         <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
       </div>
       <div id="refQuickInsertBar" class="ref-quick-bar" style="display:none;"></div>
-      <div class="prompt-box-wrap">
-        <textarea id="promptInput" class="text-area" placeholder="日本語シナリオや動きのメモを書いて「✨ AI演出生成」でタイムライン英語演出へ自動変換できます"></textarea>
-        <button type="button" class="prompt-expand-btn" id="promptExpandBtn" aria-label="プロンプト枠を拡張">⤢</button>
+      <div class="prompt-box-wrap" id="promptInputWrap">
+        <textarea id="promptInput" class="text-area" placeholder="日本語シナリオや動きのメモを書いて「✨ AI演出」でタイムライン英語演出へ自動変換できます"></textarea>
       </div>
-      <div id="studioJaPreviewBox" class="studio-ja-preview clamped" style="display:none;"></div>
+      <div id="studioJaSection" style="display:none;">
+        <div class="vault-ja-head">
+          <span>🇯🇵 日本語訳</span>
+          <button type="button" class="btn btn-xs" id="studioJaRegenBtn">🔄 再生成</button>
+        </div>
+        <div class="prompt-box-wrap" id="studioJaWrap">
+          <textarea id="studioJaPreview" class="vault-text-box vault-ja-box" readonly placeholder="（英語プロンプトを入力後、右上の「再生成」で日本語訳を表示）"></textarea>
+        </div>
+      </div>
       <div class="btn-grid-4" style="margin-top:6px;">
-        <button type="button" class="btn btn-purple btn-sm" id="promptTranslateBtn">✨ AI演出生成</button>
+        <button type="button" class="btn btn-purple btn-sm" id="promptTranslateBtn">✨ AI演出</button>
         <button type="button" class="btn btn-ghost btn-sm" id="promptUndoBtn" disabled>元に戻す</button>
         <button type="button" class="btn btn-ghost btn-sm" id="promptClearBtn">クリア</button>
         <button type="button" class="btn btn-sm" id="promptSaveVaultBtn">Vault保存</button>
@@ -1833,37 +1801,33 @@ body {
     </div>
   </main>
 
-  <!-- ==================== TAB 2: QUEUE ==================== -->
-  <section id="viewQueue" class="tab-view">
+  <!-- ==================== TAB 2: GALLERY ==================== -->
+  <section id="viewGallery" class="tab-view">
     <div class="queue-summary-bar">
       <span id="queueSummaryText">実行中: 0 / 最大6スロット</span>
       <button type="button" class="btn btn-sm btn-ghost" id="queueRefreshPollBtn">今すぐ確認</button>
     </div>
-    <div id="queueList"></div>
+    <div id="queueList" style="display:none;"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">保存済みクリップ</h2>
+        <span class="card-sub" id="galleryClipStats">0件 / 0.0 MB</span>
+      </div>
+      <div class="chip-group" id="galleryTagFilterPills"></div>
+    </div>
+    <div id="galleryClipList"></div>
   </section>
 
   <!-- ==================== TAB 3: VAULT ==================== -->
   <section id="viewVault" class="tab-view">
-    <div class="seg-group seg-3 subtab-bar">
-      <button type="button" class="seg-btn active" id="vaultSubClipsBtn">クリップ一覧</button>
-      <button type="button" class="seg-btn" id="vaultSubPromptsBtn">プロンプト集</button>
+    <div class="seg-group seg-2 subtab-bar">
+      <button type="button" class="seg-btn active" id="vaultSubPromptsBtn">プロンプト集</button>
       <button type="button" class="seg-btn" id="vaultSubPartsBtn">動作パーツ</button>
     </div>
 
-    <!-- Vault Clips -->
-    <div id="vaultClipsPane">
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">プロジェクト絞り込み</h2>
-          <span class="card-sub" id="vaultClipStats">0件 / 0.0 MB</span>
-        </div>
-        <div class="chip-group" id="vaultTagFilterPills"></div>
-      </div>
-      <div id="vaultClipList"></div>
-    </div>
-
     <!-- Vault Prompts -->
-    <div id="vaultPromptsPane" style="display:none;">
+    <div id="vaultPromptsPane">
       <div class="card">
         <div class="card-head">
           <h2 class="card-title">グループ絞り込み</h2>
@@ -1919,7 +1883,14 @@ body {
           <button type="button" class="btn btn-sm" id="toggleRelayTokenBtn">表示</button>
         </div>
       </div>
-      <button type="button" class="btn btn-primary btn-block" id="testHealthBtn">Worker接続テスト（GET /health）</button>
+      <div class="field-group">
+        <div class="field-label"><span>SceneFlow URL（静止画逆送信先）</span></div>
+        <input type="url" id="settingSceneflowUrl" class="text-input" placeholder="https://yongjingxiuhe.github.io/sceneflow/" autocomplete="off">
+      </div>
+      <div class="btn-grid-2" style="margin-top:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="saveRelaySettingsBtn">設定を保存</button>
+        <button type="button" class="btn btn-sm" id="testHealthBtn">接続テスト</button>
+      </div>
       <div id="healthResultBox" class="health-result"></div>
     </section>
 
@@ -1947,6 +1918,7 @@ body {
         <div class="field-label"><span>Qwen-VLモデル名（AI提案用）</span></div>
         <input type="text" id="settingQwenVlModel" class="text-input" placeholder="qwen3-vl-plus" autocomplete="off">
       </div>
+      <button type="button" class="btn btn-primary btn-sm btn-block" id="saveAlibabaSettingsBtn" style="margin-top:8px;">設定を保存</button>
     </section>
 
     <!-- 3. fal.ai Settings -->
@@ -1980,9 +1952,10 @@ body {
             <div class="field-label"><span>Grok Imagine 1.5</span></div>
             <input type="text" id="settingEpGrok" class="text-input" autocomplete="off">
           </div>
-          <button type="button" class="btn btn-ghost btn-block" id="resetFalEndpointsBtn">エンドポイントを初期値に戻す</button>
+          <button type="button" class="btn btn-ghost btn-sm btn-block" id="resetFalEndpointsBtn">エンドポイントを初期値に戻す</button>
         </div>
       </div>
+      <button type="button" class="btn btn-primary btn-sm btn-block" id="saveFalSettingsBtn" style="margin-top:8px;">設定を保存</button>
     </section>
 
     <!-- 4. Gemini Settings (Optional, Collapsible) -->
@@ -2004,19 +1977,15 @@ body {
           <input type="text" id="settingGeminiModel" class="text-input" placeholder="gemini-3.8-flash" autocomplete="off">
           <div class="muted-note">標準: gemini-3.8-flash（低コスト重視時は gemini-3.5-flash-lite も指定可）</div>
         </div>
+        <button type="button" class="btn btn-primary btn-sm btn-block" id="saveGeminiSettingsBtn" style="margin-top:8px;">設定を保存</button>
       </div>
     </section>
 
-    <!-- 5. Cost, Backup & Storage -->
+    <!-- 5. Cost, FX, Backup & Storage -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">5. コスト・バックアップ・ストレージ</h2>
+        <h2 class="card-title">5. コスト・為替レート</h2>
         <span class="card-sub">flow_bridge_db</span>
-      </div>
-
-      <div class="field-group">
-        <div class="field-label"><span>SceneFlow URL（静止画逆送信先）</span></div>
-        <input type="url" id="settingSceneflowUrl" class="text-input" placeholder="https://yongjingxiuhe.github.io/sceneflow/" autocomplete="off">
       </div>
 
       <div class="field-group">
@@ -2048,6 +2017,8 @@ body {
           </div>
         </div>
       </div>
+
+      <button type="button" class="btn btn-primary btn-sm btn-block" id="saveFxSettingsBtn" style="margin:8px 0 10px;">為替レートを保存</button>
 
       <div class="stat-grid">
         <div class="stat-box">
@@ -2105,9 +2076,9 @@ body {
       <span class="tab-icon">🎬</span>
       <span>Studio</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="queue">
-      <span class="tab-icon">⏳</span>
-      <span>Queue</span>
+    <button type="button" class="tab-btn" data-tab="gallery">
+      <span class="tab-icon">🎞️</span>
+      <span>Gallery</span>
       <span class="tab-badge" id="queueTabBadge">0</span>
     </button>
     <button type="button" class="tab-btn" data-tab="vault">
@@ -2143,11 +2114,15 @@ body {
     </div>
     <div class="field-group">
       <div class="field-label"><span>日本語訳</span></div>
-      <textarea id="vaultPromptTranslationInput" class="text-area" style="height:72px; min-height:72px;" placeholder="例：カメラ目線で柔らかく微笑む自然な動き"></textarea>
+      <div class="prompt-box-wrap" id="vaultPromptTranslationWrap">
+        <textarea id="vaultPromptTranslationInput" class="text-area" style="height:76px; min-height:56px;" placeholder="例：カメラ目線で柔らかく微笑む自然な動き"></textarea>
+      </div>
     </div>
     <div class="field-group">
       <div class="field-label"><span>プロンプト本文</span></div>
-      <textarea id="vaultPromptBodyInput" class="text-area" placeholder="動作・表情・カメラワークを記入"></textarea>
+      <div class="prompt-box-wrap" id="vaultPromptBodyWrap">
+        <textarea id="vaultPromptBodyInput" class="text-area" style="height:96px; min-height:56px;" placeholder="動作・表情・カメラワークを記入"></textarea>
+      </div>
     </div>
     <div class="btn-grid-2">
       <button type="button" class="btn btn-ghost" id="promptModalCancelBtn">キャンセル</button>
@@ -2185,7 +2160,9 @@ body {
     </div>
     <div class="field-group">
       <div class="field-label"><span>挿入テキスト（英語推奨）</span></div>
-      <textarea id="partTextEnInput" class="text-area" placeholder="例：slow smooth dolly-in"></textarea>
+      <div class="prompt-box-wrap" id="partTextEnWrap">
+        <textarea id="partTextEnInput" class="text-area" style="height:86px; min-height:56px;" placeholder="例：slow smooth dolly-in"></textarea>
+      </div>
     </div>
     <div class="btn-grid-2">
       <button type="button" class="btn btn-ghost" id="partModalCancelBtn">キャンセル</button>
@@ -2404,7 +2381,9 @@ body {
     { id: 'mp_cin_6', category: 'cinematic', slot: 'action', labelJa: 'ゆっくり前に歩く', textEn: 'walks slowly forward with natural posture', createdAt: 1767000000017 },
     { id: 'mp_aud_1', category: 'subtle', slot: 'audio', labelJa: '波と風の環境音のみ・BGM禁止', textEn: 'natural ambient sound only, gentle ocean waves and soft coastal breeze, strictly no background music, no BGM, no guitar, no melody', createdAt: 1767000000018 },
     { id: 'mp_aud_2', category: 'subtle', slot: 'audio', labelJa: '静かな環境音のみ・BGM禁止', textEn: 'pure quiet natural ambient sound only, faint breathing, strictly no background music, no BGM', createdAt: 1767000000019 },
-    { id: 'mp_aud_3', category: 'subtle', slot: 'audio', labelJa: '環境音のみ・BGM禁止', textEn: 'natural ambient sound only, no background music, no BGM', createdAt: 1767000000020 }
+    { id: 'mp_aud_3', category: 'subtle', slot: 'audio', labelJa: '環境音のみ・BGM禁止', textEn: 'natural ambient sound only, no background music, no BGM', createdAt: 1767000000020 },
+    { id: 'mp_aud_p45_1', category: 'subtle', slot: 'audio', labelJa: '波音＋笑い声・キス音(ノイズ禁止)', textEn: 'clean calm ocean waves in the distance, soft shy giggle and gentle quiet kissing lip sound, crisp intimate natural sound only, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', createdAt: 1767000000021 },
+    { id: 'mp_aud_p45_2', category: 'subtle', slot: 'audio', labelJa: 'クリーンな波音のみ(ノイズ禁止)', textEn: 'clean calm ocean waves only, quiet seaside ambiance, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise', createdAt: 1767000000022 }
   ];
 
   const DECOMPOSE_SYSTEM_PROMPT = [
@@ -2429,11 +2408,14 @@ body {
     '2. Structure the motion cleanly into 2 to 3 time-coded phases matching the requested duration (e.g., "0-2s: ..., 2-5s: ...").',
     '3. Respect the requested motion style:',
     '   - subtle: identity-preserving micro-motion, calm expression, natural breathing/blinking, gentle fabric/ambient movement.',
-    '   - expressive: clear acting beats, head/eye choreography, expressive angle or gaze transition.',
+    '   - expressive: clear acting beats, head/eye choreography, expressive angle or gaze shift.',
     '   - cinematic: deliberate camera choreography (slow dolly, gentle orbit, pan, pull-back reveal) paired with stable subject motion.',
-    '4. Follow the audio directive strictly:',
-    '   - ambient_only: include scene-appropriate natural ambient sound (e.g., soft room tone, breeze, cloth rustle, distant waves) and explicitly include "Strictly no background music, no BGM, no melody."',
-    '   - voice_ambient: include natural voice/breathing and realistic ambient sound without intrusive BGM.',
+    '4. Follow the audio & anti-noise guidelines strictly:',
+    '   - When audio is ON and Audio Directive is "voice_ambient" or "ambient_only":',
+    '     a) AVOID repeating "camera lens" or "Static camera" (which falsely triggers autofocus/gimbal motor hum); instead use natural phrasing such as "Locked-off POV shot" and "viewer".',
+    '     b) NEVER use "wind" or "breeze" in audio descriptions (which triggers low-frequency microphone wind rumble); instead describe clear ambiance (e.g., "clean calm ...") and ALWAYS end the audio directive with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
+    '   - voice_ambient: add an explicit "Audio:" section synchronized with the timeline seconds, clearly specifying vocal/intimate events from the scenario such as laughter ("soft shy giggle"), breathing, and kissing lip sounds ("gentle quiet kissing lip sound") plus clean calm ambiance, ending with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
+    '   - ambient_only: include an "Audio:" section with clean calm scene ambiance only (no wind/breeze), ending with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
     '   - auto_bgm: include fitting natural audio and subtle atmospheric accompaniment.',
     '   - audio_off: omit ALL sound/audio/music descriptions.',
     '5. If multi-reference mode is active, standardize image references strictly as "Image 1", "Image 2", "Image 3", "Image 4".',
@@ -3252,13 +3234,25 @@ body {
 
   const state = {
     activeTab: 'studio',
-    vaultSubTab: 'clips',
-    vaultTagFilter: 'ALL',
+    vaultSubTab: 'prompts',
+    galleryTagFilter: 'ALL',
     vaultPromptGroupFilter: 'ALL',
     vaultPartCatFilter: 'ALL',
     vaultPartSlotFilter: 'ALL',
     studioPartCategory: 'subtle',
     settings: loadInitialSettings(),
+    settingsDirty: {
+      relay: false,
+      alibaba: false,
+      fal: false,
+      gemini: false,
+      fx: false
+    },
+    pendingSettings: {
+      aliRegion: 'cn',
+      fxRate: 162,
+      cnyFxRate: 22
+    },
     stats: Object.assign({ totalCny: 0, totalUsd: 0, totalJpy: 0, successCount: 0 }, safeGetLS(LS_KEYS.stats, {})),
     recentTags: safeGetLS(LS_KEYS.tags, ['default']),
     vaultPrompts: loadInitialVaultPrompts(),
@@ -3276,13 +3270,12 @@ body {
       duration: 5,
       ratio: 'adaptive',
       audio: false,
-      audioStyle: 'ambient_only', // 'ambient_only' | 'voice_ambient' | 'auto_bgm'
-      motionStyle: 'subtle',      // 'subtle' | 'expressive' | 'cinematic'
+      audioStyle: 'voice_ambient', // 'voice_ambient' | 'ambient_only' | 'auto_bgm'
+      motionStyle: 'subtle',       // 'subtle' | 'expressive' | 'cinematic'
       promptExtend: false,
       prompt: '',
       promptUndoText: '',
       lastJaPrompt: '',
-      promptExpanded: false,
       projectTag: 'default',
       aiVisionProvider: 'qwen',
       aiSuggestions: [],
@@ -3386,6 +3379,13 @@ body {
         }
         return p;
       }).filter(Boolean);
+      const existingIds = new Set(normalized.map((p) => p.id));
+      DEFAULT_MOTION_PARTS.forEach((defPart) => {
+        if ((defPart.id === 'mp_aud_p45_1' || defPart.id === 'mp_aud_p45_2') && !existingIds.has(defPart.id)) {
+          normalized.push(Object.assign({}, defPart));
+          migrated = true;
+        }
+      });
       if (migrated) {
         safeSetLS(LS_KEYS.motionParts, normalized);
       }
@@ -3421,10 +3421,10 @@ body {
     else state.studio.duration = validDurs[0];
     if (['adaptive', '9:16', '16:9', '3:4', '1:1'].includes(draft.ratio)) state.studio.ratio = draft.ratio;
     state.studio.audio = Boolean(draft.audio);
-    if (['ambient_only', 'voice_ambient', 'auto_bgm'].includes(draft.audioStyle)) {
+    if (['voice_ambient', 'ambient_only', 'auto_bgm'].includes(draft.audioStyle)) {
       state.studio.audioStyle = draft.audioStyle;
     } else {
-      state.studio.audioStyle = 'ambient_only';
+      state.studio.audioStyle = 'voice_ambient';
     }
     if (['subtle', 'expressive', 'cinematic'].includes(draft.motionStyle)) {
       state.studio.motionStyle = draft.motionStyle;
@@ -3568,6 +3568,108 @@ body {
       return '約$' + Number(nativeCost).toFixed(2) + '（約' + jpy + '円）';
     }
     return '約' + jpy + '円';
+  }
+
+  function formatEstimatedCost(item) {
+    if (!item || typeof item !== 'object') return '約0円';
+    const cur = item.estimatedCurrency;
+    const nat = item.estimatedCostNative;
+    const savedJpy = Number(item.estimatedCostJpy);
+    const usdFx = Number(state.settings && state.settings.fxRate) || 162;
+    const cnyFx = Number(state.settings && state.settings.cnyFxRate) || 22;
+
+    if ((cur === 'CNY' || cur === 'USD') && nat !== undefined && nat !== null && isFinite(Number(nat))) {
+      const rate = cur === 'CNY' ? cnyFx : usdFx;
+      const jpy = (isFinite(savedJpy) && savedJpy > 0) ? savedJpy : Math.round(Number(nat) * rate);
+      return formatDualCost(Number(nat), cur, jpy);
+    }
+
+    const params = item.params || item;
+    const providerKey = params.provider || item.provider || 'alibaba';
+    const modelId = params.model || item.model || '';
+    const resolution = params.resolution || item.resolution || '480P';
+    const duration = Math.max(1, Number(item.durationSec || params.duration || item.actualDuration || 5));
+    const hasAudio = Boolean(params.audio !== undefined ? params.audio : item.hasAudio);
+
+    if (providerKey === 'fal') {
+      const m = FAL_MODELS[modelId] || FAL_MODELS.fal_kling3;
+      const nativeUsd = Number((m.usdPerSec(hasAudio) * duration).toFixed(3));
+      const jpy = (isFinite(savedJpy) && savedJpy > 0) ? savedJpy : Math.round(nativeUsd * usdFx);
+      return formatDualCost(nativeUsd, 'USD', jpy);
+    }
+
+    const region = (state.settings && state.settings.aliRegion) || 'cn';
+    if (region === 'intl') {
+      const unitUsd = PROVIDERS.alibaba.usdPerSec[resolution] || 0.041;
+      const nativeUsd = Number((unitUsd * duration).toFixed(3));
+      const jpy = (isFinite(savedJpy) && savedJpy > 0) ? savedJpy : Math.round(nativeUsd * usdFx);
+      return formatDualCost(nativeUsd, 'USD', jpy);
+    }
+    const unitCny = PROVIDERS.alibaba.cnyPerSec[resolution] || 0.30;
+    const nativeCny = Number((unitCny * duration).toFixed(2));
+    const jpy = (isFinite(savedJpy) && savedJpy > 0) ? savedJpy : Math.round(nativeCny * cnyFx);
+    return formatDualCost(nativeCny, 'CNY', jpy);
+  }
+
+  function attachDragResizeHandle(wrapEl, textareaEl, options) {
+    if (!wrapEl || !textareaEl) return;
+    const opts = options || {};
+    const minHeight = Number(opts.minHeight) || 56;
+    const maxHeight = Number(opts.maxHeight) || 420;
+
+    wrapEl.classList.add('prompt-box-wrap');
+    textareaEl.style.resize = 'none';
+
+    const oldHandle = wrapEl.querySelector(':scope > .resize-drag-handle');
+    if (oldHandle && oldHandle.parentNode) oldHandle.parentNode.removeChild(oldHandle);
+
+    const handle = document.createElement('div');
+    handle.className = 'resize-drag-handle';
+    handle.setAttribute('role', 'separator');
+    handle.setAttribute('aria-label', '上下にドラッグして枠の高さを調整');
+    handle.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">' +
+        '<line x1="4" y1="12" x2="12" y2="4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></line>' +
+        '<line x1="8.5" y1="12" x2="12" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></line>' +
+      '</svg>';
+
+    let dragging = false;
+    let activePointerId = null;
+    let startY = 0;
+    let startH = minHeight;
+
+    handle.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      activePointerId = e.pointerId;
+      startY = e.clientY;
+      const rect = textareaEl.getBoundingClientRect();
+      startH = (rect && rect.height > 0)
+        ? rect.height
+        : (parseFloat(window.getComputedStyle(textareaEl).height) || minHeight);
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      e.preventDefault();
+      const deltaY = e.clientY - startY;
+      const nextH = Math.min(maxHeight, Math.max(minHeight, Math.round(startH + deltaY)));
+      textareaEl.style.height = nextH + 'px';
+    });
+
+    const endDrag = (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      dragging = false;
+      activePointerId = null;
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+    };
+
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+
+    wrapEl.appendChild(handle);
   }
 
   async function copyTextToClipboard(text) {
@@ -3920,6 +4022,40 @@ body {
         resolve(null);
       }
     });
+  }
+
+  async function createPosterBlobFallback(sourceBlobOrDataUrl) {
+    if (!sourceBlobOrDataUrl) return null;
+    let tempUrl = '';
+    const canvas = document.createElement('canvas');
+    try {
+      const srcUrl = (typeof sourceBlobOrDataUrl === 'string')
+        ? sourceBlobOrDataUrl
+        : (tempUrl = UrlPool.create('temp', sourceBlobOrDataUrl));
+      if (!srcUrl) return null;
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error('poster_fallback_img_error'));
+        el.src = srcUrl;
+      });
+      const vw = img.naturalWidth || img.width;
+      const vh = img.naturalHeight || img.height;
+      if (!vw || !vh) return null;
+      const scale = Math.min(1, 640 / Math.max(vw, vh));
+      canvas.width = Math.max(1, Math.round(vw * scale));
+      canvas.height = Math.max(1, Math.round(vh * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return await canvasToJpegBlob(canvas, 0.84);
+    } catch (e) {
+      return null;
+    } finally {
+      if (tempUrl) UrlPool.revoke(tempUrl);
+      releaseCanvas(canvas);
+    }
   }
 
   async function extractVideoFramesAndMeta(mp4Blob, fallbackDuration) {
@@ -4512,15 +4648,18 @@ body {
     return text;
   }
 
-  function ensureAmbientBgmBan(promptEn) {
+  function ensureNoNoiseBgmBan(promptEn) {
     let text = String(promptEn || '').trim();
     if (!text) return '';
-    if (/no background music|no bgm/i.test(text)) return text;
+    const banClause = 'strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise';
+    if (/no mechanical hum/i.test(text) && /no wind noise/i.test(text) && /no bgm/i.test(text)) {
+      return text;
+    }
     const suffixRe = /,?\s*continuous single shot,\s*no scene cuts\.?$/i;
     if (suffixRe.test(text)) {
-      return text.replace(suffixRe, '. Strictly no background music, no BGM, no melody, continuous single shot, no scene cuts');
+      return text.replace(suffixRe, ', ' + banClause + ', continuous single shot, no scene cuts');
     }
-    return text.replace(/[.,\s]+$/, '') + '. Strictly no background music, no BGM, no melody, continuous single shot, no scene cuts';
+    return text.replace(/[.,\s]+$/, '') + ', ' + banClause + ', continuous single shot, no scene cuts';
   }
 
   function safeParseDirectorJson(rawText) {
@@ -4574,17 +4713,45 @@ body {
   }
 
   function renderStudioJaPreview() {
-    const box = document.getElementById('studioJaPreviewBox');
-    if (!box) return;
+    const section = document.getElementById('studioJaSection');
+    const ta = document.getElementById('studioJaPreview');
+    if (!section || !ta) return;
+    const en = String(state.studio.prompt || '').trim();
     const ja = String(state.studio.lastJaPrompt || '').trim();
-    if (!ja) {
-      box.style.display = 'none';
-      box.textContent = '';
-      box.classList.add('clamped');
+    if (!en && !ja) {
+      section.style.display = 'none';
+      ta.value = '';
       return;
     }
-    box.textContent = '🇯🇵 演出訳: ' + ja;
-    box.style.display = 'block';
+    section.style.display = 'block';
+    ta.value = ja;
+  }
+
+  async function regenerateStudioJaTranslation() {
+    const enText = document.getElementById('promptInput').value.trim();
+    if (!enText) {
+      showToast('翻訳元の英語プロンプトが空です', 'warn');
+      return;
+    }
+    if (!ensureGeminiReady()) return;
+
+    const btn = document.getElementById('studioJaRegenBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ 翻訳中...';
+    try {
+      const rawContent = await callGeminiLlm([{ text: JA_TRANSLATE_SYSTEM_PROMPT + '\n\n' + enText }], '');
+      const ja = cleanJaTranslation(rawContent);
+      if (!ja) throw new Error('日本語訳が空でした');
+      state.studio.lastJaPrompt = ja;
+      renderStudioJaPreview();
+      saveStudioDraft();
+      showToast('日本語訳を生成しました（Gemini）', 'ok');
+    } catch (e) {
+      showToast('日本語訳エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🔄 再生成';
+    }
   }
 
   function openGeminiSettingsAccordion() {
@@ -4657,7 +4824,7 @@ body {
       const audioRow = document.getElementById('audioToggleRow');
       const audioSupported = !audioRow || audioRow.style.display !== 'none';
       const audioActive = Boolean(audioSupported && state.studio.audio);
-      const audioMode = audioActive ? (state.studio.audioStyle || 'ambient_only') : 'audio_off';
+      const audioMode = audioActive ? (state.studio.audioStyle || 'voice_ambient') : 'audio_off';
       const durationSec = Number(state.studio.duration) || 5;
       const motionStyle = state.studio.motionStyle || 'subtle';
 
@@ -4685,9 +4852,11 @@ body {
       const instructionLines = [
         'Duration: ' + durationSec + ' seconds (divide motion into 2-3 clear timecoded phases fitting ' + durationSec + 's).',
         'Motion Style: ' + motionStyle + ' (' + (PART_CATEGORY_LABELS[motionStyle] || '自然・安定') + ').',
-        'Audio Directive: ' + audioMode + (audioMode === 'ambient_only'
-          ? ' (Describe realistic scene ambient sound ONLY and explicitly include "Strictly no background music, no BGM, no melody.")'
-          : (audioMode === 'audio_off' ? ' (No audio/sound description at all.)' : '')),
+        'Audio Directive: ' + audioMode + (audioMode === 'voice_ambient'
+          ? ' (Include timeline-synced Audio: section with vocal/breath/giggle/kissing lip sounds from scenario + clean calm ambiance; avoid "camera lens"/"Static camera" repetition and use "Locked-off POV shot"/"viewer"; avoid "wind"/"breeze"; MUST include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".)'
+          : (audioMode === 'ambient_only'
+            ? ' (Clean calm ambiance ONLY; avoid "camera lens"/"Static camera" repetition and use "Locked-off POV shot"/"viewer"; avoid "wind"/"breeze"; MUST include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".)'
+            : (audioMode === 'audio_off' ? ' (No audio/sound description at all.)' : ''))),
         isMultiRef ? 'Input Mode: Wan 3.0 Multi-Reference (refer to images strictly as Image 1, Image 2, Image 3, Image 4).' : 'Input Mode: First/Last Frame I2V.',
         visionImages.length > 0 ? ('Attached visual reference(s): ' + visionImages.map((v) => v.label).join(', ') + '. Use them for composition/environment continuity without re-describing the subject appearance.') : 'No image attached; direct from text only.',
         'User Japanese Scenario / Draft:',
@@ -4707,8 +4876,8 @@ body {
       if (!finalEn) {
         throw new Error('演出プロンプトの生成結果が空でした');
       }
-      if (audioMode === 'ambient_only') {
-        finalEn = ensureAmbientBgmBan(finalEn);
+      if (audioMode === 'voice_ambient' || audioMode === 'ambient_only') {
+        finalEn = ensureNoNoiseBgmBan(finalEn);
       }
 
       state.studio.promptUndoText = sourceText;
@@ -4723,7 +4892,7 @@ body {
       showToast('AI演出生成エラー: ' + (e.message || '不明なエラー'), 'err');
     } finally {
       btn.disabled = false;
-      btn.textContent = '✨ AI演出生成';
+      btn.textContent = '✨ AI演出';
     }
   }
 
@@ -4880,7 +5049,7 @@ body {
     const isAudioActive = Boolean(audioVisible && state.studio.audio);
     if (group) {
       group.style.display = isAudioActive ? 'block' : 'none';
-      setActiveSeg('audioStylePills', state.studio.audioStyle || 'ambient_only');
+      setActiveSeg('audioStylePills', state.studio.audioStyle || 'voice_ambient');
     }
     const tlAudioOff = document.getElementById('tlAudioOffNote');
     if (tlAudioOff) {
@@ -5212,6 +5381,7 @@ body {
       area.value = /\s$/.test(area.value) ? (area.value + snippet + ' ') : (area.value + ' ' + snippet + ' ');
     }
     state.studio.prompt = area.value;
+    renderStudioJaPreview();
     saveStudioDraft();
   }
 
@@ -5390,6 +5560,8 @@ body {
       head.appendChild(pickBtn);
       card.appendChild(head);
 
+      const phaseWrap = document.createElement('div');
+      phaseWrap.className = 'prompt-box-wrap';
       const ta = document.createElement('textarea');
       ta.className = 'text-area tl-phase-textarea';
       ta.placeholder = 'フェーズ ' + (idx + 1) + ' の動き・表情（英語パーツ／日本語メモ可）';
@@ -5398,7 +5570,9 @@ body {
         phase.text = ev.target.value;
         saveStudioDraft();
       });
-      card.appendChild(ta);
+      phaseWrap.appendChild(ta);
+      attachDragResizeHandle(phaseWrap, ta, { minHeight: 56, maxHeight: 420 });
+      card.appendChild(phaseWrap);
 
       container.appendChild(card);
     });
@@ -5445,6 +5619,7 @@ body {
     }
     area.value = assembled;
     state.studio.prompt = assembled;
+    renderStudioJaPreview();
     updatePromptUndoBtn();
     saveStudioDraft();
     showToast('タイムラインをプロンプト欄へ反映しました', 'ok');
@@ -5596,7 +5771,7 @@ body {
     }
     if (countActiveJobs() >= MAX_CONCURRENT_JOBS) {
       showToast('同時実行の上限（' + MAX_CONCURRENT_JOBS + 'スロット）に達しています。完了をお待ちください', 'warn');
-      switchTab('queue');
+      switchTab('gallery');
       return;
     }
 
@@ -5762,8 +5937,8 @@ body {
       state.queue.unshift(jobRecord);
       saveQueue();
       renderProjectTagPills();
-      showToast('タスクを投入しました（Queueで進捗を確認中）', 'ok');
-      switchTab('queue');
+      showToast('タスクを投入しました（Galleryで進捗を確認中）', 'ok');
+      switchTab('gallery');
       ensurePollingRunning();
     } catch (e) {
       showToast('送信エラー: ' + (e.message || '不明なエラー'), 'err');
@@ -5841,7 +6016,7 @@ body {
         if (liveJob.status !== result.status) {
           liveJob.status = result.status;
           saveQueue();
-          if (state.activeTab === 'queue') renderQueueView();
+          if (state.activeTab === 'gallery') renderGalleryView();
         }
         return;
       }
@@ -5856,7 +6031,7 @@ body {
         liveJob.isContentFilter = isFilter;
         saveQueue();
         ensurePollingRunning();
-        if (state.activeTab === 'queue') renderQueueView();
+        if (state.activeTab === 'gallery') renderGalleryView();
         showToast(isFilter ? 'コンテンツフィルターによりブロックされました' : '生成失敗: ' + liveJob.errorCode, 'err');
         return;
       }
@@ -5864,11 +6039,33 @@ body {
       if (result.status === 'SUCCEEDED') {
         liveJob.status = 'DOWNLOADING';
         saveQueue();
-        if (state.activeTab === 'queue') renderQueueView();
+        if (state.activeTab === 'gallery') renderGalleryView();
 
         try {
           const mp4Blob = await provider.fetchMedia(result.videoUrl, state.settings);
           const meta = await extractVideoFramesAndMeta(mp4Blob, liveJob.params.duration);
+
+          // Fallback poster generation if MP4 frame extraction returned null (prevents black MP4 placeholder)
+          if (!meta.posterBlob) {
+            let fallbackSource = null;
+            try {
+              const cachedInputs = await idbGet(openInternalDB, 'job_inputs', liveJob.jobId);
+              if (cachedInputs) {
+                if (cachedInputs.firstFrameBlob) {
+                  fallbackSource = cachedInputs.firstFrameBlob;
+                } else if (Array.isArray(cachedInputs.refImageBlobs)) {
+                  fallbackSource = cachedInputs.refImageBlobs.find((b) => Boolean(b)) || null;
+                }
+              }
+            } catch (e) {}
+            if (!fallbackSource && liveJob.thumbDataUrl) {
+              fallbackSource = liveJob.thumbDataUrl;
+            }
+            if (fallbackSource) {
+              meta.posterBlob = await createPosterBlobFallback(fallbackSource);
+            }
+          }
+
           const allClips = await idbGetAll(openBridgeDB, 'motion_clips');
           const sameTagCount = allClips.filter((c) => c.projectTag === liveJob.params.projectTag).length;
 
@@ -5879,6 +6076,9 @@ body {
 
           const clipRecord = {
             id: clipId,
+            sourceJobId: liveJob.jobId,
+            inputMode: liveJob.params.inputMode || 'first_last',
+            ratio: liveJob.params.ratio || 'adaptive',
             videoBlob: mp4Blob,
             posterBlob: meta.posterBlob || null,
             lastFrameBlob: meta.lastFrameBlob || null,
@@ -5904,14 +6104,6 @@ body {
 
           await idbPut(openBridgeDB, 'motion_clips', clipRecord);
 
-          liveJob.status = 'SUCCEEDED';
-          liveJob.completedAt = Date.now();
-          liveJob.clipId = clipId;
-          liveJob.actualWidth = clipRecord.width;
-          liveJob.actualHeight = clipRecord.height;
-          liveJob.actualDuration = clipRecord.durationSec;
-          liveJob.fileSizeBytes = clipRecord.fileSizeBytes;
-
           if (liveJob.estimatedCurrency === 'CNY' && isFinite(Number(liveJob.estimatedCostNative))) {
             state.stats.totalCny = Number(((Number(state.stats.totalCny) || 0) + Number(liveJob.estimatedCostNative)).toFixed(2));
           } else if (liveJob.estimatedCurrency === 'USD' && isFinite(Number(liveJob.estimatedCostNative))) {
@@ -5919,14 +6111,16 @@ body {
           }
           state.stats.totalJpy = (Number(state.stats.totalJpy) || 0) + (Number(liveJob.estimatedCostJpy) || 0);
           state.stats.successCount = (Number(state.stats.successCount) || 0) + 1;
+
+          // Remove completed job from queue so it lives exclusively in Gallery clips (zero duplicates)
+          state.queue = state.queue.filter((j) => j.jobId !== liveJob.jobId);
           saveStats();
           saveQueue();
           ensurePollingRunning();
           await refreshClipsCache();
-          if (state.activeTab === 'queue') renderQueueView();
-          if (state.activeTab === 'vault') renderVaultView();
+          if (state.activeTab === 'gallery') renderGalleryView();
           if (state.activeTab === 'settings') renderSettingsStats();
-          showToast('動画が完成し、Vaultへ自動保存されました！', 'ok');
+          showToast('動画が完成し、Galleryへ自動保存されました！', 'ok');
         } catch (dlErr) {
           liveJob.status = 'FAILED';
           liveJob.completedAt = Date.now();
@@ -5934,7 +6128,7 @@ body {
           liveJob.errorMessage = dlErr.message || 'MP4の取得または保存に失敗しました';
           saveQueue();
           ensurePollingRunning();
-          if (state.activeTab === 'queue') renderQueueView();
+          if (state.activeTab === 'gallery') renderGalleryView();
           showToast('MP4保存エラー: ' + liveJob.errorMessage, 'err');
         }
       }
@@ -5946,38 +6140,37 @@ body {
   }
 
   /* ============================================================
-   * Render Queue View (No <video> elements! Poster/Thumb only)
+   * Render Gallery View (Top: Active Queue / Bottom: Saved Clips)
    * ============================================================ */
-  async function renderQueueView() {
+  function renderGalleryView() {
+    renderGalleryQueueSection();
+    renderGalleryClipsSection();
+  }
+
+  function renderGalleryQueueSection() {
     UrlPool.revokePool('queueThumbs');
     const summaryEl = document.getElementById('queueSummaryText');
     const listEl = document.getElementById('queueList');
     const activeCount = countActiveJobs();
     summaryEl.textContent = '実行中: ' + activeCount + ' / 最大' + MAX_CONCURRENT_JOBS + 'スロット';
 
-    if (state.queue.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">キューにジョブはありません。<br>Studioタブから動画生成を開始してください。</div>';
+    const visibleJobs = state.queue.filter((j) => j.status !== 'SUCCEEDED');
+    if (visibleJobs.length === 0) {
+      listEl.innerHTML = '';
+      listEl.style.display = 'none';
       return;
     }
 
-    const clipMap = new Map();
-    state.clipsCache.forEach((c) => clipMap.set(c.id, c));
-
+    listEl.style.display = 'block';
     listEl.innerHTML = '';
     const now = Date.now();
 
-    state.queue.forEach((job) => {
+    visibleJobs.forEach((job) => {
       const card = document.createElement('article');
       card.className = 'job-card';
 
       const providerKey = (job.params && job.params.provider) || 'alibaba';
-      const clip = job.clipId ? clipMap.get(job.clipId) : null;
-      let thumbSrc = '';
-      if (clip && clip.posterBlob) {
-        thumbSrc = UrlPool.create('queueThumbs', clip.posterBlob);
-      } else if (job.thumbDataUrl) {
-        thumbSrc = job.thumbDataUrl;
-      }
+      const thumbSrc = job.thumbDataUrl || '';
 
       let statusBadgeHtml = '';
       if (job.status === 'PENDING') {
@@ -5986,8 +6179,6 @@ body {
         statusBadgeHtml = '<span class="status-badge status-running">⏳ 生成中</span>';
       } else if (job.status === 'DOWNLOADING') {
         statusBadgeHtml = '<span class="status-badge status-running">⏳ MP4取得中</span>';
-      } else if (job.status === 'SUCCEEDED') {
-        statusBadgeHtml = '<span class="status-badge status-succeeded">完了</span>';
       } else if (job.status === 'CANCELLED') {
         statusBadgeHtml = '<span class="status-badge status-stopped">キャンセル済</span>';
       } else if (job.status === 'STOPPED') {
@@ -6000,10 +6191,7 @@ body {
         ? (now - (job.startedAt || job.createdAt))
         : ((job.completedAt || job.createdAt) - (job.startedAt || job.createdAt));
 
-      const sizeInfo = job.status === 'SUCCEEDED'
-        ? ((job.actualWidth && job.actualHeight ? (job.actualWidth + '×' + job.actualHeight + ' / ') : '') +
-           (job.actualDuration || job.params.duration) + 's / ' + formatBytesMB(job.fileSizeBytes))
-        : ((providerKey === 'alibaba' ? (job.params.resolution + ' / ') : '') + job.params.duration + 's / ' + job.params.ratio);
+      const sizeInfo = (providerKey === 'alibaba' ? (job.params.resolution + ' / ') : '') + job.params.duration + 's / ' + job.params.ratio;
 
       const thumbHtml = thumbSrc
         ? '<img class="job-thumb" src="' + escapeHtml(thumbSrc) + '" alt="サムネイル">'
@@ -6031,7 +6219,7 @@ body {
               '<span class="elapsed-badge" data-elapsed-job="' + escapeHtml(job.jobId) + '">' + formatElapsed(elapsedMs) + '</span>' +
             '</div>' +
             '<div class="job-meta-line">' + escapeHtml(provTag + modelLabel) + ' / ' + escapeHtml(sizeInfo) + '</div>' +
-            '<div class="job-meta-line">#' + escapeHtml(job.params.projectTag || 'default') + ' / 概算 ' + escapeHtml(formatDualCost(job.estimatedCostNative, job.estimatedCurrency, job.estimatedCostJpy)) +
+            '<div class="job-meta-line">#' + escapeHtml(job.params.projectTag || 'default') + ' / 概算 ' + escapeHtml(formatEstimatedCost(job)) +
               (job.params.audio ? ' / 音声ON' : '') + '</div>' +
             '<div class="job-prompt-snippet">' + escapeHtml(job.params.prompt || '（プロンプトなし）') + '</div>' +
           '</div>' +
@@ -6044,7 +6232,7 @@ body {
       if (job.status === 'PENDING' || job.status === 'RUNNING') {
         const cancelBtn = document.createElement('button');
         cancelBtn.type = 'button';
-        cancelBtn.className = 'btn btn-warn btn-block';
+        cancelBtn.className = 'btn btn-warn btn-sm btn-block';
         cancelBtn.textContent = '生成をキャンセル';
         cancelBtn.addEventListener('click', () => handleCancelJob(job, cancelBtn));
         actionsEl.appendChild(cancelBtn);
@@ -6053,57 +6241,16 @@ body {
         note.className = 'job-note-inline';
         note.textContent = '※Alibabaは待機中(PENDING)のみ中止可／fal.aiは生成中も中止リクエスト送信可（7秒おき自動更新）';
         card.appendChild(note);
-      } else if (job.status === 'SUCCEEDED') {
-        const playBtn = document.createElement('button');
-        playBtn.type = 'button';
-        playBtn.className = 'btn btn-primary btn-sm';
-        playBtn.style.flex = '1 1 45%';
-        playBtn.textContent = '再生';
-        playBtn.addEventListener('click', () => openVideoModalByClipId(job.clipId));
-        actionsEl.appendChild(playBtn);
-
-        const dlBtn = document.createElement('button');
-        dlBtn.type = 'button';
-        dlBtn.className = 'btn btn-sm';
-        dlBtn.style.flex = '1 1 45%';
-        dlBtn.textContent = 'MP4保存';
-        dlBtn.addEventListener('click', () => downloadClipById(job.clipId));
-        actionsEl.appendChild(dlBtn);
-
-        if (providerKey === 'alibaba' && job.params.resolution === '480P') {
-          const upBtn = document.createElement('button');
-          upBtn.type = 'button';
-          upBtn.className = 'btn btn-success btn-sm';
-          upBtn.style.flex = '1 1 45%';
-          upBtn.textContent = '720P本番化';
-          upBtn.addEventListener('click', () => promoteJobTo720P(job));
-          actionsEl.appendChild(upBtn);
-        }
-
-        const nextCutBtn = document.createElement('button');
-        nextCutBtn.type = 'button';
-        nextCutBtn.className = 'btn btn-sm';
-        nextCutBtn.style.flex = '1 1 45%';
-        nextCutBtn.textContent = '最終フレーム→次カット';
-        nextCutBtn.addEventListener('click', () => sendLastFrameToStudioByClipId(job.clipId));
-        actionsEl.appendChild(nextCutBtn);
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'btn btn-danger btn-sm btn-block';
-        delBtn.textContent = '削除';
-        delBtn.addEventListener('click', () => handleDeleteQueueJob(job));
-        actionsEl.appendChild(delBtn);
       } else if (job.status === 'DOWNLOADING') {
         const note = document.createElement('div');
         note.className = 'job-note-inline';
         note.textContent = 'MP4をダウンロードし、サムネイルと最終フレームを抽出中です...';
         card.appendChild(note);
       } else {
+        actionsEl.className = 'btn-grid-2';
         const restoreBtn = document.createElement('button');
         restoreBtn.type = 'button';
         restoreBtn.className = 'btn btn-sm';
-        restoreBtn.style.flex = '1';
         restoreBtn.textContent = '設定をStudioへ戻す';
         restoreBtn.addEventListener('click', () => restoreJobToStudio(job, job.params.resolution));
         actionsEl.appendChild(restoreBtn);
@@ -6111,12 +6258,140 @@ body {
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'btn btn-danger btn-sm';
-        delBtn.style.flex = '1';
         delBtn.textContent = '削除';
         delBtn.addEventListener('click', () => handleDeleteQueueJob(job));
         actionsEl.appendChild(delBtn);
       }
 
+      listEl.appendChild(card);
+    });
+  }
+
+  function renderGalleryClipsSection() {
+    UrlPool.revokePool('vaultThumbs');
+
+    const tags = ['ALL'];
+    const tagSet = new Set();
+    state.clipsCache.forEach((c) => tagSet.add(c.projectTag || 'default'));
+    tagSet.forEach((t) => tags.push(t));
+    if (state.galleryTagFilter !== 'ALL' && !tagSet.has(state.galleryTagFilter)) {
+      state.galleryTagFilter = 'ALL';
+    }
+
+    const filterBox = document.getElementById('galleryTagFilterPills');
+    filterBox.innerHTML = '';
+    tags.forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn' + (state.galleryTagFilter === t ? ' active' : '');
+      btn.textContent = t === 'ALL' ? 'すべて' : ('#' + t);
+      btn.addEventListener('click', () => {
+        state.galleryTagFilter = t;
+        renderGalleryClipsSection();
+      });
+      filterBox.appendChild(btn);
+    });
+
+    const filtered = state.galleryTagFilter === 'ALL'
+      ? state.clipsCache
+      : state.clipsCache.filter((c) => (c.projectTag || 'default') === state.galleryTagFilter);
+
+    const totalBytes = filtered.reduce((acc, c) => acc + (Number(c.fileSizeBytes) || (c.videoBlob ? c.videoBlob.size : 0)), 0);
+    document.getElementById('galleryClipStats').textContent = filtered.length + '件 / ' + formatBytesMB(totalBytes);
+
+    const listEl = document.getElementById('galleryClipList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">保存された動画クリップはありません。<br>Studioタブから生成完了すると自動的にここへ保存されます。</div>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    filtered.forEach((clip) => {
+      const card = document.createElement('article');
+      card.className = 'job-card';
+
+      const thumbUrl = clip.posterBlob ? UrlPool.create('vaultThumbs', clip.posterBlob) : '';
+      const thumbHtml = thumbUrl
+        ? '<img class="job-thumb" src="' + escapeHtml(thumbUrl) + '" alt="クリップサムネイル">'
+        : '<div class="job-thumb-placeholder">MP4</div>';
+
+      const providerKey = clip.provider || 'alibaba';
+      const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : (clip.resolution || 'auto');
+      const modelLabel = getModelDisplayName(providerKey, clip.model);
+      const provLabel = providerKey === 'fal' ? '[fal.ai] ' : '[Wan3] ';
+
+      card.innerHTML =
+        '<div class="job-top">' +
+          thumbHtml +
+          '<div class="job-info">' +
+            '<div class="job-status-row">' +
+              '<span class="status-badge status-succeeded">#' + escapeHtml(clip.projectTag || 'default') + '</span>' +
+              '<span class="card-sub">' + formatTimestamp(clip.createdAt) + '</span>' +
+            '</div>' +
+            '<div class="job-meta-line">' + escapeHtml(dims) + ' / ' + escapeHtml(clip.durationSec) + 's / ' +
+              formatBytesMB(clip.fileSizeBytes || (clip.videoBlob ? clip.videoBlob.size : 0)) + '</div>' +
+            '<div class="job-meta-line">' + escapeHtml(provLabel + modelLabel) + ' / 概算 ' + escapeHtml(formatEstimatedCost(clip)) +
+              (clip.hasAudio ? ' / 音声ON' : '') + '</div>' +
+            '<div class="job-prompt-snippet">' + escapeHtml(clip.prompt || '（プロンプトなし）') + '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Row 1: 再生 / MP4保存 / 最終フレーム→次カット
+      const row1 = document.createElement('div');
+      row1.className = 'btn-grid-3';
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'btn btn-primary btn-sm';
+      playBtn.textContent = '再生';
+      playBtn.addEventListener('click', () => openVideoModal(clip));
+      row1.appendChild(playBtn);
+
+      const dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'btn btn-sm';
+      dlBtn.textContent = 'MP4保存';
+      dlBtn.addEventListener('click', () => triggerClipDownload(clip));
+      row1.appendChild(dlBtn);
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn btn-sm';
+      nextBtn.textContent = '最終→次カット';
+      nextBtn.addEventListener('click', () => sendLastFrameToStudioByClipId(clip.id));
+      row1.appendChild(nextBtn);
+      card.appendChild(row1);
+
+      // Row 2: [720P本番化 (Alibaba 480P only)] / 設定をStudioへ戻す / 削除
+      const canPromote720 = (providerKey === 'alibaba' && clip.resolution === '480P');
+      const row2 = document.createElement('div');
+      row2.className = canPromote720 ? 'btn-grid-3' : 'btn-grid-2';
+      row2.style.marginTop = '5px';
+
+      if (canPromote720) {
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'btn btn-success btn-sm';
+        upBtn.textContent = '720P本番化';
+        upBtn.addEventListener('click', () => restoreClipToStudio(clip, '720P'));
+        row2.appendChild(upBtn);
+      }
+
+      const restoreBtn = document.createElement('button');
+      restoreBtn.type = 'button';
+      restoreBtn.className = 'btn btn-sm';
+      restoreBtn.textContent = '設定をStudioへ戻す';
+      restoreBtn.addEventListener('click', () => restoreClipToStudio(clip));
+      row2.appendChild(restoreBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-danger btn-sm';
+      delBtn.textContent = '削除';
+      delBtn.addEventListener('click', () => handleDeleteGalleryClip(clip));
+      row2.appendChild(delBtn);
+
+      card.appendChild(row2);
       listEl.appendChild(card);
     });
   }
@@ -6140,7 +6415,7 @@ body {
     if (!ok) return;
 
     if (job.status !== 'PENDING' && job.status !== 'RUNNING') {
-      renderQueueView();
+      renderGalleryView();
       return;
     }
 
@@ -6166,7 +6441,7 @@ body {
       job.completedAt = Date.now();
       saveQueue();
       ensurePollingRunning();
-      renderQueueView();
+      renderGalleryView();
       showToast('生成をキャンセルしました', 'warn');
       return;
     }
@@ -6174,7 +6449,7 @@ body {
     if (result && result.alreadyCompleted) {
       showToast('すでに生成完了していたため動画を取得します', 'ok');
       await pollSingleJob(job);
-      if (state.activeTab === 'queue') renderQueueView();
+      if (state.activeTab === 'gallery') renderGalleryView();
       return;
     }
 
@@ -6204,7 +6479,7 @@ body {
       job.completedAt = Date.now();
       saveQueue();
       ensurePollingRunning();
-      renderQueueView();
+      renderGalleryView();
       showToast('タスクの監視を停止しました', 'warn');
     }
   }
@@ -6241,8 +6516,7 @@ body {
     saveQueue();
     try { await idbDelete(openInternalDB, 'job_inputs', job.jobId); } catch (e) {}
     ensurePollingRunning();
-    renderQueueView();
-    if (state.activeTab === 'vault') renderVaultView();
+    renderGalleryView();
     renderSettingsStats();
     showToast('削除しました', 'ok');
   }
@@ -6314,9 +6588,69 @@ body {
     switchTab('studio');
   }
 
-  async function promoteJobTo720P(job) {
-    await restoreJobToStudio(job, '720P');
-    showToast('720P本番設定でStudioへセットしました', 'ok');
+  async function restoreClipToStudio(clip, overrideResolution) {
+    let cached = null;
+    if (clip && clip.sourceJobId) {
+      try {
+        cached = await idbGet(openInternalDB, 'job_inputs', clip.sourceJobId);
+      } catch (e) {}
+    }
+
+    const prov = clip.provider === 'fal' ? 'fal' : 'alibaba';
+    const isMultiRef = prov === 'alibaba' && (clip.inputMode === 'multi_ref' || (cached && cached.inputMode === 'multi_ref'));
+
+    state.studio.provider = prov;
+    state.studio.inputMode = isMultiRef ? 'multi_ref' : 'first_last';
+
+    if (isMultiRef) {
+      state.studio.refImages = [null, null, null, null];
+      const refBlobs = (cached && Array.isArray(cached.refImageBlobs)) ? cached.refImageBlobs : [];
+      let restoredCount = 0;
+      for (let i = 0; i < Math.min(4, refBlobs.length); i++) {
+        if (refBlobs[i]) {
+          try {
+            state.studio.refImages[i] = await readImageMeta(refBlobs[i]);
+            restoredCount++;
+          } catch (e) {}
+        }
+      }
+      if (restoredCount === 0 && clip.posterBlob) {
+        try {
+          state.studio.refImages[0] = await readImageMeta(clip.posterBlob);
+        } catch (e) {}
+      }
+    } else {
+      let firstBlob = (cached && cached.firstFrameBlob) || clip.posterBlob || null;
+      const lastBlob = (cached && cached.lastFrameBlob) || null;
+      if (firstBlob) {
+        await assignStudioFrame('first', firstBlob);
+      } else {
+        showToast('元の開始画像が見つからなかったため設定のみ復元しました', 'warn');
+      }
+      if (lastBlob) {
+        await assignStudioFrame('last', lastBlob);
+      } else {
+        state.studio.lastFrame = null;
+        renderStudioFrame('last');
+      }
+    }
+
+    state.studio.model = clip.model || (prov === 'fal' ? 'fal_kling3' : 'wan3.0-video');
+    if (prov === 'alibaba') {
+      state.studio.resolution = overrideResolution || (['480P', '720P', '1080P'].includes(clip.resolution) ? clip.resolution : '480P');
+    }
+    const allowedDurs = getAllowedDurations(prov, state.studio.model);
+    const clipDur = Math.round(Number(clip.durationSec) || 5);
+    state.studio.duration = allowedDurs.includes(clipDur) ? clipDur : allowedDurs[0];
+    state.studio.ratio = (clip.ratio && ['adaptive', '9:16', '16:9', '3:4', '1:1'].includes(clip.ratio)) ? clip.ratio : 'adaptive';
+    state.studio.audio = Boolean(clip.hasAudio);
+    state.studio.promptExtend = Boolean(clip.promptExtend);
+    state.studio.prompt = clip.prompt || '';
+    state.studio.projectTag = clip.projectTag || 'default';
+    saveStudioDraft();
+    syncStudioControls();
+    switchTab('studio');
+    showToast(overrideResolution === '720P' ? '720P本番設定でStudioへセットしました' : 'クリップの設定をStudioへ戻しました', 'ok');
   }
 
   async function sendLastFrameToStudioByClipId(clipId) {
@@ -6403,7 +6737,7 @@ body {
     const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : clip.resolution;
     const modelName = getModelDisplayName(clip.provider || 'alibaba', clip.model);
     meta.textContent = dims + ' / ' + clip.durationSec + 's / ' + formatBytesMB(clip.fileSizeBytes) +
-      ' / ' + modelName + ' / ' + formatDualCost(clip.estimatedCostNative, clip.estimatedCurrency, clip.estimatedCostJpy);
+      ' / ' + modelName + ' / ' + formatEstimatedCost(clip);
 
     const url = UrlPool.create('videoModal', clip.videoBlob);
     video.src = url;
@@ -6635,134 +6969,22 @@ body {
   }
 
   function renderVaultView() {
-    const isClips = state.vaultSubTab === 'clips';
+    if (state.vaultSubTab !== 'parts') state.vaultSubTab = 'prompts';
     const isPrompts = state.vaultSubTab === 'prompts';
     const isParts = state.vaultSubTab === 'parts';
-    document.getElementById('vaultSubClipsBtn').classList.toggle('active', isClips);
     document.getElementById('vaultSubPromptsBtn').classList.toggle('active', isPrompts);
     document.getElementById('vaultSubPartsBtn').classList.toggle('active', isParts);
-    document.getElementById('vaultClipsPane').style.display = isClips ? 'block' : 'none';
     document.getElementById('vaultPromptsPane').style.display = isPrompts ? 'block' : 'none';
     document.getElementById('vaultPartsPane').style.display = isParts ? 'block' : 'none';
 
-    if (isClips) {
-      renderVaultClips();
-    } else if (isPrompts) {
-      UrlPool.revokePool('vaultThumbs');
+    if (isPrompts) {
       renderVaultPrompts();
     } else {
-      UrlPool.revokePool('vaultThumbs');
       renderVaultParts();
     }
   }
 
-  function renderVaultClips() {
-    UrlPool.revokePool('vaultThumbs');
-
-    const tags = ['ALL'];
-    const tagSet = new Set();
-    state.clipsCache.forEach((c) => tagSet.add(c.projectTag || 'default'));
-    tagSet.forEach((t) => tags.push(t));
-    if (state.vaultTagFilter !== 'ALL' && !tagSet.has(state.vaultTagFilter)) {
-      state.vaultTagFilter = 'ALL';
-    }
-
-    const filterBox = document.getElementById('vaultTagFilterPills');
-    filterBox.innerHTML = '';
-    tags.forEach((t) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip-btn' + (state.vaultTagFilter === t ? ' active' : '');
-      btn.textContent = t === 'ALL' ? 'すべて' : ('#' + t);
-      btn.addEventListener('click', () => {
-        state.vaultTagFilter = t;
-        renderVaultClips();
-      });
-      filterBox.appendChild(btn);
-    });
-
-    const filtered = state.vaultTagFilter === 'ALL'
-      ? state.clipsCache
-      : state.clipsCache.filter((c) => (c.projectTag || 'default') === state.vaultTagFilter);
-
-    const totalBytes = filtered.reduce((acc, c) => acc + (Number(c.fileSizeBytes) || (c.videoBlob ? c.videoBlob.size : 0)), 0);
-    document.getElementById('vaultClipStats').textContent = filtered.length + '件 / ' + formatBytesMB(totalBytes);
-
-    const listEl = document.getElementById('vaultClipList');
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">保存された動画クリップはありません。<br>生成完了したクリップは自動的にここへ保存されます。</div>';
-      return;
-    }
-
-    listEl.innerHTML = '';
-    filtered.forEach((clip) => {
-      const card = document.createElement('article');
-      card.className = 'job-card';
-
-      const thumbUrl = clip.posterBlob ? UrlPool.create('vaultThumbs', clip.posterBlob) : '';
-      const thumbHtml = thumbUrl
-        ? '<img class="job-thumb" src="' + escapeHtml(thumbUrl) + '" alt="クリップサムネイル">'
-        : '<div class="job-thumb-placeholder">MP4</div>';
-
-      const dims = (clip.width && clip.height) ? (clip.width + '×' + clip.height) : clip.resolution;
-      const modelLabel = getModelDisplayName(clip.provider || 'alibaba', clip.model);
-      const provLabel = clip.provider === 'fal' ? '[fal.ai] ' : '[Wan3] ';
-
-      card.innerHTML =
-        '<div class="job-top">' +
-          thumbHtml +
-          '<div class="job-info">' +
-            '<div class="job-status-row">' +
-              '<span class="status-badge status-succeeded">#' + escapeHtml(clip.projectTag || 'default') + '</span>' +
-              '<span class="card-sub">' + formatTimestamp(clip.createdAt) + '</span>' +
-            '</div>' +
-            '<div class="job-meta-line">' + escapeHtml(dims) + ' / ' + escapeHtml(clip.durationSec) + 's / ' +
-              formatBytesMB(clip.fileSizeBytes || (clip.videoBlob ? clip.videoBlob.size : 0)) + '</div>' +
-            '<div class="job-meta-line">' + escapeHtml(provLabel + modelLabel) + ' / 概算 ' + escapeHtml(formatDualCost(clip.estimatedCostNative, clip.estimatedCurrency, clip.estimatedCostJpy)) + '</div>' +
-            '<div class="job-prompt-snippet">' + escapeHtml(clip.prompt || '（プロンプトなし）') + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="btn-row" data-clip-actions></div>';
-
-      const actionsEl = card.querySelector('[data-clip-actions]');
-
-      const playBtn = document.createElement('button');
-      playBtn.type = 'button';
-      playBtn.className = 'btn btn-primary btn-sm';
-      playBtn.style.flex = '1 1 45%';
-      playBtn.textContent = '再生';
-      playBtn.addEventListener('click', () => openVideoModal(clip));
-      actionsEl.appendChild(playBtn);
-
-      const dlBtn = document.createElement('button');
-      dlBtn.type = 'button';
-      dlBtn.className = 'btn btn-sm';
-      dlBtn.style.flex = '1 1 45%';
-      dlBtn.textContent = 'MP4保存';
-      dlBtn.addEventListener('click', () => triggerClipDownload(clip));
-      actionsEl.appendChild(dlBtn);
-
-      const nextBtn = document.createElement('button');
-      nextBtn.type = 'button';
-      nextBtn.className = 'btn btn-sm';
-      nextBtn.style.flex = '1 1 45%';
-      nextBtn.textContent = '最終フレームを次カットへ';
-      nextBtn.addEventListener('click', () => sendLastFrameToStudioByClipId(clip.id));
-      actionsEl.appendChild(nextBtn);
-
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'btn btn-danger btn-sm';
-      delBtn.style.flex = '1 1 45%';
-      delBtn.textContent = '削除';
-      delBtn.addEventListener('click', () => handleDeleteVaultClip(clip));
-      actionsEl.appendChild(delBtn);
-
-      listEl.appendChild(card);
-    });
-  }
-
-  async function handleDeleteVaultClip(clip) {
+  async function handleDeleteGalleryClip(clip) {
     const ok = await openConfirmModal({
       title: 'クリップを削除しますか？',
       message: '#' + (clip.projectTag || 'default') + ' の動画クリップ（' + formatBytesMB(clip.fileSizeBytes) + '）をIndexedDBから完全に削除します。',
@@ -6774,8 +6996,11 @@ body {
     if (!ok) return;
     try {
       await idbDelete(openBridgeDB, 'motion_clips', clip.id);
+      if (clip.sourceJobId) {
+        try { await idbDelete(openInternalDB, 'job_inputs', clip.sourceJobId); } catch (e) {}
+      }
       await refreshClipsCache();
-      renderVaultClips();
+      renderGalleryClipsSection();
       renderSettingsStats();
       showToast('クリップを削除しました', 'ok');
     } catch (e) {
@@ -7067,25 +7292,15 @@ body {
         '<div class="vault-head-right">' + decompHtml + badgeHtml + dateHtml + '</div>';
       card.appendChild(head);
 
-      // 2. EN Prompt Box (same .prompt-box-wrap + icon-only .prompt-expand-btn as Studio)
+      // 2. EN Prompt Box (SceneFlow drag-resize handle)
       const enWrap = document.createElement('div');
       enWrap.className = 'prompt-box-wrap';
       const enArea = document.createElement('textarea');
       enArea.className = 'vault-text-box';
       enArea.readOnly = true;
       enArea.value = item.body || '';
-      const enExpBtn = document.createElement('button');
-      enExpBtn.type = 'button';
-      enExpBtn.className = 'prompt-expand-btn';
-      enExpBtn.textContent = '⤢';
-      enExpBtn.setAttribute('aria-label', '英語プロンプトを拡張');
-      enExpBtn.addEventListener('click', () => {
-        const exp = enArea.classList.toggle('expanded');
-        enExpBtn.textContent = exp ? '⤡' : '⤢';
-        enExpBtn.setAttribute('aria-label', exp ? '英語プロンプトを収納' : '英語プロンプトを拡張');
-      });
       enWrap.appendChild(enArea);
-      enWrap.appendChild(enExpBtn);
+      attachDragResizeHandle(enWrap, enArea, { minHeight: 56, maxHeight: 420 });
       card.appendChild(enWrap);
 
       // 3. JA Translation Header + Regenerate button
@@ -7101,7 +7316,7 @@ body {
       jaHead.appendChild(regenBtn);
       card.appendChild(jaHead);
 
-      // 4. JA Translation Box (same .prompt-box-wrap + icon-only .prompt-expand-btn as Studio)
+      // 4. JA Translation Box (SceneFlow drag-resize handle)
       const jaWrap = document.createElement('div');
       jaWrap.className = 'prompt-box-wrap';
       const jaArea = document.createElement('textarea');
@@ -7109,18 +7324,8 @@ body {
       jaArea.readOnly = true;
       jaArea.placeholder = '（日本語訳なし — 右上の「再生成」で自動翻訳）';
       jaArea.value = item.translationJa || item.summaryJa || '';
-      const jaExpBtn = document.createElement('button');
-      jaExpBtn.type = 'button';
-      jaExpBtn.className = 'prompt-expand-btn';
-      jaExpBtn.textContent = '⤢';
-      jaExpBtn.setAttribute('aria-label', '日本語訳を拡張');
-      jaExpBtn.addEventListener('click', () => {
-        const exp = jaArea.classList.toggle('expanded');
-        jaExpBtn.textContent = exp ? '⤡' : '⤢';
-        jaExpBtn.setAttribute('aria-label', exp ? '日本語訳を収納' : '日本語訳を拡張');
-      });
       jaWrap.appendChild(jaArea);
-      jaWrap.appendChild(jaExpBtn);
+      attachDragResizeHandle(jaWrap, jaArea, { minHeight: 56, maxHeight: 420 });
       card.appendChild(jaWrap);
 
       regenBtn.addEventListener('click', () => regenerateVaultPromptTranslation(item, regenBtn, jaArea));
@@ -7482,6 +7687,25 @@ body {
     }
   }
 
+  const SETTINGS_SAVE_META = {
+    relay: { btnId: 'saveRelaySettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
+    alibaba: { btnId: 'saveAlibabaSettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
+    fal: { btnId: 'saveFalSettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
+    gemini: { btnId: 'saveGeminiSettingsBtn', cleanLabel: '設定を保存', dirtyLabel: '設定を保存（未保存）' },
+    fx: { btnId: 'saveFxSettingsBtn', cleanLabel: '為替レートを保存', dirtyLabel: '為替レートを保存（未保存）' }
+  };
+
+  function setSettingsSectionDirty(sectionKey, isDirty) {
+    state.settingsDirty[sectionKey] = Boolean(isDirty);
+    const meta = SETTINGS_SAVE_META[sectionKey];
+    if (!meta) return;
+    const btn = document.getElementById(meta.btnId);
+    if (!btn) return;
+    btn.classList.toggle('btn-warn', Boolean(isDirty));
+    btn.classList.toggle('btn-primary', !isDirty);
+    btn.textContent = isDirty ? meta.dirtyLabel : meta.cleanLabel;
+  }
+
   function syncSettingsUI() {
     document.getElementById('settingWorkerUrl').value = state.settings.workerUrl || DEFAULT_WORKER_URL;
     document.getElementById('settingRelayToken').value = state.settings.relayToken || '';
@@ -7496,10 +7720,15 @@ body {
     document.getElementById('settingGeminiModel').value = state.settings.geminiModel || DEFAULT_GEMINI_MODEL;
     document.getElementById('settingSceneflowUrl').value = state.settings.sceneflowUrl || DEFAULT_SCENEFLOW_URL;
 
-    setActiveSeg('regionPills', state.settings.aliRegion || 'cn');
-    document.getElementById('fxRateDisplay').textContent = (Number(state.settings.fxRate) || 162) + '円';
-    document.getElementById('cnyFxRateDisplay').textContent = (Number(state.settings.cnyFxRate) || 22) + '円';
+    state.pendingSettings.aliRegion = state.settings.aliRegion || 'cn';
+    state.pendingSettings.fxRate = Number(state.settings.fxRate) || 162;
+    state.pendingSettings.cnyFxRate = Number(state.settings.cnyFxRate) || 22;
+
+    setActiveSeg('regionPills', state.pendingSettings.aliRegion);
+    document.getElementById('fxRateDisplay').textContent = state.pendingSettings.fxRate + '円';
+    document.getElementById('cnyFxRateDisplay').textContent = state.pendingSettings.cnyFxRate + '円';
     updateToggleBtn('exportSecretsToggleBtn', state.settings.exportIncludeSecrets);
+    Object.keys(SETTINGS_SAVE_META).forEach((k) => setSettingsSectionDirty(k, false));
     updateHeaderMeta();
     renderSettingsStats();
   }
@@ -7517,7 +7746,10 @@ body {
   async function runWorkerHealthCheck() {
     const box = document.getElementById('healthResultBox');
     const btn = document.getElementById('testHealthBtn');
-    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    const inputWorkerUrl = document.getElementById('settingWorkerUrl').value;
+    const inputRelayToken = document.getElementById('settingRelayToken').value;
+    const workerUrl = normalizeWorkerUrl(inputWorkerUrl);
+    const unsavedNote = state.settingsDirty.relay ? '\n※未保存の入力値でテストしました（確定するには「設定を保存」を押してください）' : '';
 
     if (!workerUrl) {
       box.className = 'health-result show err';
@@ -7526,14 +7758,14 @@ body {
     }
 
     btn.disabled = true;
-    btn.textContent = '⏳ 接続テスト中...';
+    btn.textContent = '⏳ テスト中...';
     box.className = 'health-result';
     box.textContent = '';
 
     try {
       const headers = {};
-      if (state.settings.relayToken.trim()) {
-        headers['X-Relay-Token'] = state.settings.relayToken.trim();
+      if (inputRelayToken.trim()) {
+        headers['X-Relay-Token'] = inputRelayToken.trim();
       }
       const res = await fetch(workerUrl + '/health', {
         method: 'GET',
@@ -7546,24 +7778,24 @@ body {
       if (res.ok) {
         const phaseInfo = parsed && parsed.phase ? (' [phase: ' + parsed.phase + ']') : '';
         box.className = 'health-result show ok';
-        box.textContent = '接続成功 (HTTP ' + res.status + ')' + phaseInfo + '\n' + (parsed ? JSON.stringify(parsed, null, 2) : text);
+        box.textContent = '接続成功 (HTTP ' + res.status + ')' + phaseInfo + '\n' + (parsed ? JSON.stringify(parsed, null, 2) : text) + unsavedNote;
         showToast('Worker接続テスト成功' + phaseInfo, 'ok');
       } else if (res.status === 401 || res.status === 403) {
         box.className = 'health-result show err';
-        box.textContent = '認証エラー (HTTP ' + res.status + '): X-Relay-Token が一致しません。\nレスポンス: ' + text.slice(0, 200);
+        box.textContent = '認証エラー (HTTP ' + res.status + '): X-Relay-Token が一致しません。\nレスポンス: ' + text.slice(0, 200) + unsavedNote;
         showToast('認証エラー (HTTP ' + res.status + ')', 'err');
       } else {
         box.className = 'health-result show err';
-        box.textContent = 'HTTP ' + res.status + ' エラー\nレスポンス: ' + text.slice(0, 300);
+        box.textContent = 'HTTP ' + res.status + ' エラー\nレスポンス: ' + text.slice(0, 300) + unsavedNote;
         showToast('Workerエラー (HTTP ' + res.status + ')', 'err');
       }
     } catch (e) {
       box.className = 'health-result show err';
-      box.textContent = 'ネットワークまたはCORSエラーが発生しました。\nURL・通信環境・WorkerのCORS許可設定をご確認ください。\n詳細: ' + (e.message || String(e));
+      box.textContent = 'ネットワークまたはCORSエラーが発生しました。\nURL・通信環境・WorkerのCORS許可設定をご確認ください。\n詳細: ' + (e.message || String(e)) + unsavedNote;
       showToast('Workerへ接続できませんでした', 'err');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Worker接続テスト（GET /health）';
+      btn.textContent = '接続テスト';
     }
   }
 
@@ -7701,29 +7933,30 @@ body {
    * Navigation
    * ============================================================ */
   async function switchTab(tabName) {
-    state.activeTab = tabName;
+    const resolved = tabName === 'queue' ? 'gallery' : tabName;
+    state.activeTab = resolved;
     const map = {
       studio: 'viewStudio',
-      queue: 'viewQueue',
+      gallery: 'viewGallery',
       vault: 'viewVault',
       settings: 'viewSettings'
     };
     Object.keys(map).forEach((k) => {
       const el = document.getElementById(map[k]);
-      if (el) el.classList.toggle('active', k === tabName);
+      if (el) el.classList.toggle('active', k === resolved);
     });
     document.querySelectorAll('.bottom-tabs .tab-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
+      btn.classList.toggle('active', btn.dataset.tab === resolved);
     });
 
-    if (tabName === 'queue') {
+    if (resolved === 'gallery') {
       await refreshClipsCache();
-      renderQueueView();
-    } else if (tabName === 'vault') {
+      renderGalleryView();
+    } else if (resolved === 'vault') {
       UrlPool.revokePool('queueThumbs');
-      await refreshClipsCache();
+      UrlPool.revokePool('vaultThumbs');
       renderVaultView();
-    } else if (tabName === 'settings') {
+    } else if (resolved === 'settings') {
       UrlPool.revokePool('queueThumbs');
       UrlPool.revokePool('vaultThumbs');
       await refreshClipsCache();
@@ -7893,21 +8126,19 @@ body {
     bindSegGroup('studioMotionStylePills', (val) => {
       setMotionStyle(val);
     });
+    // Attach SceneFlow drag-resize handles to static textareas (Studio EN, Studio JA, Modals)
+    attachDragResizeHandle(document.getElementById('promptInputWrap'), document.getElementById('promptInput'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('studioJaWrap'), document.getElementById('studioJaPreview'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('vaultPromptTranslationWrap'), document.getElementById('vaultPromptTranslationInput'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('vaultPromptBodyWrap'), document.getElementById('vaultPromptBodyInput'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('partTextEnWrap'), document.getElementById('partTextEnInput'), { minHeight: 56, maxHeight: 420 });
+
     document.getElementById('promptInput').addEventListener('input', (ev) => {
       state.studio.prompt = ev.target.value;
+      renderStudioJaPreview();
       saveStudioDraft();
     });
-    document.getElementById('promptExpandBtn').addEventListener('click', () => {
-      const area = document.getElementById('promptInput');
-      const btn = document.getElementById('promptExpandBtn');
-      const expanded = area.classList.toggle('expanded');
-      state.studio.promptExpanded = expanded;
-      btn.textContent = expanded ? '⤡' : '⤢';
-      btn.setAttribute('aria-label', expanded ? 'プロンプト枠を収納' : 'プロンプト枠を拡張');
-    });
-    document.getElementById('studioJaPreviewBox').addEventListener('click', () => {
-      document.getElementById('studioJaPreviewBox').classList.toggle('clamped');
-    });
+    document.getElementById('studioJaRegenBtn').addEventListener('click', regenerateStudioJaTranslation);
     document.getElementById('promptTranslateBtn').addEventListener('click', buildAiDirectedPrompt);
     document.getElementById('promptUndoBtn').addEventListener('click', () => {
       if (!state.studio.promptUndoText) return;
@@ -7982,18 +8213,14 @@ body {
     // Generate CTA
     document.getElementById('generateBtn').addEventListener('click', handleGenerateClick);
 
-    // Queue Controls
+    // Gallery Queue Refresh
     document.getElementById('queueRefreshPollBtn').addEventListener('click', async () => {
       showToast('実行中タスクを確認しています...', '');
       await pollAllActiveJobs();
-      renderQueueView();
+      renderGalleryView();
     });
 
-    // Vault Subtabs & Add Buttons
-    document.getElementById('vaultSubClipsBtn').addEventListener('click', () => {
-      state.vaultSubTab = 'clips';
-      renderVaultView();
-    });
+    // Vault Subtabs (Prompts & Parts only) & Add Buttons
     document.getElementById('vaultSubPromptsBtn').addEventListener('click', () => {
       state.vaultSubTab = 'prompts';
       renderVaultView();
@@ -8052,56 +8279,66 @@ body {
       if (state.activeVideoClip) triggerClipDownload(state.activeVideoClip);
     });
 
-    // Settings Inputs
-    document.getElementById('settingWorkerUrl').addEventListener('input', (ev) => {
-      state.settings.workerUrl = ev.target.value;
-      saveSettings();
+    // Settings Inputs (Dirty Tracking -> Explicit Save Buttons per Section)
+    ['settingWorkerUrl', 'settingRelayToken', 'settingSceneflowUrl'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => setSettingsSectionDirty('relay', true));
     });
-    document.getElementById('settingRelayToken').addEventListener('input', (ev) => {
-      state.settings.relayToken = ev.target.value;
+    document.getElementById('saveRelaySettingsBtn').addEventListener('click', () => {
+      state.settings.workerUrl = document.getElementById('settingWorkerUrl').value.trim() || DEFAULT_WORKER_URL;
+      state.settings.relayToken = document.getElementById('settingRelayToken').value;
+      state.settings.sceneflowUrl = document.getElementById('settingSceneflowUrl').value.trim() || DEFAULT_SCENEFLOW_URL;
       saveSettings();
+      setSettingsSectionDirty('relay', false);
+      showToast('Relay設定を保存しました', 'ok');
     });
-    document.getElementById('settingApiKey').addEventListener('input', (ev) => {
-      state.settings.dashscopeApiKey = ev.target.value;
-      saveSettings();
+
+    ['settingApiKey', 'settingQwenVlModel'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => setSettingsSectionDirty('alibaba', true));
     });
-    document.getElementById('settingQwenVlModel').addEventListener('input', (ev) => {
-      state.settings.qwenVlModel = ev.target.value;
-      saveSettings();
+    bindSegGroup('regionPills', (val) => {
+      state.pendingSettings.aliRegion = val;
+      setSettingsSectionDirty('alibaba', true);
     });
-    document.getElementById('settingFalApiKey').addEventListener('input', (ev) => {
-      state.settings.falApiKey = ev.target.value;
+    document.getElementById('saveAlibabaSettingsBtn').addEventListener('click', () => {
+      state.settings.aliRegion = state.pendingSettings.aliRegion || 'cn';
+      state.settings.dashscopeApiKey = document.getElementById('settingApiKey').value;
+      state.settings.qwenVlModel = document.getElementById('settingQwenVlModel').value.trim() || DEFAULT_QWEN_VL_MODEL;
       saveSettings();
+      setSettingsSectionDirty('alibaba', false);
+      showToast('Alibaba Cloud設定を保存しました', 'ok');
     });
-    document.getElementById('settingEpKling').addEventListener('input', (ev) => {
-      state.settings.falEndpoints.fal_kling3 = ev.target.value;
-      saveSettings();
-    });
-    document.getElementById('settingEpMinimax').addEventListener('input', (ev) => {
-      state.settings.falEndpoints.fal_minimax = ev.target.value;
-      saveSettings();
-    });
-    document.getElementById('settingEpGrok').addEventListener('input', (ev) => {
-      state.settings.falEndpoints.fal_grok = ev.target.value;
-      saveSettings();
+
+    ['settingFalApiKey', 'settingEpKling', 'settingEpMinimax', 'settingEpGrok'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => setSettingsSectionDirty('fal', true));
     });
     document.getElementById('resetFalEndpointsBtn').addEventListener('click', () => {
-      state.settings.falEndpoints = Object.assign({}, DEFAULT_FAL_ENDPOINTS);
-      saveSettings();
-      syncSettingsUI();
-      showToast('fal.aiエンドポイントを初期値に戻しました', 'ok');
+      document.getElementById('settingEpKling').value = DEFAULT_FAL_ENDPOINTS.fal_kling3;
+      document.getElementById('settingEpMinimax').value = DEFAULT_FAL_ENDPOINTS.fal_minimax;
+      document.getElementById('settingEpGrok').value = DEFAULT_FAL_ENDPOINTS.fal_grok;
+      setSettingsSectionDirty('fal', true);
+      showToast('エンドポイント初期値を入力欄へ戻しました。「設定を保存」で確定してください', 'warn');
     });
-    document.getElementById('settingGeminiApiKey').addEventListener('input', (ev) => {
-      state.settings.geminiApiKey = ev.target.value;
+    document.getElementById('saveFalSettingsBtn').addEventListener('click', () => {
+      state.settings.falApiKey = document.getElementById('settingFalApiKey').value;
+      state.settings.falEndpoints = {
+        fal_kling3: document.getElementById('settingEpKling').value.trim() || DEFAULT_FAL_ENDPOINTS.fal_kling3,
+        fal_minimax: document.getElementById('settingEpMinimax').value.trim() || DEFAULT_FAL_ENDPOINTS.fal_minimax,
+        fal_grok: document.getElementById('settingEpGrok').value.trim() || DEFAULT_FAL_ENDPOINTS.fal_grok
+      };
       saveSettings();
+      setSettingsSectionDirty('fal', false);
+      showToast('fal.ai設定を保存しました', 'ok');
     });
-    document.getElementById('settingGeminiModel').addEventListener('input', (ev) => {
-      state.settings.geminiModel = ev.target.value;
-      saveSettings();
+
+    ['settingGeminiApiKey', 'settingGeminiModel'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => setSettingsSectionDirty('gemini', true));
     });
-    document.getElementById('settingSceneflowUrl').addEventListener('input', (ev) => {
-      state.settings.sceneflowUrl = ev.target.value;
+    document.getElementById('saveGeminiSettingsBtn').addEventListener('click', () => {
+      state.settings.geminiApiKey = document.getElementById('settingGeminiApiKey').value;
+      state.settings.geminiModel = document.getElementById('settingGeminiModel').value.trim() || DEFAULT_GEMINI_MODEL;
       saveSettings();
+      setSettingsSectionDirty('gemini', false);
+      showToast('Gemini設定を保存しました', 'ok');
     });
 
     bindAccordion('falEndpointsAccBtn', 'falEndpointsAccBody', 'falEndpointsAccChevron');
@@ -8110,30 +8347,33 @@ body {
     bindPasswordToggle('settingApiKey', 'toggleApiKeyBtn');
     bindPasswordToggle('settingFalApiKey', 'toggleFalApiKeyBtn');
     bindPasswordToggle('settingGeminiApiKey', 'toggleGeminiApiKeyBtn');
-    bindSegGroup('regionPills', (val) => {
-      state.settings.aliRegion = val;
-      saveSettings();
-    });
     document.getElementById('testHealthBtn').addEventListener('click', runWorkerHealthCheck);
 
-    // FX Rate Steppers (USD & CNY)
+    // FX Rate Steppers (USD & CNY -> Explicit Save)
     document.querySelectorAll('[data-fx-delta]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const delta = Number(btn.dataset.fxDelta) || 0;
-        const next = Math.min(400, Math.max(50, (Number(state.settings.fxRate) || 162) + delta));
-        state.settings.fxRate = next;
+        const next = Math.min(400, Math.max(50, (Number(state.pendingSettings.fxRate) || 162) + delta));
+        state.pendingSettings.fxRate = next;
         document.getElementById('fxRateDisplay').textContent = next + '円';
-        saveSettings();
+        setSettingsSectionDirty('fx', true);
       });
     });
     document.querySelectorAll('[data-cny-fx-delta]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const delta = Number(btn.dataset.cnyFxDelta) || 0;
-        const next = Math.min(50, Math.max(10, (Number(state.settings.cnyFxRate) || 22) + delta));
-        state.settings.cnyFxRate = next;
+        const next = Math.min(50, Math.max(10, (Number(state.pendingSettings.cnyFxRate) || 22) + delta));
+        state.pendingSettings.cnyFxRate = next;
         document.getElementById('cnyFxRateDisplay').textContent = next + '円';
-        saveSettings();
+        setSettingsSectionDirty('fx', true);
       });
+    });
+    document.getElementById('saveFxSettingsBtn').addEventListener('click', () => {
+      state.settings.fxRate = Number(state.pendingSettings.fxRate) || 162;
+      state.settings.cnyFxRate = Number(state.pendingSettings.cnyFxRate) || 22;
+      saveSettings();
+      setSettingsSectionDirty('fx', false);
+      showToast('為替レート設定を保存しました', 'ok');
     });
 
     // Reset Cost
@@ -8185,7 +8425,7 @@ body {
         await idbClear(openBridgeDB, 'motion_clips');
         await refreshClipsCache();
         renderSettingsStats();
-        if (state.activeTab === 'vault') renderVaultView();
+        if (state.activeTab === 'gallery') renderGalleryView();
         showToast('すべてのクリップを削除しました', 'ok');
       } catch (e) {
         showToast('全削除に失敗しました', 'err');
@@ -8230,15 +8470,33 @@ body {
     syncStudioControls();
     updateQueueBadge();
 
-    // Recover any job stuck in DOWNLOADING across page reload back to RUNNING
-    let recovered = false;
-    state.queue.forEach((j) => {
+    // Phase 4.5 startup migration: remove legacy SUCCEEDED jobs from queue (clips live in Gallery)
+    // and recover any job stuck in DOWNLOADING across reload
+    let queueMigrated = false;
+    const nextQueue = [];
+    for (let i = 0; i < state.queue.length; i++) {
+      const j = state.queue[i];
+      if (j.status === 'SUCCEEDED') {
+        queueMigrated = true;
+        if (j.clipId) {
+          const matchedClip = state.clipsCache.find((c) => c.id === j.clipId);
+          if (matchedClip && !matchedClip.sourceJobId) {
+            matchedClip.sourceJobId = j.jobId;
+            try { await idbPut(openBridgeDB, 'motion_clips', matchedClip); } catch (e) {}
+          }
+        }
+        continue;
+      }
       if (j.status === 'DOWNLOADING') {
         j.status = 'RUNNING';
-        recovered = true;
+        queueMigrated = true;
       }
-    });
-    if (recovered) saveQueue();
+      nextQueue.push(j);
+    }
+    if (queueMigrated) {
+      state.queue = nextQueue;
+      saveQueue();
+    }
 
     // Check URL ?bridge=latest or ?bridge=<id>
     try {
