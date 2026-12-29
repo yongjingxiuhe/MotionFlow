@@ -2411,6 +2411,10 @@ body {
           <button type="button" class="seg-btn" data-val="cinematic">カメラ演出</button>
         </div>
         <div id="refQuickInsertBar" class="ref-quick-bar" style="display:none;"></div>
+        <div class="vault-ja-head" style="margin:4px 0 4px;">
+          <span>英語プロンプト</span>
+          <button type="button" class="btn btn-ghost btn-xs" id="promptClearBtn" disabled>クリア</button>
+        </div>
         <div class="prompt-box-wrap" id="promptInputWrap">
           <textarea id="promptInput" class="text-area" placeholder="日本語メモを書くか、画像をセットしたまま「✨ AI演出」でタイムライン英語演出へ自動生成できます"></textarea>
         </div>
@@ -2423,10 +2427,9 @@ body {
             <textarea id="studioJaPreview" class="vault-text-box vault-ja-box" readonly placeholder="（英語プロンプトを入力後、右上の「再生成」で日本語訳を表示）"></textarea>
           </div>
         </div>
-        <div class="btn-grid-4" style="margin-top:6px;">
+        <div class="btn-grid-3" style="margin-top:6px;">
           <button type="button" class="btn btn-purple btn-sm" id="promptTranslateBtn">✨ AI演出</button>
           <button type="button" class="btn btn-ghost btn-sm" id="promptUndoBtn" disabled>元に戻す</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="promptClearBtn">クリア</button>
           <button type="button" class="btn btn-sm" id="promptSaveVaultBtn">Vault保存</button>
         </div>
 
@@ -4212,6 +4215,7 @@ body {
       promptExtend: false,
       prompt: '',
       promptUndoText: '',
+      promptUndoSnapshot: null,
       lastJaPrompt: '',
       projectTag: 'default',
       aiVisionProvider: 'qwen',
@@ -5635,16 +5639,12 @@ body {
       applyBtn.className = 'btn btn-primary btn-sm';
       applyBtn.textContent = 'プロンプトに反映';
       applyBtn.addEventListener('click', () => {
-        const area = document.getElementById('promptInput');
-        area.value = item.promptEn;
-        state.studio.prompt = item.promptEn;
-        state.studio.lastJaPrompt = String(item.summaryJa || '');
-        if (PROMPT_GROUP_META[item.type]) {
-          setMotionStyle(item.type, { skipSave: true });
-        }
-        renderStudioJaPreview();
-        saveStudioDraft();
-        showToast('「' + item.titleJa + '」をプロンプト欄へ反映しました', 'ok');
+        replaceStudioPrompt({
+          promptEn: item.promptEn,
+          translationJa: String(item.summaryJa || ''),
+          motionStyle: item.type
+        });
+        showToast('「' + item.titleJa + '」をStudioへ適用しました（「元に戻す」可）', 'ok');
       });
       act.appendChild(applyBtn);
 
@@ -5747,10 +5747,64 @@ body {
     return { promptEn: plain, translationJa: '' };
   }
 
+  function savePromptUndoSnapshot() {
+    const area = document.getElementById('promptInput');
+    const curEn = area ? String(area.value || '') : String(state.studio.prompt || '');
+    const curJa = String(state.studio.lastJaPrompt || '');
+    if (!curEn.trim() && !curJa.trim()) return false;
+    state.studio.promptUndoSnapshot = {
+      prompt: curEn,
+      lastJaPrompt: curJa
+    };
+    state.studio.promptUndoText = curEn;
+    updatePromptUndoBtn();
+    return true;
+  }
+
   function updatePromptUndoBtn() {
     const undoBtn = document.getElementById('promptUndoBtn');
     if (!undoBtn) return;
-    undoBtn.disabled = !state.studio.promptUndoText;
+    undoBtn.disabled = !(state.studio.promptUndoSnapshot || state.studio.promptUndoText);
+  }
+
+  function updatePromptClearBtn() {
+    const clearBtn = document.getElementById('promptClearBtn');
+    if (!clearBtn) return;
+    const area = document.getElementById('promptInput');
+    const curEn = area ? String(area.value || '').trim() : String(state.studio.prompt || '').trim();
+    const curJa = String(state.studio.lastJaPrompt || '').trim();
+    clearBtn.disabled = (!curEn && !curJa);
+  }
+
+  function replaceStudioPrompt(opts) {
+    const nextEn = String((opts && opts.promptEn) || '');
+    const nextJa = String((opts && opts.translationJa) || '');
+    const motionStyle = (opts && opts.motionStyle) || '';
+    const area = document.getElementById('promptInput');
+    const prevEn = area ? String(area.value || '') : String(state.studio.prompt || '');
+    const prevJa = String(state.studio.lastJaPrompt || '');
+
+    if ((prevEn.trim() || prevJa.trim()) && (prevEn !== nextEn || prevJa !== nextJa)) {
+      savePromptUndoSnapshot();
+    }
+
+    // Clear both fields first, then overwrite cleanly (never leave stale JA)
+    if (area) area.value = '';
+    state.studio.prompt = '';
+    state.studio.lastJaPrompt = '';
+
+    if (area) area.value = nextEn;
+    state.studio.prompt = nextEn;
+    state.studio.lastJaPrompt = nextJa;
+
+    if (motionStyle && PROMPT_GROUP_META[motionStyle]) {
+      setMotionStyle(motionStyle, { skipSave: true });
+    }
+    renderStudioJaPreview();
+    updatePromptUndoBtn();
+    updatePromptClearBtn();
+    updateStudioAccordionSummaries();
+    saveStudioDraft();
   }
 
   function renderStudioJaPreview() {
@@ -5790,6 +5844,7 @@ body {
       if (!ja) throw new Error('日本語訳が空でした');
       state.studio.lastJaPrompt = ja;
       renderStudioJaPreview();
+      updatePromptClearBtn();
       saveStudioDraft();
       showToast('日本語訳を生成しました（' + res.providerLabel + '）', 'ok');
     } catch (e) {
@@ -6168,13 +6223,14 @@ body {
         finalEn = ensureNoNoiseBgmBan(finalEn);
       }
 
-      state.studio.promptUndoText = sourceText;
+      savePromptUndoSnapshot();
       state.studio.lastJaPrompt = parsed.translationJa || sourceText;
       area.value = finalEn;
       state.studio.prompt = finalEn;
       renderStudioJaPreview();
       saveStudioDraft();
       updatePromptUndoBtn();
+      updatePromptClearBtn();
       updateStudioAccordionSummaries();
       showToast('AI演出プロンプトを生成しました（' + res.providerLabel + ' / 「元に戻す」可）', 'ok');
     } catch (e) {
@@ -6809,7 +6865,9 @@ body {
     }
     state.studio.prompt = area.value;
     renderStudioJaPreview();
+    updatePromptClearBtn();
     saveStudioDraft();
+    updateStudioAccordionSummaries();
   }
 
   function renderRefQuickInsertBar() {
@@ -6881,6 +6939,7 @@ body {
     area.value = next;
     state.studio.prompt = next;
     renderStudioJaPreview();
+    updatePromptClearBtn();
     saveStudioDraft();
     updateStudioAccordionSummaries();
   }
@@ -6923,6 +6982,7 @@ body {
     recalcTimelineForDuration(state.studio.duration, true, true);
     renderStudioJaPreview();
     updatePromptUndoBtn();
+    updatePromptClearBtn();
     renderStudioFrame('first');
     renderStudioFrame('last');
     renderProjectTagPills();
@@ -7089,13 +7149,16 @@ body {
 
     const area = document.getElementById('promptInput');
     const prev = area.value.trim();
-    if (prev && prev !== assembled) {
-      state.studio.promptUndoText = prev;
+    if ((prev || state.studio.lastJaPrompt.trim()) && prev !== assembled) {
+      savePromptUndoSnapshot();
     }
     area.value = assembled;
     state.studio.prompt = assembled;
+    state.studio.lastJaPrompt = '';
     renderStudioJaPreview();
     updatePromptUndoBtn();
+    updatePromptClearBtn();
+    updateStudioAccordionSummaries();
     saveStudioDraft();
     showToast('タイムラインをプロンプト欄へ反映しました', 'ok');
     return true;
@@ -8087,8 +8150,10 @@ body {
     state.studio.duration = Number(job.params.duration) || 5;
     state.studio.ratio = job.params.ratio || 'adaptive';
     state.studio.audio = Boolean(job.params.audio);
+    savePromptUndoSnapshot();
     state.studio.promptExtend = false;
     state.studio.prompt = job.params.prompt || '';
+    state.studio.lastJaPrompt = '';
     state.studio.projectTag = job.params.projectTag || 'default';
     saveStudioDraft();
     syncStudioControls();
@@ -8151,8 +8216,10 @@ body {
     state.studio.duration = allowedDurs.includes(clipDur) ? clipDur : allowedDurs[0];
     state.studio.ratio = (clip.ratio && ['adaptive', '9:16', '16:9', '3:4', '1:1'].includes(clip.ratio)) ? clip.ratio : 'adaptive';
     state.studio.audio = Boolean(clip.hasAudio);
+    savePromptUndoSnapshot();
     state.studio.promptExtend = false;
     state.studio.prompt = clip.prompt || '';
+    state.studio.lastJaPrompt = '';
     state.studio.projectTag = clip.projectTag || 'default';
     saveStudioDraft();
     syncStudioControls();
@@ -9514,24 +9581,17 @@ body {
 
       regenBtn.addEventListener('click', () => regenerateVaultPromptTranslation(item, regenBtn, jaArea));
 
-      // 5. Compact 3-col x 2-row Action Buttons
+      // 5. Compact Action Buttons (Row 1: Studioに適用 + コピー / Row 2: パーツ分解 + 編集 + 削除)
       const row1 = document.createElement('div');
-      row1.className = 'btn-grid-3';
+      row1.className = 'btn-grid-2';
       row1.style.marginTop = '8px';
 
-      const appendBtn = document.createElement('button');
-      appendBtn.type = 'button';
-      appendBtn.className = 'btn btn-primary btn-sm';
-      appendBtn.textContent = 'Studioに追加';
-      appendBtn.addEventListener('click', () => applyVaultPromptToStudio(item, 'append'));
-      row1.appendChild(appendBtn);
-
-      const overwriteBtn = document.createElement('button');
-      overwriteBtn.type = 'button';
-      overwriteBtn.className = 'btn btn-sm';
-      overwriteBtn.textContent = '上書き適用';
-      overwriteBtn.addEventListener('click', () => applyVaultPromptToStudio(item, 'overwrite'));
-      row1.appendChild(overwriteBtn);
+      const applyBtn = document.createElement('button');
+      applyBtn.type = 'button';
+      applyBtn.className = 'btn btn-primary btn-sm';
+      applyBtn.textContent = 'Studioに適用';
+      applyBtn.addEventListener('click', () => applyVaultPromptToStudio(item));
+      row1.appendChild(applyBtn);
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
@@ -9574,29 +9634,17 @@ body {
     });
   }
 
-  function applyVaultPromptToStudio(item, mode) {
+  function applyVaultPromptToStudio(item) {
     const body = typeof item === 'string' ? item : String((item && item.body) || '');
-    const ja = (item && typeof item === 'object') ? String(item.translationJa || item.summaryJa || '') : '';
+    const ja = (item && typeof item === 'object') ? String(item.translationJa || item.summaryJa || '').trim() : '';
     const group = (item && typeof item === 'object') ? String(item.group || '') : '';
-    const area = document.getElementById('promptInput');
-    if (mode === 'overwrite') {
-      area.value = body;
-      state.studio.lastJaPrompt = ja;
-    } else {
-      const cur = area.value.trim();
-      area.value = cur ? (cur + '\n' + body) : body;
-      if (ja) {
-        state.studio.lastJaPrompt = state.studio.lastJaPrompt ? (state.studio.lastJaPrompt + ' / ' + ja) : ja;
-      }
-    }
-    state.studio.prompt = area.value;
-    if (PROMPT_GROUP_META[group]) {
-      setMotionStyle(group, { skipSave: true });
-    }
-    renderStudioJaPreview();
-    saveStudioDraft();
+    replaceStudioPrompt({
+      promptEn: body,
+      translationJa: ja,
+      motionStyle: group
+    });
     switchTab('studio');
-    showToast(mode === 'overwrite' ? 'Studioへ上書き反映しました' : 'Studioへ追記しました', 'ok');
+    showToast('Studioへ適用しました（「元に戻す」可）', 'ok');
   }
 
   function openPromptModal(existingItem, prefillBody, prefillGroup, prefillTranslationJa) {
@@ -11232,14 +11280,10 @@ body {
       return;
     }
 
-    const area = document.getElementById('promptInput');
-    const prev = area.value.trim();
-    if (prev && prev !== enText) {
-      state.studio.promptUndoText = prev;
-    }
-    area.value = enText;
-    state.studio.prompt = enText;
-    state.studio.lastJaPrompt = jaText;
+    replaceStudioPrompt({
+      promptEn: enText,
+      translationJa: jaText
+    });
 
     // Apply recommended duration (clamped to current provider/model allowed durations)
     const allowedDurs = getAllowedDurations(state.studio.provider, state.studio.model);
@@ -11553,28 +11597,43 @@ body {
     document.getElementById('promptInput').addEventListener('input', (ev) => {
       state.studio.prompt = ev.target.value;
       renderStudioJaPreview();
+      updatePromptClearBtn();
       saveStudioDraft();
       updateStudioAccordionSummaries();
     });
     document.getElementById('studioJaRegenBtn').addEventListener('click', regenerateStudioJaTranslation);
     document.getElementById('promptTranslateBtn').addEventListener('click', buildAiDirectedPrompt);
     document.getElementById('promptUndoBtn').addEventListener('click', () => {
-      if (!state.studio.promptUndoText) return;
+      const snap = state.studio.promptUndoSnapshot || (state.studio.promptUndoText ? { prompt: state.studio.promptUndoText, lastJaPrompt: state.studio.lastJaPrompt || '' } : null);
+      if (!snap) return;
       const area = document.getElementById('promptInput');
-      area.value = state.studio.promptUndoText;
-      state.studio.prompt = state.studio.promptUndoText;
+      area.value = snap.prompt;
+      state.studio.prompt = snap.prompt;
+      state.studio.lastJaPrompt = snap.lastJaPrompt || '';
+      state.studio.promptUndoSnapshot = null;
       state.studio.promptUndoText = '';
+      renderStudioJaPreview();
       saveStudioDraft();
       updatePromptUndoBtn();
-      showToast('生成前のプロンプトに戻しました', 'ok');
+      updatePromptClearBtn();
+      updateStudioAccordionSummaries();
+      showToast('直前のプロンプトと日本語訳に戻しました', 'ok');
     });
     document.getElementById('promptClearBtn').addEventListener('click', () => {
-      document.getElementById('promptInput').value = '';
+      const area = document.getElementById('promptInput');
+      const curEn = area ? area.value.trim() : '';
+      const curJa = String(state.studio.lastJaPrompt || '').trim();
+      if (!curEn && !curJa) return;
+      savePromptUndoSnapshot();
+      area.value = '';
       state.studio.prompt = '';
       state.studio.lastJaPrompt = '';
       renderStudioJaPreview();
+      updatePromptUndoBtn();
+      updatePromptClearBtn();
       saveStudioDraft();
       updateStudioAccordionSummaries();
+      showToast('英語プロンプトと日本語訳をクリアしました（「元に戻す」可）', 'ok');
     });
     document.getElementById('promptSaveVaultBtn').addEventListener('click', () => {
       openPromptModal(
