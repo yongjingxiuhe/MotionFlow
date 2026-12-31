@@ -823,6 +823,100 @@ body {
   word-break: break-word;
 }
 
+.clip-prompt-tap-btn {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.45);
+  color: var(--text);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.clip-prompt-tap-btn:active {
+  opacity: 0.78;
+}
+
+.clip-prompt-tap-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.32;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.clip-prompt-tap-cue {
+  flex: 0 0 auto;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-bottom: 1px;
+}
+
+.clip-prompt-meta-bar {
+  font-size: 0.71rem;
+  color: var(--text-sub);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.clip-prompt-scroll-box {
+  max-height: 40dvh;
+  overflow-y: auto;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  -webkit-overflow-scrolling: touch;
+}
+
+.clip-prompt-ja-wrap {
+  margin-top: 8px;
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 8px 9px;
+}
+
+.clip-prompt-ja-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #d8b4fe;
+  margin-bottom: 3px;
+}
+
+.clip-prompt-ja-text {
+  max-height: 22dvh;
+  overflow-y: auto;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--text-sub);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .job-error-box {
   background: var(--danger-bg);
   border: 1px solid rgba(239, 68, 68, 0.45);
@@ -1039,6 +1133,7 @@ body {
 #decomposeModal { z-index: 250; }
 #partsOrgModal { z-index: 255; }
 #partPickerModal { z-index: 260; }
+#clipPromptModal { z-index: 350; }
 #videoModal { z-index: 400; }
 #filmstripModal { z-index: 420; }
 #confirmModal { z-index: 450; }
@@ -1291,12 +1386,39 @@ body {
   margin-bottom: 7px;
 }
 
+.tl-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.tl-top-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
 .tl-slot-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
   margin-bottom: 4px;
+}
+
+.tl-slot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tl-slot-clear-btn {
+  min-width: 26px;
+  padding: 2px 6px;
+  color: var(--text-sub);
 }
 
 .tl-slot-label {
@@ -2120,11 +2242,33 @@ body {
   line-height: 1.4;
 }
 
-.part-dur-manual-box {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 6px;
+.part-ai-dur-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+}
+
+.part-ai-dur-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+}
+
+.part-ai-dur-badge.unset {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: var(--text-muted);
 }
 
 .org-group-card {
@@ -2649,6 +2793,10 @@ body {
         <span class="accordion-chevron" id="timelineAccChevron">開く ▼</span>
       </button>
       <div class="accordion-body" id="timelineAccBody">
+        <div class="tl-top-bar">
+          <span class="tl-top-label">時間配分（ペース配分の目安）</span>
+          <button type="button" class="btn btn-xs btn-ghost" id="tlClearAllBtn">全クリア</button>
+        </div>
         <div class="seg-group seg-4" id="tlPresetPills" style="margin-bottom:8px;">
           <button type="button" class="seg-btn" data-val="2_even">2分割</button>
           <button type="button" class="seg-btn" data-val="3_even">3分割均等</button>
@@ -2659,9 +2807,12 @@ body {
         <div class="tl-slot-row">
           <div class="tl-slot-head">
             <span class="tl-slot-label">📷 全体カメラ</span>
-            <button type="button" class="btn btn-xs" id="tlPickCameraBtn">📦 パーツ</button>
+            <div class="tl-slot-actions">
+              <button type="button" class="btn btn-xs btn-ghost tl-slot-clear-btn" id="tlClearCameraBtn" aria-label="全体カメラをクリア">✕</button>
+              <button type="button" class="btn btn-xs" id="tlPickCameraBtn">📦 パーツ</button>
+            </div>
           </div>
-          <input type="text" id="tlCameraInput" class="text-input" placeholder="例：Static camera / Slow smooth dolly-in（任意）">
+          <input type="text" id="tlCameraInput" class="text-input" placeholder="例：Locked-off POV shot / Slow smooth dolly-in（任意）">
         </div>
 
         <div id="tlPhasesContainer"></div>
@@ -2669,15 +2820,17 @@ body {
         <div class="tl-slot-row" style="margin-top:6px;">
           <div class="tl-slot-head">
             <span class="tl-slot-label">🔊 音声・環境音 <span id="tlAudioOffNote" class="tl-audio-off-note" style="display:none;">音声OFF中</span></span>
-            <button type="button" class="btn btn-xs" id="tlPickAudioBtn">📦 パーツ</button>
+            <div class="tl-slot-actions">
+              <button type="button" class="btn btn-xs btn-ghost tl-slot-clear-btn" id="tlClearAudioBtn" aria-label="音声・環境音をクリア">✕</button>
+              <button type="button" class="btn btn-xs" id="tlPickAudioBtn">📦 パーツ</button>
+            </div>
           </div>
           <input type="text" id="tlAudioInput" class="text-input" placeholder="例：natural ambient sound only, no BGM（任意）">
         </div>
 
-        <div class="btn-grid-3" style="margin-top:8px;">
+        <div class="btn-grid-2" style="margin-top:8px;">
           <button type="button" class="btn btn-primary btn-sm" id="tlApplyBtn">プロンプト反映</button>
           <button type="button" class="btn btn-purple btn-sm" id="tlApplyAiBtn">✨ 反映＋AI清書</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="tlClearBtn">クリア</button>
         </div>
       </div>
     </section>
@@ -3158,33 +3311,10 @@ body {
       </div>
     </div>
     <div class="field-group">
-      <div class="field-label"><span>推奨秒数（動作パーツ用）</span><span class="card-sub" id="partModalDurSummary">未指定</span></div>
-      <div class="chip-group" id="partModalDurPresets">
-        <button type="button" class="chip-btn active" data-pd-preset="none">未指定</button>
-        <button type="button" class="chip-btn" data-pd-preset="1-1">1s</button>
-        <button type="button" class="chip-btn" data-pd-preset="1-2">1-2s</button>
-        <button type="button" class="chip-btn" data-pd-preset="2-3">2-3s</button>
-        <button type="button" class="chip-btn" data-pd-preset="3-5">3-5s</button>
-        <button type="button" class="chip-btn" data-pd-preset="5-8">5-8s</button>
-        <button type="button" class="chip-btn" data-pd-preset="all">全尺</button>
-      </div>
-      <div id="partModalDurManualBox" class="part-dur-manual-box" style="display:none;">
-        <div>
-          <div class="field-label" style="margin-bottom:3px;"><span>最小秒</span></div>
-          <div class="refv-mini-stepper">
-            <button type="button" class="refv-mini-step-btn" id="partDurMinMinusBtn">−</button>
-            <span class="refv-mini-step-val" id="partDurMinVal">2s</span>
-            <button type="button" class="refv-mini-step-btn" id="partDurMinPlusBtn">＋</button>
-          </div>
-        </div>
-        <div>
-          <div class="field-label" style="margin-bottom:3px;"><span>最大秒</span></div>
-          <div class="refv-mini-stepper">
-            <button type="button" class="refv-mini-step-btn" id="partDurMaxMinusBtn">−</button>
-            <span class="refv-mini-step-val" id="partDurMaxVal">3s</span>
-            <button type="button" class="refv-mini-step-btn" id="partDurMaxPlusBtn">＋</button>
-          </div>
-        </div>
+      <div class="field-label"><span>推奨秒数（AI判定）</span></div>
+      <div class="part-ai-dur-row">
+        <span class="part-ai-dur-badge unset" id="partModalDurBadge">未判定</span>
+        <button type="button" class="btn btn-xs btn-purple" id="partModalAiJudgeBtn">✨ AI自動判定</button>
       </div>
     </div>
     <div class="field-group">
@@ -3267,7 +3397,7 @@ body {
     <div id="partsOrgPaneDur" style="display:none;">
       <div class="stat-grid" style="margin-bottom:8px;">
         <div class="stat-box">
-          <div class="stat-label">推奨秒数 未指定</div>
+          <div class="stat-label">推奨秒数 未判定</div>
           <div class="stat-val" id="partsOrgDurUnsetCount">0件</div>
         </div>
         <div class="stat-box">
@@ -3276,7 +3406,7 @@ body {
         </div>
       </div>
       <div class="muted-note" style="margin-top:0; margin-bottom:8px;">※15件ずつのバッチでLLMへ送信し、1s〜10s または 全尺 を自動判定して既存パーツへ保存します。</div>
-      <button type="button" class="btn btn-primary btn-block" id="partsOrgDurRunUnsetBtn">未指定 0 件を一括解析</button>
+      <button type="button" class="btn btn-primary btn-block" id="partsOrgDurRunUnsetBtn">未判定 0 件を一括解析</button>
       <button type="button" class="btn btn-ghost btn-sm btn-block" id="partsOrgDurRunAllBtn" style="margin-top:6px;">全件（0件）を再解析</button>
       <div id="partsOrgDurProgress" class="org-progress-bar" style="display:none;">
         <span id="partsOrgDurProgressText">解析中 0 / 0件...</span>
@@ -3317,7 +3447,28 @@ body {
   </div>
 </div>
 
-<!-- ==================== MODAL: CONFIRM (z=300) ==================== -->
+<!-- ==================== MODAL: GALLERY CLIP FULL PROMPT (z=350) ==================== -->
+<div id="clipPromptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clipPromptModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 class="modal-title" id="clipPromptModalTitle">生成プロンプト</h3>
+      <button type="button" class="modal-close-btn" id="clipPromptModalCloseBtn" aria-label="閉じる">×</button>
+    </div>
+    <div id="clipPromptMeta" class="clip-prompt-meta-bar"></div>
+    <div id="clipPromptEnText" class="clip-prompt-scroll-box"></div>
+    <div id="clipPromptJaWrap" class="clip-prompt-ja-wrap" style="display:none;">
+      <div class="clip-prompt-ja-label">日本語訳</div>
+      <div id="clipPromptJaText" class="clip-prompt-ja-text"></div>
+    </div>
+    <div class="btn-grid-3" style="margin-top:10px;">
+      <button type="button" class="btn btn-primary btn-sm" id="clipPromptCopyBtn">コピー</button>
+      <button type="button" class="btn btn-purple btn-sm" id="clipPromptSaveVaultBtn">Vaultへ保存</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clipPromptDismissBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CONFIRM (z=450) ==================== -->
 <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
   <div class="modal-panel">
     <div class="modal-head">
@@ -3433,35 +3584,15 @@ body {
   const PAYLOAD_SAFE_MAX_BYTES = Math.floor(5.6 * 1024 * 1024);
   const REF_VIDEO_API_TIMEOUT_MS = 90000;
   const REF_VIDEO_ANALYZE_SYSTEM_PROMPT = [
-    'You are an expert Image-to-Video (I2V) motion analyst and prompt architect for Wan 3.0 and Kling 3.0.',
-    'Analyze the provided reference video (or sequential timestamped keyframes) and generate a reusable, high-craft generic motion prompt in English, a natural Japanese summary, and modular motion parts.',
-    'Output STRICTLY a single valid JSON object with NO markdown fences and NO extra commentary:',
-    '{',
-    '  "title": "15〜28文字の簡潔な日本語シーン名",',
-    '  "recommendedDuration": 8,',
-    '  "recommendedAudioStyle": "voice_ambient",',
-    '  "cameraSummary": "日本語のカメラワーク要約",',
-    '  "audioSummary": "日本語の音声演出要約",',
-    '  "englishPrompt": "High-craft English I2V prompt with timecodes...",',
-    '  "japaneseSummary": "englishPromptに対応する自然な日本語訳（秒数タイムライン対応）",',
-    '  "motionParts": [',
-    '    {"category":"subtle|expressive|cinematic|audio","label":"18文字以内の日本語名","en":"reusable English phrase","ja":"自然な日本語訳"}',
-    '  ]',
-    '}',
-    'CRITICAL RULES:',
-    '1. recommendedDuration MUST be one of 5, 8, or 10 (respect the requested target duration).',
-    '2. recommendedAudioStyle MUST be one of "voice_ambient", "ambient_only", or "auto_bgm".',
-    '3. englishPrompt MUST use clear timecoded phases matching the target duration (e.g., [0-2s] ..., [2-5s] ..., [5-8s] ...) describing beat progression: anticipation/hold -> expression or posture shift -> main action/follow-through.',
-    '4. When generalization is ON: REMOVE all specific subject identity traits from the source video (face features, hair color/length/style, specific outfit/clothing, specific background/location names) and refer strictly to "The subject", focusing purely on motion, expression, gaze, hand/body gestures, and pacing.',
-    '5. When composition/lighting preservation is ON: retain camera framing/distance (close-up, medium shot, POV, etc.), camera movement, and general lighting direction (e.g., soft window side lighting) in reusable generic terms.',
-    '6. ANTI-NOISE & AUDIO RULES:',
-    '   - AVOID repeating "camera lens" or "Static camera"; for fixed shots use natural phrasing like "Locked-off POV shot" and "toward the viewer".',
-    '   - When audio extraction/completion is ON (non-BGM): describe only natural human/environmental sounds along the timeline (breathing, soft giggle, subtle clothing rustle, quiet lip/footstep sounds, calm ambiance), AVOID "wind" or "breeze", and ALWAYS include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".',
-    '   - Only allow BGM if recommendedAudioStyle is explicitly "auto_bgm".',
-    '   - If audio extraction is OFF: omit all audio/sound descriptions from englishPrompt.',
-    '7. englishPrompt MUST end with "continuous single shot, no scene cuts".',
-    '8. motionParts MUST contain 2 to 6 reusable parts (stripped of timecodes) with category strictly in ["subtle","expressive","cinematic","audio"].',
-    '9. PART GRANULARITY RULE: For "cinematic", "expressive", and "subtle", each en phrase MUST be 1 concise self-contained short phrase of 8 to 18 English words (avoid weak 2-3 word fragments AND avoid bloated 30+ word multi-scene dumps). Exception: "audio" parts may be a complete 20 to 35 word sound pack combining natural sounds with "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise".'
+    'You are an I2V motion analyst for Wan 3.0 / Kling 3.0. Analyze the video or sequential keyframes and return ONLY one compact valid JSON object (no markdown fences, no commentary):',
+    '{"title":"15〜28文字の日本語名","recommendedDuration":8,"recommendedAudioStyle":"voice_ambient","cameraSummary":"日本語カメラ要約","audioSummary":"日本語音声要約","englishPrompt":"...","japaneseSummary":"自然な日本語訳","motionParts":[{"category":"subtle|expressive|cinematic|audio","label":"18文字以内日本語名","en":"8-18 word English phrase","ja":"日本語訳","durationMode":"range|all","minSec":2,"maxSec":3}]}',
+    'RULES:',
+    '1. recommendedDuration: 5, 8, or 10. recommendedAudioStyle: "voice_ambient", "ambient_only", or "auto_bgm".',
+    '2. englishPrompt: 1 flowing continuous single-take English paragraph (55-120 words, NO timestamps/timecodes/bullets/cuts) progressing smoothly from opening hold -> expression/posture shift -> main action/follow-through, ending with "continuous single shot, no scene cuts".',
+    '3. Generalize ON -> omit specific face/hair/outfit/location details; use "The subject" and focus on motion, gaze, expression, gestures, pacing.',
+    '4. Composition ON -> keep generic framing, camera move, and lighting direction. Avoid "camera lens" or "Static camera"; use "Locked-off POV shot" and "toward the viewer".',
+    '5. Audio ON (non-BGM) -> natural human/room sounds only (no "wind"/"breeze"), include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise". Audio OFF -> omit audio.',
+    '6. motionParts: 3 to 5 reusable parts (category in subtle/expressive/cinematic/audio; 8-18 words for visual, 20-32 words for audio) with durationMode ("all" for audio/static camera/lighting, or "range" with integer minSec/maxSec 1..10).'
   ].join('\n');
 
   const LS_KEYS = {
@@ -4751,21 +4882,55 @@ body {
   }
 
   function sanitizeAiPartDuration(raw) {
-    if (!raw || typeof raw !== 'object') {
+    if (!raw) {
+      return { mode: 'none', minSec: null, maxSec: null };
+    }
+    if (typeof raw === 'string') {
+      const s = raw.trim().toLowerCase();
+      if (!s || s === 'none' || s === 'unset' || s === '未判定' || s === '未指定') {
+        return { mode: 'none', minSec: null, maxSec: null };
+      }
+      if (s === 'all' || s === 'full' || s.includes('全尺')) {
+        return { mode: 'all', minSec: null, maxSec: null };
+      }
+      const mRange = s.match(/(\d+(?:\.\d+)?)\s*[-〜~–]\s*(\d+(?:\.\d+)?)/);
+      if (mRange) {
+        return normalizePartDuration({ mode: 'range', minSec: Number(mRange[1]), maxSec: Number(mRange[2]) });
+      }
+      const mSingle = s.match(/(\d+(?:\.\d+)?)/);
+      if (mSingle) {
+        const v = Number(mSingle[1]);
+        return normalizePartDuration({ mode: 'range', minSec: v, maxSec: v });
+      }
+      return { mode: 'none', minSec: null, maxSec: null };
+    }
+    if (typeof raw !== 'object') {
       return { mode: 'none', minSec: null, maxSec: null };
     }
     if (raw.partDuration && typeof raw.partDuration === 'object') {
       return normalizePartDuration(raw.partDuration);
     }
-    const dm = String(raw.durationMode || raw.mode || '').trim().toLowerCase();
-    if (dm === 'all') {
+    if (typeof raw.duration === 'string' || typeof raw.recommendedDuration === 'string') {
+      const parsedStr = sanitizeAiPartDuration(raw.duration || raw.recommendedDuration);
+      if (parsedStr.mode !== 'none') return parsedStr;
+    }
+    const dm = String(raw.durationMode || raw.duration_mode || raw.mode || '').trim().toLowerCase();
+    if (dm === 'all' || dm === 'full' || dm.includes('全尺')) {
       return { mode: 'all', minSec: null, maxSec: null };
     }
-    if (dm === 'range' || isFinite(Number(raw.minSec)) || isFinite(Number(raw.maxSec))) {
+    const parseNum = (v) => {
+      if (v === null || v === undefined || v === '') return NaN;
+      if (typeof v === 'number') return v;
+      const m = String(v).match(/\d+(?:\.\d+)?/);
+      return m ? Number(m[0]) : NaN;
+    };
+    const minVal = parseNum(raw.minSec !== undefined ? raw.minSec : raw.min_sec);
+    const maxVal = parseNum(raw.maxSec !== undefined ? raw.maxSec : raw.max_sec);
+    if (dm === 'range' || isFinite(minVal) || isFinite(maxVal)) {
       return normalizePartDuration({
         mode: 'range',
-        minSec: raw.minSec,
-        maxSec: raw.maxSec
+        minSec: isFinite(minVal) ? minVal : maxVal,
+        maxSec: isFinite(maxVal) ? maxVal : minVal
       });
     }
     return { mode: 'none', minSec: null, maxSec: null };
@@ -6512,6 +6677,16 @@ body {
     return state.settings.aiTextProvider === 'qwen' ? 'qwen' : 'gemini';
   }
 
+  function isAssistLlmConfiguredSilently() {
+    const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
+    if (!workerUrl || !state.settings.relayToken || !state.settings.relayToken.trim()) return false;
+    const provider = getActiveAssistProvider();
+    if (provider === 'qwen') {
+      return Boolean(state.settings.dashscopeApiKey && state.settings.dashscopeApiKey.trim());
+    }
+    return Boolean(state.settings.geminiApiKey && state.settings.geminiApiKey.trim());
+  }
+
   function ensureAssistLlmReady() {
     const workerUrl = normalizeWorkerUrl(state.settings.workerUrl);
     if (!workerUrl || !state.settings.relayToken.trim()) {
@@ -7592,14 +7767,30 @@ body {
         left.appendChild(adjGroup);
       }
 
+      const actionsWrap = document.createElement('div');
+      actionsWrap.className = 'tl-slot-actions';
+
+      const clearPhaseBtn = document.createElement('button');
+      clearPhaseBtn.type = 'button';
+      clearPhaseBtn.className = 'btn btn-xs btn-ghost tl-slot-clear-btn';
+      clearPhaseBtn.textContent = '✕';
+      clearPhaseBtn.setAttribute('aria-label', 'フェーズ ' + (idx + 1) + ' をクリア');
+      clearPhaseBtn.addEventListener('click', () => {
+        phase.text = '';
+        renderTimelineBuilder();
+        saveStudioDraft();
+      });
+      actionsWrap.appendChild(clearPhaseBtn);
+
       const pickBtn = document.createElement('button');
       pickBtn.type = 'button';
       pickBtn.className = 'btn btn-xs';
       pickBtn.textContent = '📦 パーツ';
       pickBtn.addEventListener('click', () => openPartPickerModal('action', 'phase', idx));
+      actionsWrap.appendChild(pickBtn);
 
       head.appendChild(left);
-      head.appendChild(pickBtn);
+      head.appendChild(actionsWrap);
       card.appendChild(head);
 
       const phaseWrap = document.createElement('div');
@@ -7620,28 +7811,80 @@ body {
     });
   }
 
+  function stripTimelineTimestamps(text) {
+    let s = String(text || '');
+    // Remove bracketed/parenthesized time ranges like [0-4s], [0.5-3.5s], (0-3s), [0:00-0:04]
+    s = s.replace(/\[\s*\d+(?:[.:]\d+)?\s*s?\s*[-–—~〜]\s*\d+(?:[.:]\d+)?\s*s?\s*\]\s*:?\s*/gi, '');
+    s = s.replace(/\(\s*\d+(?:[.:]\d+)?\s*s?\s*[-–—~〜]\s*\d+(?:[.:]\d+)?\s*s?\s*\)\s*:?\s*/gi, '');
+    // Remove bare time range prefixes like 0-4s:, 0.5-2.5s -, 0s-5s:, 0:00-0:04:
+    s = s.replace(/(^|[\s.;])\d+(?:[.:]\d+)?\s*s?\s*[-–—~〜]\s*\d+(?:[.:]\d+)?\s*s\s*[:\-–—]?\s*/gi, '$1');
+    s = s.replace(/(^|[\s.;])\d+:\d{2}\s*[-–—~〜]\s*\d+:\d{2}\s*[:\-–—]?\s*/gi, '$1');
+    // Remove Phase N: / Beat N: labels
+    s = s.replace(/(^|[\s.;])(?:Phase|Beat|Segment|Part)\s*\d+\s*[:\-–—]\s*/gi, '$1');
+    // Clean up whitespace & repeated punctuation
+    s = s.replace(/\s+([.,;!?])/g, '$1');
+    s = s.replace(/\.\s*\./g, '.');
+    s = s.replace(/\s{2,}/g, ' ').trim();
+    return s;
+  }
+
+  function joinTimelinePhasesSmoothly(phaseTexts) {
+    const cleaned = phaseTexts
+      .map((t) => stripTimelineTimestamps(t).replace(/[.\s]+$/, '').trim())
+      .filter(Boolean);
+    if (cleaned.length === 0) return '';
+    if (cleaned.length === 1) return cleaned[0] + '.';
+
+    const lowerLead = (phrase) => {
+      if (!phrase) return '';
+      if (/^(?:I\b|I'|The\s+subject\b|A\b|An\b|Her\b|His\b|She\b|He\b|They\b|In\b|At\b|With\b|As\b|Slowly\b|Gently\b|Softly\b)/.test(phrase)) {
+        if (/^(?:I\b|I')/.test(phrase)) return phrase;
+        return phrase.charAt(0).toLowerCase() + phrase.slice(1);
+      }
+      return phrase.charAt(0).toLowerCase() + phrase.slice(1);
+    };
+
+    const out = [cleaned[0] + '.'];
+    for (let i = 1; i < cleaned.length; i++) {
+      const seg = cleaned[i];
+      const isLast = i === cleaned.length - 1;
+      const alreadyTransition = /^(?:then|next|afterward|afterwards|gradually|finally|near the end|as the scene|followed by)/i.test(seg);
+      if (alreadyTransition) {
+        out.push(seg.charAt(0).toUpperCase() + seg.slice(1) + '.');
+      } else if (isLast && cleaned.length >= 3) {
+        out.push('Near the end, ' + lowerLead(seg) + '.');
+      } else if (i === 1) {
+        out.push('Then smoothly ' + lowerLead(seg) + '.');
+      } else {
+        out.push('Next, gradually ' + lowerLead(seg) + '.');
+      }
+    }
+    return out.join(' ');
+  }
+
   function applyTimelineToPrompt() {
     const tl = state.studio.timeline;
     if (!tl) return false;
     const chunks = [];
-    const cam = String(tl.camera || '').trim();
-    if (cam) chunks.push(cam.replace(/[.\s]+$/, '') + '.');
+    const cam = stripTimelineTimestamps(tl.camera || '').replace(/[.\s]+$/, '').trim();
+    if (cam) chunks.push(cam + '.');
 
-    const phaseLines = [];
-    tl.phases.forEach((ph, idx) => {
-      const txt = String(ph.text || '').trim();
-      if (!txt) return;
-      const startSec = idx === 0 ? 0 : tl.phases[idx - 1].endSec;
-      const range = formatTimelineSec(startSec) + '-' + formatTimelineSec(ph.endSec) + 's';
-      phaseLines.push(range + ': ' + txt.replace(/[.\s]+$/, '') + '.');
-    });
-    if (phaseLines.length > 0) chunks.push(phaseLines.join(' '));
+    const nonEmptyPhases = tl.phases
+      .map((ph) => String(ph.text || '').trim())
+      .filter(Boolean);
+    const hasSingleTake = /continuous single (?:shot|take)|unbroken.*single take/i.test(cam + ' ' + nonEmptyPhases.join(' '));
+    if (!hasSingleTake && (cam || nonEmptyPhases.length > 0)) {
+      chunks.push('One unbroken continuous single take, no cuts.');
+    }
+
+    const flowText = joinTimelinePhasesSmoothly(nonEmptyPhases);
+    if (flowText) chunks.push(flowText);
 
     const audioRow = document.getElementById('audioToggleRow');
     const audioSupported = !audioRow || audioRow.style.display !== 'none';
-    const aud = String(tl.audio || '').trim();
+    const aud = stripTimelineTimestamps(tl.audio || '').replace(/[.\s]+$/, '').trim();
     if (audioSupported && state.studio.audio && aud) {
-      chunks.push('Audio: ' + aud.replace(/[.\s]+$/, '') + '.');
+      chunks.push('Audio: ' + aud + '.');
     }
 
     if (chunks.length === 0) {
@@ -7649,8 +7892,8 @@ body {
       return false;
     }
 
-    let assembled = chunks.join(' ').replace(/\s{2,}/g, ' ').trim();
-    if (!/continuous single shot,\s*no scene cuts/i.test(assembled)) {
+    let assembled = stripTimelineTimestamps(chunks.join(' '));
+    if (!/continuous single (?:shot|take)/i.test(assembled)) {
       assembled = assembled.replace(/[.,\s]+$/, '') + ', continuous single shot, no scene cuts';
     }
 
@@ -7667,8 +7910,130 @@ body {
     updatePromptClearBtn();
     updateStudioAccordionSummaries();
     saveStudioDraft();
-    showToast('タイムラインをプロンプト欄へ反映しました', 'ok');
+    showToast('タイムラインをプロンプト欄へ反映しました（タイムスタンプ無し）', 'ok');
     return true;
+  }
+
+  async function applyTimelineWithAiPolish() {
+    const tl = state.studio.timeline;
+    if (!tl) return;
+    const cam = String(tl.camera || '').trim();
+    const aud = String(tl.audio || '').trim();
+    const phaseInfos = tl.phases.map((ph, idx) => {
+      const startSec = idx === 0 ? 0 : tl.phases[idx - 1].endSec;
+      const span = Math.max(0.5, roundHalfSec(ph.endSec - startSec));
+      return {
+        index: idx + 1,
+        spanSec: span,
+        text: String(ph.text || '').trim()
+      };
+    }).filter((p) => p.text);
+
+    if (!cam && !aud && phaseInfos.length === 0) {
+      showToast('タイムラインに動き・カメラ・音声のいずれかを入力してください', 'warn');
+      return;
+    }
+    if (!ensureAssistLlmReady()) return;
+
+    const btn = document.getElementById('tlApplyAiBtn');
+    const prevLabel = btn ? btn.textContent : '✨ 反映＋AI清書';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ AI清書中...';
+    }
+
+    try {
+      const isMultiRef = state.studio.inputMode === 'multi_ref' && state.studio.provider === 'alibaba';
+      const rawImageItems = [];
+      if (isMultiRef) {
+        for (let i = 0; i < 4; i++) {
+          const slot = state.studio.refImages[i];
+          if (slot && slot.blob) rawImageItems.push({ label: 'Image ' + (i + 1), blob: slot.blob });
+        }
+      } else {
+        if (state.studio.firstFrame && state.studio.firstFrame.blob) {
+          rawImageItems.push({ label: 'Starting Frame', blob: state.studio.firstFrame.blob });
+        }
+        if (state.studio.lastFrame && state.studio.lastFrame.blob) {
+          rawImageItems.push({ label: 'Ending Frame', blob: state.studio.lastFrame.blob });
+        }
+      }
+      const visionImages = await compressImagesForVisionBudget(rawImageItems);
+
+      const audioRow = document.getElementById('audioToggleRow');
+      const audioSupported = !audioRow || audioRow.style.display !== 'none';
+      const audioActive = Boolean(audioSupported && state.studio.audio);
+      const audioMode = audioActive ? (state.studio.audioStyle || 'voice_ambient') : 'audio_off';
+      const durationSec = Number(state.studio.duration) || 5;
+
+      const pacingLines = phaseInfos.map((p) =>
+        '  - Beat ' + p.index + ' (pacing weight: ~' + formatTimelineSec(p.spanSec) + 's of ' + durationSec + 's): ' + p.text
+      );
+
+      const tlSystemPrompt = [
+        'You are an expert commercial Image-to-Video (I2V) prompt director for Wan 3.0 and Kling 3.0.',
+        'Merge the user timeline slots into ONE seamless, continuous, unbroken single-take English I2V prompt paragraph and a natural Japanese translation.',
+        'STRICT OUTPUT RULES:',
+        '1. NEVER include ANY timestamps, timecodes, second markers (such as "0-4s", "[0-3s]", "(2-5s)", "3s"), bullet lists, numbered steps, or phase labels in promptEn.',
+        '2. Use the slot duration allocations strictly as INTERNAL pacing guidance (longer slots = slower, unhurried movement/hold; shorter slots = crisper beat transition).',
+        '3. Write ONE flowing continuous paragraph in promptEn describing natural seamless transitions with "one unbroken continuous single take, no scene cuts".',
+        '4. Avoid repeating "camera lens" or "Static camera"; prefer "Locked-off POV shot" and "toward the viewer". Avoid "wind" or "breeze" in audio descriptions.',
+        '5. Return strictly valid JSON with NO markdown fences: {"promptEn":"...","translationJa":"..."}'
+      ].join('\n');
+
+      const tlUserPrompt = [
+        'Total Target Duration (internal pacing reference only, DO NOT print timestamps): ' + durationSec + 's',
+        'Camera Direction: ' + (cam || '(none specified — keep natural smooth camera)'),
+        'Action Progression Beats (internal pacing order):',
+        pacingLines.length > 0 ? pacingLines.join('\n') : '  - (none specified)',
+        'Audio Directive (' + audioMode + '): ' + (audioActive
+          ? (aud || (audioMode === 'ambient_only'
+            ? 'clean natural ambient sound only, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise'
+            : 'natural human/ambient sound matching the action, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise'))
+          : 'Audio OFF — omit all sound/audio descriptions.'),
+        visionImages.length > 0
+          ? ('Attached reference image(s): ' + visionImages.map((v) => v.label).join(', ') + '. Respect the scene/subject naturally without over-describing fixed appearance.')
+          : 'No image attached.',
+        'Return strictly valid JSON: {"promptEn":"...","translationJa":"..."}'
+      ].join('\n');
+
+      const res = await callAssistLlm({
+        systemPrompt: tlSystemPrompt,
+        userPrompt: tlUserPrompt,
+        visionImages: visionImages,
+        responseMimeType: 'application/json'
+      });
+      const parsed = safeParseDirectorJson(res.text);
+      let finalEn = stripTimelineTimestamps(parsed.promptEn || '');
+      if (!finalEn) {
+        throw new Error('AI清書の結果が空でした');
+      }
+      if (audioMode === 'voice_ambient' || audioMode === 'ambient_only') {
+        finalEn = ensureNoNoiseBgmBan(finalEn);
+      }
+      if (!/continuous single (?:shot|take)/i.test(finalEn)) {
+        finalEn = finalEn.replace(/[.,\s]+$/, '') + ', continuous single shot, no scene cuts';
+      }
+
+      const area = document.getElementById('promptInput');
+      savePromptUndoSnapshot();
+      state.studio.lastJaPrompt = parsed.translationJa || '';
+      area.value = finalEn;
+      state.studio.prompt = finalEn;
+      renderStudioJaPreview();
+      updatePromptUndoBtn();
+      updatePromptClearBtn();
+      updateStudioAccordionSummaries();
+      saveStudioDraft();
+      showToast('タイムラインをAI清書して反映しました（' + res.providerLabel + '）', 'ok');
+    } catch (e) {
+      showToast('AI清書エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+      }
+    }
   }
 
   function openPartPickerModal(slot, targetType, phaseIdx) {
@@ -7751,10 +8116,17 @@ body {
         : '';
       const card = document.createElement('div');
       card.className = 'picker-item-card';
+      const pdBadge = formatPartDurationBadge(part.partDuration);
+      const pdHtml = pdBadge
+        ? '<span class="part-dur-badge">' + escapeHtml(pdBadge) + '</span>'
+        : '';
       card.innerHTML =
         '<div class="prompt-vault-head">' +
           '<div class="prompt-vault-title">' + escapeHtml(part.labelJa) + '</div>' +
-          '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+          '<div class="badge-row-inline">' +
+            pdHtml +
+            '<span class="ai-type-badge ' + catMeta.cls + '">' + escapeHtml(catMeta.label) + '</span>' +
+          '</div>' +
         '</div>' +
         '<div class="prompt-vault-body" style="margin-bottom:5px;">' + escapeHtml(part.textEn || part.labelJa) + '</div>' +
         jaHtml +
@@ -7939,6 +8311,7 @@ body {
         audio: (!isFal || falModel.supportsAudio) ? Boolean(state.studio.audio) : false,
         promptExtend: false,
         prompt: state.studio.prompt,
+        translationJa: state.studio.lastJaPrompt || '',
         projectTag: state.studio.projectTag,
         hasLastFrame: hasLastFrame
       };
@@ -8146,6 +8519,7 @@ body {
             model: liveJob.params.model,
             resolution: liveJob.params.resolution || 'auto',
             prompt: liveJob.params.prompt || '',
+            translationJa: liveJob.params.translationJa || '',
             promptExtend: Boolean(liveJob.params.promptExtend),
             estimatedCostJpy: Number(liveJob.estimatedCostJpy) || 0,
             estimatedCostNative: liveJob.estimatedCostNative !== undefined ? Number(liveJob.estimatedCostNative) : undefined,
@@ -8388,9 +8762,17 @@ body {
               formatBytesMB(clip.fileSizeBytes || (clip.videoBlob ? clip.videoBlob.size : 0)) + '</div>' +
             '<div class="job-meta-line">' + escapeHtml(provLabel + modelLabel) + ' / 概算 ' + escapeHtml(formatEstimatedCost(clip)) +
               (clip.hasAudio ? ' / 音声ON' : '') + '</div>' +
-            '<div class="job-prompt-snippet">' + escapeHtml(clip.prompt || '（プロンプトなし）') + '</div>' +
+            '<button type="button" class="clip-prompt-tap-btn" data-clip-prompt-btn aria-label="生成プロンプト全文を表示">' +
+              '<span class="clip-prompt-tap-text">' + escapeHtml(clip.prompt || '（プロンプトなし）') + '</span>' +
+              '<span class="clip-prompt-tap-cue">全文 ›</span>' +
+            '</button>' +
           '</div>' +
         '</div>';
+
+      const promptTapBtn = card.querySelector('[data-clip-prompt-btn]');
+      if (promptTapBtn) {
+        promptTapBtn.addEventListener('click', () => openClipPromptModal(clip));
+      }
 
       // Row 1: 再生 / 分析 / MP4保存 (360px-safe 3-col)
       const row1 = document.createElement('div');
@@ -9014,6 +9396,50 @@ body {
     document.body.removeChild(a);
     setTimeout(() => UrlPool.revoke(url), 5000);
     showToast('保存を開始しました: ' + filename, 'ok');
+  }
+
+  /* ============================================================
+   * Gallery Clip Full Prompt Modal (z=350)
+   * ============================================================ */
+  function openClipPromptModal(clip) {
+    if (!clip) return;
+    state.activePromptClip = clip;
+
+    const providerKey = clip.provider || 'alibaba';
+    const modelLabel = getModelDisplayName(providerKey, clip.model);
+    const resTag = (providerKey === 'alibaba' && ['480P', '720P', '1080P'].includes(clip.resolution))
+      ? clip.resolution
+      : ((clip.width && clip.height) ? (clip.width + '×' + clip.height) : (clip.resolution || 'auto'));
+    const audioLabel = clip.hasAudio ? '音声ON' : '音声OFF';
+    const metaLine = modelLabel + ' ｜ ' + resTag + '・' + (clip.durationSec || 5) + 's ｜ ' + audioLabel + ' ｜ ' + formatTimestamp(clip.createdAt);
+
+    const metaEl = document.getElementById('clipPromptMeta');
+    const enEl = document.getElementById('clipPromptEnText');
+    const jaWrap = document.getElementById('clipPromptJaWrap');
+    const jaEl = document.getElementById('clipPromptJaText');
+
+    if (metaEl) metaEl.textContent = metaLine;
+    if (enEl) enEl.textContent = (clip.prompt && clip.prompt.trim()) ? clip.prompt.trim() : '（プロンプトなし）';
+
+    const jaText = String(clip.translationJa || '').trim();
+    if (jaWrap && jaEl) {
+      if (jaText) {
+        jaEl.textContent = jaText;
+        jaWrap.style.display = 'block';
+      } else {
+        jaEl.textContent = '';
+        jaWrap.style.display = 'none';
+      }
+    }
+
+    document.getElementById('clipPromptModal').classList.add('open');
+    syncModalScrollLock();
+  }
+
+  function closeClipPromptModal() {
+    document.getElementById('clipPromptModal').classList.remove('open');
+    state.activePromptClip = null;
+    syncModalScrollLock();
   }
 
   /* ============================================================
@@ -10468,55 +10894,96 @@ body {
   function syncPartModalDurationUI() {
     const pd = normalizePartDuration(state.partModalDuration);
     state.partModalDuration = pd;
-    const summaryEl = document.getElementById('partModalDurSummary');
-    if (summaryEl) {
-      summaryEl.textContent = formatPartDurationBadge(pd) || '未指定';
+    const badgeEl = document.getElementById('partModalDurBadge');
+    if (badgeEl) {
+      const txt = formatPartDurationBadge(pd);
+      badgeEl.textContent = txt || '未判定';
+      badgeEl.classList.toggle('unset', !txt);
     }
-    const presetKey = pd.mode === 'none'
-      ? 'none'
-      : (pd.mode === 'all' ? 'all' : (pd.minSec + '-' + pd.maxSec));
-    document.querySelectorAll('#partModalDurPresets [data-pd-preset]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-pd-preset') === presetKey);
+  }
+
+  async function requestSinglePartAiDuration(partObj) {
+    const payloadList = [{
+      id: partObj.id || 'tmp_part',
+      category: partObj.category || 'subtle',
+      labelJa: partObj.labelJa || '',
+      textEn: partObj.textEn || partObj.labelJa || ''
+    }];
+    const res = await callAssistLlm({
+      systemPrompt: BATCH_PART_DURATION_SYSTEM_PROMPT,
+      userPrompt: 'Analyze recommended duration for this motion part:\n' + JSON.stringify(payloadList),
+      visionImages: [],
+      responseMimeType: 'application/json'
     });
-    const manualBox = document.getElementById('partModalDurManualBox');
-    if (manualBox) {
-      manualBox.style.display = pd.mode === 'range' ? 'grid' : 'none';
+    const durMap = safeParseBatchDurationJson(res.text);
+    const pd = durMap.get(payloadList[0].id);
+    if (pd && pd.mode !== 'none') return { pd, providerLabel: res.providerLabel };
+    // Fallback: take first entry if model altered the id
+    for (const val of durMap.values()) {
+      if (val && val.mode !== 'none') return { pd: val, providerLabel: res.providerLabel };
     }
-    if (pd.mode === 'range') {
-      const minEl = document.getElementById('partDurMinVal');
-      const maxEl = document.getElementById('partDurMaxVal');
-      if (minEl) minEl.textContent = pd.minSec + 's';
-      if (maxEl) maxEl.textContent = pd.maxSec + 's';
+    return { pd: { mode: 'none', minSec: null, maxSec: null }, providerLabel: res.providerLabel };
+  }
+
+  async function judgePartModalDurationWithAi() {
+    const textEn = document.getElementById('partTextEnInput').value.trim();
+    const labelJa = document.getElementById('partLabelJaInput').value.trim();
+    if (!textEn && !labelJa) {
+      showToast('先に英語プロンプトまたはタイトルを入力してください', 'warn');
+      return;
+    }
+    if (!ensureAssistLlmReady()) return;
+
+    const btn = document.getElementById('partModalAiJudgeBtn');
+    const prevTxt = btn ? btn.textContent : '✨ AI自動判定';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ 判定中...';
+    }
+    try {
+      const { pd, providerLabel } = await requestSinglePartAiDuration({
+        id: state.editingPartId || 'modal_part',
+        category: PART_CATEGORY_LABELS[state.partModalCategory] ? state.partModalCategory : 'subtle',
+        labelJa: labelJa,
+        textEn: textEn || labelJa
+      });
+      if (pd.mode === 'none') {
+        showToast('AIから有効な推奨秒数を取得できませんでした', 'warn');
+        return;
+      }
+      state.partModalDuration = pd;
+      syncPartModalDurationUI();
+      showToast('推奨秒数を判定しました: ' + formatPartDurationBadge(pd) + '（' + providerLabel + '）', 'ok');
+    } catch (e) {
+      showToast('AI自動判定エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = prevTxt;
+      }
     }
   }
 
-  function applyPartModalDurationPreset(presetKey) {
-    if (presetKey === 'none') {
-      state.partModalDuration = { mode: 'none', minSec: null, maxSec: null };
-    } else if (presetKey === 'all') {
-      state.partModalDuration = { mode: 'all', minSec: null, maxSec: null };
-    } else {
-      const segs = String(presetKey).split('-');
-      const mn = Number(segs[0]) || 1;
-      const mx = Number(segs[1]) || mn;
-      state.partModalDuration = normalizePartDuration({ mode: 'range', minSec: mn, maxSec: mx });
+  async function autoJudgePartDurationInBackground(partId) {
+    if (!isAssistLlmConfiguredSilently()) return;
+    const part = state.motionParts.find((p) => p.id === partId);
+    if (!part) return;
+    if (normalizePartDuration(part.partDuration).mode !== 'none') return;
+    if (!part.textEn || !part.textEn.trim()) return;
+    try {
+      const { pd } = await requestSinglePartAiDuration(part);
+      if (pd && pd.mode !== 'none') {
+        const live = state.motionParts.find((p) => p.id === partId);
+        if (live && normalizePartDuration(live.partDuration).mode === 'none') {
+          live.partDuration = pd;
+          saveMotionParts();
+          renderStudioMotionParts();
+          if (state.activeTab === 'vault' && state.vaultSubTab === 'parts') renderVaultParts();
+        }
+      }
+    } catch (e) {
+      // Silent fallback: keep as 未判定 if offline/API error
     }
-    syncPartModalDurationUI();
-  }
-
-  function stepPartModalDuration(which, delta) {
-    const pd = normalizePartDuration(state.partModalDuration);
-    let mn = pd.mode === 'range' ? pd.minSec : 2;
-    let mx = pd.mode === 'range' ? pd.maxSec : 3;
-    if (which === 'min') {
-      mn = Math.max(1, Math.min(10, mn + delta));
-      if (mn > mx) mx = mn;
-    } else {
-      mx = Math.max(1, Math.min(10, mx + delta));
-      if (mx < mn) mn = mx;
-    }
-    state.partModalDuration = { mode: 'range', minSec: mn, maxSec: mx };
-    syncPartModalDurationUI();
   }
 
   function openPartModal(existingPart) {
@@ -10552,6 +11019,7 @@ body {
       return;
     }
 
+    let savedId = null;
     if (state.editingPartId) {
       const target = state.motionParts.find((p) => p.id === state.editingPartId);
       if (target) {
@@ -10561,11 +11029,13 @@ body {
         target.textJa = textJa;
         target.partDuration = partDuration;
         delete target.slot;
+        savedId = target.id;
       }
       showToast('動作パーツを更新しました', 'ok');
     } else {
+      savedId = makeId('mp');
       state.motionParts.unshift({
-        id: makeId('mp'),
+        id: savedId,
         category: category,
         labelJa: labelJa,
         textEn: textEn || labelJa,
@@ -10579,6 +11049,11 @@ body {
     closePartModal();
     renderStudioMotionParts();
     if (state.activeTab === 'vault' && state.vaultSubTab === 'parts') renderVaultParts();
+
+    // Non-blocking background AI duration judgment when unset and LLM is configured
+    if (savedId && partDuration.mode === 'none' && textEn && isAssistLlmConfiguredSilently()) {
+      autoJudgePartDurationInBackground(savedId);
+    }
   }
 
   /* ============================================================
@@ -11063,7 +11538,7 @@ body {
     document.getElementById('partsOrgDurTotalCount').textContent = total + '件';
     const unsetBtn = document.getElementById('partsOrgDurRunUnsetBtn');
     const allBtn = document.getElementById('partsOrgDurRunAllBtn');
-    unsetBtn.textContent = '未指定 ' + unset + ' 件を一括解析';
+    unsetBtn.textContent = '未判定 ' + unset + ' 件を一括解析';
     unsetBtn.disabled = state.partsOrg.durRunning || unset === 0;
     allBtn.textContent = '全件（' + total + '件）を再解析';
     allBtn.disabled = state.partsOrg.durRunning || total === 0;
@@ -11617,10 +12092,9 @@ body {
     return { start: 0, end: total, span: total };
   }
 
-  function computeKeyframeCountForSpan(spanSec) {
-    if (spanSec <= 6) return 8;
-    if (spanSec <= 12) return 10;
-    return 12;
+  function computeKeyframeCountForSpan(spanSec, ultraLight) {
+    if (ultraLight) return 4;
+    return spanSec <= 8 ? 5 : 6;
   }
 
   function getRefVideoEffectiveMode() {
@@ -11900,7 +12374,7 @@ body {
           cleanup();
           reject(new Error('seek_timeout'));
         }
-      }, timeoutMs || 5000);
+      }, timeoutMs || 3000);
       const onSeeked = () => {
         if (!settled) {
           settled = true;
@@ -11964,7 +12438,7 @@ body {
         if (onProgress) onProgress(i + 1, count, ts);
 
         try {
-          await seekVideoWithGuard(videoEl, ts, 5000);
+          await seekVideoWithGuard(videoEl, ts, 3000);
           if (videoEl.readyState < 2) {
             await new Promise((r) => setTimeout(r, 120));
           }
@@ -12106,7 +12580,8 @@ body {
         const ja = String(p.ja || '').trim();
         const catRaw = String(p.category || '').toLowerCase();
         const category = migrateMotionPartCategory(catRaw, { labelJa: label, textEn: textEn, slot: p.slot });
-        return { category, label, en: textEn, ja };
+        const partDuration = sanitizeAiPartDuration(p);
+        return { category, label, en: textEn, ja, partDuration };
       });
 
     return {
@@ -12121,7 +12596,8 @@ body {
     };
   }
 
-  function buildGeminiRefPayload(modelName, mode, dataObj, userPrompt) {
+  function buildGeminiRefPayload(modelName, mode, dataObj, userPrompt, opts) {
+    const options = opts || {};
     const parts = [];
     if (mode === 'direct') {
       parts.push({
@@ -12141,13 +12617,17 @@ body {
       });
     }
     parts.push({ text: REF_VIDEO_ANALYZE_SYSTEM_PROMPT + '\n\n' + userPrompt });
-    // Strictly NO temperature in generationConfig
+    // Strictly NO temperature in generationConfig; cap output tokens & suppress long thinking to avoid 90s timeouts
+    const generationConfig = {
+      maxOutputTokens: 2048
+    };
+    if (!options.omitThinkingConfig) {
+      generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    }
     return JSON.stringify({
       model: modelName,
       contents: [{ role: 'user', parts: parts }],
-      generationConfig: {
-        responseMimeType: 'application/json'
-      }
+      generationConfig: generationConfig
     });
   }
 
@@ -12224,36 +12704,59 @@ body {
     const sizeTxt = errInfo.payloadBytes >= 1024 * 1024
       ? ((errInfo.payloadBytes / (1024 * 1024)).toFixed(2) + ' MB')
       : (Math.round((errInfo.payloadBytes || 0) / 1024) + ' KB');
+    const frameTxt = errInfo.activeMode === 'keyframe'
+      ? ((errInfo.frameCount || 0) + ' 枚' + (errInfo.ultraLight ? '（超軽量）' : ''))
+      : '直接動画（1本）';
 
     const htmlBody =
       '<div class="job-error-box" style="margin-bottom:8px;">' + escapeHtml(errInfo.message || '不明なエラー') + '</div>' +
       '<table class="confirm-table">' +
+        '<tr><th>失敗フェーズ</th><td>' + escapeHtml(errInfo.phase || '-') + '</td></tr>' +
         '<tr><th>解析モード</th><td>' + escapeHtml(errInfo.modeLabel || '-') + '</td></tr>' +
         '<tr><th>使用モデル</th><td>' + escapeHtml(errInfo.modelName || '-') + '</td></tr>' +
+        '<tr><th>送信枚数</th><td>' + escapeHtml(frameTxt) + '</td></tr>' +
         '<tr><th>送信サイズ</th><td>' + escapeHtml(sizeTxt) + '</td></tr>' +
-        '<tr><th>実測経過</th><td>' + escapeHtml(String(errInfo.elapsedMs || 0) + ' ms') + '</td></tr>' +
+        '<tr><th>抽出/準備時間</th><td>' + escapeHtml(String(errInfo.extractMs || 0) + ' ms') + '</td></tr>' +
+        '<tr><th>API待機時間</th><td>' + escapeHtml(String(errInfo.apiMs || 0) + ' ms') + '</td></tr>' +
+        '<tr><th>エラー種別</th><td>' + escapeHtml(errInfo.errorType || '-') + '</td></tr>' +
       '</table>';
 
     const buttons = [];
+    if (errInfo.provider === 'gemini') {
+      if (errInfo.activeMode === 'direct') {
+        buttons.push({ label: 'Gemini（キーフレーム解析）で再試行', value: 'retry_gemini_kf', cls: 'btn-primary btn-block' });
+      } else {
+        buttons.push({ label: 'Gemini（超軽量キーフレーム）で再試行', value: 'retry_gemini_ultralight', cls: 'btn-primary btn-block' });
+      }
+    }
     const canRetryQwen = errInfo.provider === 'gemini' && Boolean(state.settings.dashscopeApiKey && state.settings.dashscopeApiKey.trim());
     if (canRetryQwen) {
-      buttons.push({ label: 'Qwen-VL（キーフレーム解析）で再試行', value: 'retry_qwen', cls: 'btn-primary' });
+      buttons.push({ label: 'Qwen-VL（キーフレーム解析）で再試行', value: 'retry_qwen', cls: 'btn-cyan btn-block' });
     }
-    buttons.push({ label: '閉じる', value: 'close', cls: 'btn-ghost' });
+    buttons.push({ label: '閉じる', value: 'close', cls: 'btn-ghost btn-block' });
 
     const choice = await openConfirmModal({
       title: '参考動画の分析に失敗しました',
       html: htmlBody,
       buttons: buttons
     });
-    if (choice === 'retry_qwen') {
+    if (choice === 'retry_gemini_kf') {
+      state.refVideo.forceKeyframe = true;
+      renderRefVideoUI();
+      await runRefVideoAnalysis({ forceKeyframe: true, ultraLight: false });
+    } else if (choice === 'retry_gemini_ultralight') {
+      state.refVideo.forceKeyframe = true;
+      renderRefVideoUI();
+      await runRefVideoAnalysis({ forceKeyframe: true, ultraLight: true });
+    } else if (choice === 'retry_qwen') {
       state.refVideo.provider = 'qwen';
       renderRefVideoUI();
       await runRefVideoAnalysis();
     }
   }
 
-  async function runRefVideoAnalysis() {
+  async function runRefVideoAnalysis(runOpts) {
+    const opts = runOpts || {};
     const rv = state.refVideo;
     if (!rv.blob) {
       showToast('先に参考動画を選択してください', 'warn');
@@ -12291,90 +12794,16 @@ body {
     const qwenModel = (state.settings.qwenVlModel || DEFAULT_QWEN_VL_MODEL).trim() || DEFAULT_QWEN_VL_MODEL;
     const modelName = providerKey === 'gemini' ? geminiModel : qwenModel;
     const modeInfo = getRefVideoEffectiveMode();
-    let activeMode = modeInfo.mode;
+    const ultraLight = Boolean(opts.ultraLight);
+    let activeMode = (opts.forceKeyframe || ultraLight) ? 'keyframe' : modeInfo.mode;
     let payloadBytes = 0;
     let usedFrameCount = 0;
+    let currentPhase = 'キーフレーム抽出中';
+    let extractMs = 0;
+    let apiMs = 0;
+    let errorType = 'Unknown';
 
-    try {
-      let bodyStr = '';
-
-      // 1. Direct Video Mode (ONLY when Gemini & <= 4.0MB & !forceKeyframe)
-      if (activeMode === 'direct' && rv.sizeBytes <= DIRECT_VIDEO_MAX_BYTES) {
-        updateStatus('動画を準備中...');
-        let b64 = await blobToBase64Transient(rv.blob);
-        const userPrompt = buildRefVideoUserPrompt('direct', []);
-        bodyStr = buildGeminiRefPayload(modelName, 'direct', { mimeType: rv.mimeType, base64: b64 }, userPrompt);
-        b64 = ''; // immediately release Base64 reference
-        payloadBytes = new Blob([bodyStr]).size;
-
-        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES) {
-          bodyStr = '';
-          activeMode = 'keyframe';
-          showToast('送信サイズが5.6MBを超えるため自動キーフレーム解析へ切り替えます', 'warn');
-        }
-      } else {
-        activeMode = 'keyframe';
-      }
-
-      // 2. Keyframe Mode (4.0MB+, manual switch, Qwen-VL, or direct >5.6MB fallback)
-      if (activeMode === 'keyframe') {
-        const range = getRefVideoRangeBounds();
-        const targetCount = computeKeyframeCountForSpan(range.span || rv.durationSec || 8);
-        let frames = await extractRefVideoKeyframes(
-          rv.blob,
-          range,
-          targetCount,
-          640,
-          0.72,
-          (cur, tot) => updateStatus('キーフレーム抽出中 (' + cur + '/' + tot + ')...')
-        );
-        if (frames.length < 3) {
-          throw new Error('キーフレームを十分に抽出できませんでした（取得: ' + frames.length + '枚 / 最低3枚必要）。別の動画または区間でお試しください');
-        }
-
-        const buildKfBody = (frList) => {
-          const tsList = frList.map((f) => f.relSec);
-          const uPrompt = buildRefVideoUserPrompt('keyframe', tsList);
-          return providerKey === 'gemini'
-            ? buildGeminiRefPayload(modelName, 'keyframe', { frames: frList }, uPrompt)
-            : buildQwenRefPayload(modelName, frList, uPrompt);
-        };
-
-        bodyStr = buildKfBody(frames);
-        payloadBytes = new Blob([bodyStr]).size;
-
-        // Auto-compress stage 1: 512px, quality 0.58
-        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES) {
-          updateStatus('ペイロード最適化中 (1/2)...');
-          const nextFrames = [];
-          for (let i = 0; i < frames.length; i++) {
-            const rc = await recompressDataUrl(frames[i].dataUrl, 512, 0.58);
-            nextFrames.push(Object.assign({}, frames[i], rc));
-          }
-          frames = nextFrames;
-          bodyStr = buildKfBody(frames);
-          payloadBytes = new Blob([bodyStr]).size;
-        }
-
-        // Auto-compress stage 2: subsample to max 8 frames, 512px, quality 0.55
-        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES && frames.length > 8) {
-          updateStatus('ペイロード最適化中 (2/2)...');
-          const reduced = [];
-          for (let i = 0; i < 8; i++) {
-            const idx = Math.round((i / 7) * (frames.length - 1));
-            const rc = await recompressDataUrl(frames[idx].dataUrl, 512, 0.55);
-            reduced.push(Object.assign({}, frames[idx], rc));
-          }
-          frames = reduced;
-          bodyStr = buildKfBody(frames);
-          payloadBytes = new Blob([bodyStr]).size;
-        }
-
-        usedFrameCount = frames.length;
-        frames = null; // release frame Base64 arrays before fetch
-      }
-
-      // 3. Send API request with 90s timeout & manual AbortController
+    const sendRefRequest = async (bodyPayloadStr) => {
       const controller = new AbortController();
       rv.abortController = controller;
       let timedOut = false;
@@ -12383,10 +12812,7 @@ body {
         try { controller.abort(); } catch (e) {}
       }, REF_VIDEO_API_TIMEOUT_MS);
 
-      updateStatus(activeMode === 'direct' ? '動画を送信・AI解析中...' : 'キーフレームを送信・AI解析中...');
-
-      let res;
-      let resText = '';
+      const apiStart = Date.now();
       try {
         const endpoint = providerKey === 'gemini' ? '/gemini/llm/generate' : '/ali/llm/chat';
         const headers = {
@@ -12400,36 +12826,155 @@ body {
         const fetchPromise = fetch(workerUrl + endpoint, {
           method: 'POST',
           headers: headers,
-          body: bodyStr,
+          body: bodyPayloadStr,
           signal: controller.signal
         });
-        bodyStr = ''; // immediately drop payload string reference for GC
-        res = await fetchPromise;
-        resText = await res.text();
+        const res = await fetchPromise;
+        const resText = await res.text();
+        apiMs += (Date.now() - apiStart);
+        return { res, resText };
       } catch (fetchErr) {
+        apiMs += (Date.now() - apiStart);
         if (timedOut) {
+          errorType = 'Timeout (90s)';
           throw new Error('APIリクエストがタイムアウトしました（90秒）');
         }
         if (fetchErr && fetchErr.name === 'AbortError') {
           throw new Error('USER_ABORTED');
         }
+        errorType = 'Network / Fetch Error';
         throw fetchErr;
       } finally {
         clearTimeout(timeoutId);
       }
+    };
+
+    try {
+      let bodyStr = '';
+      let fallbackBodyBuilder = null;
+      const extractStart = Date.now();
+
+      // 1. Direct Video Mode (ONLY when Gemini & <= 4.0MB & !forceKeyframe & !ultraLight)
+      if (activeMode === 'direct' && rv.sizeBytes <= DIRECT_VIDEO_MAX_BYTES) {
+        currentPhase = '動画データ準備中';
+        updateStatus('動画を準備中...');
+        let b64 = await blobToBase64Transient(rv.blob);
+        const userPrompt = buildRefVideoUserPrompt('direct', []);
+        bodyStr = buildGeminiRefPayload(modelName, 'direct', { mimeType: rv.mimeType, base64: b64 }, userPrompt);
+        payloadBytes = new Blob([bodyStr]).size;
+        if (payloadBytes <= PAYLOAD_SAFE_MAX_BYTES) {
+          const directMime = rv.mimeType;
+          fallbackBodyBuilder = async () => {
+            let tmpB64 = await blobToBase64Transient(rv.blob);
+            const out = buildGeminiRefPayload(modelName, 'direct', { mimeType: directMime, base64: tmpB64 }, userPrompt, { omitThinkingConfig: true });
+            tmpB64 = '';
+            return out;
+          };
+        }
+        b64 = ''; // immediately release Base64 reference
+
+        if (payloadBytes > PAYLOAD_SAFE_MAX_BYTES) {
+          bodyStr = '';
+          fallbackBodyBuilder = null;
+          activeMode = 'keyframe';
+          showToast('送信サイズが5.6MBを超えるため自動キーフレーム解析へ切り替えます', 'warn');
+        }
+      } else {
+        activeMode = 'keyframe';
+      }
+
+      // 2. Keyframe Mode (ONLY JPEG frames — zero video binary)
+      if (activeMode === 'keyframe') {
+        currentPhase = 'キーフレーム抽出中';
+        const range = getRefVideoRangeBounds();
+        const targetCount = computeKeyframeCountForSpan(range.span || rv.durationSec || 8, ultraLight);
+        const maxEdge = ultraLight ? 384 : 512;
+        const jpegQuality = ultraLight ? 0.55 : 0.65;
+        let frames = await extractRefVideoKeyframes(
+          rv.blob,
+          range,
+          targetCount,
+          maxEdge,
+          jpegQuality,
+          (cur, tot) => updateStatus((ultraLight ? '超軽量キーフレーム抽出中 (' : 'キーフレーム抽出中 (') + cur + '/' + tot + ')...')
+        );
+        if (frames.length < 3) {
+          errorType = 'Keyframe Extract Error';
+          throw new Error('キーフレームを十分に抽出できませんでした（取得: ' + frames.length + '枚 / 最低3枚必要）。別の動画または区間でお試しください');
+        }
+
+        const buildKfBody = (frList, gOpts) => {
+          const tsList = frList.map((f) => f.relSec);
+          const uPrompt = buildRefVideoUserPrompt('keyframe', tsList);
+          return providerKey === 'gemini'
+            ? buildGeminiRefPayload(modelName, 'keyframe', { frames: frList }, uPrompt, gOpts)
+            : buildQwenRefPayload(modelName, frList, uPrompt);
+        };
+
+        bodyStr = buildKfBody(frames);
+        payloadBytes = new Blob([bodyStr]).size;
+
+        // Auto-compress if payload exceeds 750KB (normal) or 450KB (ultraLight)
+        const softCap = ultraLight ? (450 * 1024) : (750 * 1024);
+        if (payloadBytes > softCap) {
+          updateStatus('ペイロード軽量化中...');
+          const reEdge = ultraLight ? 320 : 448;
+          const reQual = ultraLight ? 0.48 : 0.55;
+          const nextFrames = [];
+          for (let i = 0; i < frames.length; i++) {
+            const rc = await recompressDataUrl(frames[i].dataUrl, reEdge, reQual);
+            nextFrames.push(Object.assign({}, frames[i], rc));
+          }
+          frames = nextFrames;
+          bodyStr = buildKfBody(frames);
+          payloadBytes = new Blob([bodyStr]).size;
+        }
+
+        usedFrameCount = frames.length;
+        if (providerKey === 'gemini') {
+          const cachedNoThinkBody = buildKfBody(frames, { omitThinkingConfig: true });
+          fallbackBodyBuilder = async () => cachedNoThinkBody;
+        }
+        frames = null; // release frame Base64 arrays before fetch
+      }
+      extractMs = Date.now() - extractStart;
+
+      // 3. Send API request with 90s timeout & thinkingConfig HTTP 400 fallback
+      currentPhase = 'API送信・応答待機中';
+      updateStatus(activeMode === 'direct' ? '動画を送信・AI解析中...' : (ultraLight ? '超軽量キーフレーム送信中...' : 'キーフレームを送信・AI解析中...'));
+
+      let { res, resText } = await sendRefRequest(bodyStr);
+      bodyStr = ''; // release payload string for GC
+
+      // Automatic fallback if Gemini rejects thinkingConfig with HTTP 400
+      if (providerKey === 'gemini' && !res.ok && res.status === 400 && fallbackBodyBuilder &&
+          /thinking|Unknown name|INVALID_ARGUMENT/i.test(resText)) {
+        updateStatus('標準設定で自動再試行中...');
+        let retryBody = await fallbackBodyBuilder();
+        fallbackBodyBuilder = null;
+        payloadBytes = new Blob([retryBody]).size;
+        const retryOut = await sendRefRequest(retryBody);
+        retryBody = '';
+        res = retryOut.res;
+        resText = retryOut.resText;
+      }
+      fallbackBodyBuilder = null;
 
       let data = null;
       try { data = JSON.parse(resText); } catch (e) {}
 
       if (!res.ok) {
+        errorType = 'HTTP ' + res.status;
         const msg = (data && ((data.error && data.error.message) || data.message || data.error)) || resText.slice(0, 240) || ('HTTP ' + res.status);
         throw new Error((providerKey === 'gemini' ? 'Gemini' : 'Qwen-VL') + ' HTTP ' + res.status + ': ' + msg);
       }
 
+      currentPhase = 'JSON解析中';
       let rawContent = '';
       if (providerKey === 'gemini') {
         const blockReason = data && data.promptFeedback && data.promptFeedback.blockReason;
         if (blockReason) {
+          errorType = 'Safety Block (' + blockReason + ')';
           throw new Error('Gemini安全フィルタによりブロックされました（blockReason: ' + blockReason + '）');
         }
         const cand = data && data.candidates && data.candidates[0];
@@ -12437,6 +12982,7 @@ body {
         const candParts = cand && cand.content && cand.content.parts;
         rawContent = Array.isArray(candParts) ? candParts.map((p) => p.text || '').join('\n') : '';
         if (!rawContent.trim()) {
+          errorType = 'Empty Response (' + (finishReason || 'EMPTY') + ')';
           throw new Error('Geminiから空応答が返されました（finishReason: ' + (finishReason || 'EMPTY') + '）');
         }
       } else {
@@ -12445,11 +12991,19 @@ body {
           ? msgContent.map((p) => (typeof p === 'string' ? p : (p.text || ''))).join('\n')
           : String(msgContent || '');
         if (!rawContent.trim()) {
+          errorType = 'Empty Response';
           throw new Error('Qwen-VLから空応答が返されました');
         }
       }
 
-      const parsed = safeParseRefVideoJson(rawContent, getRefVideoTargetDurationSec());
+      let parsed;
+      try {
+        parsed = safeParseRefVideoJson(rawContent, getRefVideoTargetDurationSec());
+      } catch (parseErr) {
+        errorType = 'JSON Parse Error';
+        throw parseErr;
+      }
+
       rv.result = Object.assign({}, parsed, {
         analysisMode: activeMode,
         frameCount: usedFrameCount,
@@ -12467,8 +13021,17 @@ body {
       } else {
         await showRefVideoErrorModal({
           provider: providerKey,
+          activeMode: activeMode,
+          ultraLight: ultraLight,
+          frameCount: usedFrameCount,
+          phase: currentPhase,
+          extractMs: extractMs,
+          apiMs: apiMs,
+          errorType: errorType,
           modelName: modelName,
-          modeLabel: activeMode === 'direct' ? '直接解析（音声込）' : ('キーフレーム解析' + (usedFrameCount ? ' (' + usedFrameCount + '枚)' : '')),
+          modeLabel: activeMode === 'direct'
+            ? '直接解析（音声込）'
+            : ((ultraLight ? '超軽量キーフレーム解析' : 'キーフレーム解析') + (usedFrameCount ? ' (' + usedFrameCount + '枚)' : '')),
           payloadBytes: payloadBytes,
           elapsedMs: Date.now() - startTime,
           message: (err && err.message) ? err.message : String(err)
@@ -12564,14 +13127,20 @@ body {
               saveBtn.textContent = '✓ 保存済';
               return;
             }
+            const newRefPartId = makeId('mp');
+            const normPd = normalizePartDuration(p.partDuration);
             state.motionParts.unshift({
-              id: makeId('mp'),
+              id: newRefPartId,
               category: PART_CATEGORY_LABELS[p.category] ? p.category : 'expressive',
               labelJa: p.label,
               textEn: p.en,
               textJa: p.ja || '',
+              partDuration: normPd,
               createdAt: Date.now()
             });
+            if (normPd.mode === 'none' && p.en && isAssistLlmConfiguredSilently()) {
+              autoJudgePartDurationInBackground(newRefPartId);
+            }
             saveMotionParts();
             renderStudioMotionParts();
             if (state.activeTab === 'vault' && state.vaultSubTab === 'parts') renderVaultParts();
@@ -12989,20 +13558,46 @@ body {
       state.studio.timeline.audio = ev.target.value;
       saveStudioDraft();
     });
+    document.getElementById('tlClearCameraBtn').addEventListener('click', () => {
+      state.studio.timeline.camera = '';
+      renderTimelineBuilder();
+      saveStudioDraft();
+    });
+    document.getElementById('tlClearAudioBtn').addEventListener('click', () => {
+      state.studio.timeline.audio = '';
+      renderTimelineBuilder();
+      saveStudioDraft();
+    });
     document.getElementById('tlPickCameraBtn').addEventListener('click', () => openPartPickerModal('camera', 'camera', 0));
     document.getElementById('tlPickAudioBtn').addEventListener('click', () => openPartPickerModal('audio', 'audio', 0));
     document.getElementById('tlApplyBtn').addEventListener('click', () => applyTimelineToPrompt());
-    document.getElementById('tlApplyAiBtn').addEventListener('click', async () => {
-      const ok = applyTimelineToPrompt();
-      if (ok) await buildAiDirectedPrompt();
-    });
-    document.getElementById('tlClearBtn').addEventListener('click', () => {
-      state.studio.timeline.camera = '';
-      state.studio.timeline.audio = '';
-      state.studio.timeline.phases.forEach((ph) => { ph.text = ''; });
+    document.getElementById('tlApplyAiBtn').addEventListener('click', () => applyTimelineWithAiPolish());
+    document.getElementById('tlClearAllBtn').addEventListener('click', async () => {
+      const tl = state.studio.timeline;
+      const hasAny = Boolean(
+        (tl.camera && tl.camera.trim()) ||
+        (tl.audio && tl.audio.trim()) ||
+        tl.phases.some((ph) => ph.text && ph.text.trim())
+      );
+      if (!hasAny) {
+        showToast('タイムラインはすでに空です', '');
+        return;
+      }
+      const ok = await openConfirmModal({
+        title: 'タイムラインを全クリア',
+        message: 'カメラ・各フェーズ・音声の入力をすべてクリアしますか？',
+        buttons: [
+          { label: '全クリアする', value: true, cls: 'btn-danger' },
+          { label: 'キャンセル', value: false, cls: 'btn-ghost' }
+        ]
+      });
+      if (!ok) return;
+      tl.camera = '';
+      tl.audio = '';
+      tl.phases.forEach((ph) => { ph.text = ''; });
       renderTimelineBuilder();
       saveStudioDraft();
-      showToast('タイムラインをクリアしました', 'ok');
+      showToast('タイムラインをすべてクリアしました', 'ok');
     });
 
     bindAccordion('motionChipsAccBtn', 'motionChipsAccBody', 'motionChipsAccChevron');
@@ -13058,17 +13653,38 @@ body {
     document.getElementById('promptModalCancelBtn').addEventListener('click', closePromptModal);
     document.getElementById('promptModalSaveBtn').addEventListener('click', handleSavePromptModal);
 
-    // Part Modal (4-Category + Duration + EN<->JA Translation)
+    // Part Modal (4-Category + AI Duration + EN<->JA Translation)
     bindSegGroup('partModalCatPills', (val) => {
       state.partModalCategory = val;
     });
-    document.querySelectorAll('#partModalDurPresets [data-pd-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => applyPartModalDurationPreset(btn.getAttribute('data-pd-preset')));
+    document.getElementById('partModalAiJudgeBtn').addEventListener('click', judgePartModalDurationWithAi);
+
+    // Gallery Clip Full Prompt Modal (z=350)
+    document.getElementById('clipPromptModalCloseBtn').addEventListener('click', closeClipPromptModal);
+    document.getElementById('clipPromptDismissBtn').addEventListener('click', closeClipPromptModal);
+    document.getElementById('clipPromptModal').addEventListener('click', (ev) => {
+      if (ev.target === ev.currentTarget) closeClipPromptModal();
     });
-    document.getElementById('partDurMinMinusBtn').addEventListener('click', () => stepPartModalDuration('min', -1));
-    document.getElementById('partDurMinPlusBtn').addEventListener('click', () => stepPartModalDuration('min', 1));
-    document.getElementById('partDurMaxMinusBtn').addEventListener('click', () => stepPartModalDuration('max', -1));
-    document.getElementById('partDurMaxPlusBtn').addEventListener('click', () => stepPartModalDuration('max', 1));
+    document.getElementById('clipPromptCopyBtn').addEventListener('click', async () => {
+      const clip = state.activePromptClip;
+      const body = clip && clip.prompt ? clip.prompt.trim() : '';
+      if (!body) {
+        showToast('コピーするプロンプトがありません', 'warn');
+        return;
+      }
+      await copyTextToClipboard(body);
+      showToast('生成プロンプトをコピーしました', 'ok');
+    });
+    document.getElementById('clipPromptSaveVaultBtn').addEventListener('click', () => {
+      const clip = state.activePromptClip;
+      if (!clip) return;
+      const body = (clip.prompt || '').trim();
+      const ja = (clip.translationJa || '').trim();
+      const durNum = Number(clip.durationSec) || 5;
+      const recDur = durNum < 6.5 ? '5' : (durNum < 9.0 ? '8' : '10');
+      closeClipPromptModal();
+      openPromptModal(null, body, '', ja, recDur);
+    });
 
     // Motion Parts Organizer & Batch Duration Analyzer Modal (z=255)
     document.getElementById('openPartsOrgModalBtn').addEventListener('click', openPartsOrgModal);
@@ -13424,6 +14040,8 @@ body {
         closeFilmstripModal(false);
       } else if (document.getElementById('videoModal').classList.contains('open')) {
         closeVideoModal(false);
+      } else if (document.getElementById('clipPromptModal').classList.contains('open')) {
+        closeClipPromptModal();
       } else if (document.getElementById('partPickerModal').classList.contains('open')) {
         closePartPickerModal();
       } else if (document.getElementById('partsOrgModal').classList.contains('open')) {
