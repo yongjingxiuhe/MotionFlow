@@ -877,44 +877,94 @@ body {
   word-break: break-word;
 }
 
-.clip-prompt-scroll-box {
-  max-height: 40dvh;
+#clipPromptModal .modal-panel {
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.clip-prompt-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 1px;
+}
+
+.clip-prompt-modal-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+
+.clip-prompt-section {
+  margin-bottom: 9px;
+}
+
+.clip-prompt-section:last-child {
+  margin-bottom: 0;
+}
+
+.clip-prompt-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.clip-prompt-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.clip-prompt-section-label.ja {
+  color: #d8b4fe;
+}
+
+.clip-prompt-translate-btn {
+  min-height: 26px;
+  padding: 3px 9px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.clip-prompt-translate-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.clip-prompt-textarea {
+  width: 100%;
+  height: 118px;
+  min-height: 56px;
   background: var(--bg-input);
+  color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 9px 10px;
-  font-size: 0.79rem;
-  line-height: 1.5;
-  color: var(--text);
-  white-space: pre-wrap;
-  word-break: break-word;
-  -webkit-overflow-scrolling: touch;
-}
-
-.clip-prompt-ja-wrap {
-  margin-top: 8px;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.28);
-  border-radius: var(--radius-sm);
-  padding: 8px 9px;
-}
-
-.clip-prompt-ja-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #d8b4fe;
-  margin-bottom: 3px;
-}
-
-.clip-prompt-ja-text {
-  max-height: 22dvh;
-  overflow-y: auto;
-  font-size: 0.76rem;
+  padding: 8px 9px 24px;
+  font-size: 0.78rem;
+  font-family: inherit;
   line-height: 1.48;
+  resize: none;
+  outline: none;
+  display: block;
+}
+
+.clip-prompt-textarea.ja {
+  height: 92px;
+  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(168, 85, 247, 0.32);
   color: var(--text-sub);
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 .job-error-box {
@@ -3450,17 +3500,31 @@ body {
 <!-- ==================== MODAL: GALLERY CLIP FULL PROMPT (z=350) ==================== -->
 <div id="clipPromptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clipPromptModalTitle">
   <div class="modal-panel">
-    <div class="modal-head">
+    <div class="modal-head" style="flex-shrink:0;">
       <h3 class="modal-title" id="clipPromptModalTitle">生成プロンプト</h3>
       <button type="button" class="modal-close-btn" id="clipPromptModalCloseBtn" aria-label="閉じる">×</button>
     </div>
-    <div id="clipPromptMeta" class="clip-prompt-meta-bar"></div>
-    <div id="clipPromptEnText" class="clip-prompt-scroll-box"></div>
-    <div id="clipPromptJaWrap" class="clip-prompt-ja-wrap" style="display:none;">
-      <div class="clip-prompt-ja-label">日本語訳</div>
-      <div id="clipPromptJaText" class="clip-prompt-ja-text"></div>
+    <div class="clip-prompt-modal-body">
+      <div id="clipPromptMeta" class="clip-prompt-meta-bar"></div>
+      <div class="clip-prompt-section">
+        <div class="clip-prompt-section-head">
+          <span class="clip-prompt-section-label">英語プロンプト</span>
+        </div>
+        <div id="clipPromptEnWrap" class="prompt-box-wrap">
+          <textarea id="clipPromptEnText" class="clip-prompt-textarea" readonly placeholder="（プロンプトなし）"></textarea>
+        </div>
+      </div>
+      <div class="clip-prompt-section">
+        <div class="clip-prompt-section-head">
+          <span class="clip-prompt-section-label ja">日本語訳</span>
+          <button type="button" class="clip-prompt-translate-btn" id="clipPromptTranslateBtn">🇯🇵 翻訳する</button>
+        </div>
+        <div id="clipPromptJaWrap" class="prompt-box-wrap">
+          <textarea id="clipPromptJaText" class="clip-prompt-textarea ja" readonly placeholder="日本語訳はまだありません。「🇯🇵 翻訳する」を押すとAIが翻訳し、このクリップへ保存します。"></textarea>
+        </div>
+      </div>
     </div>
-    <div class="btn-grid-3" style="margin-top:10px;">
+    <div class="btn-grid-3 clip-prompt-modal-footer">
       <button type="button" class="btn btn-primary btn-sm" id="clipPromptCopyBtn">コピー</button>
       <button type="button" class="btn btn-purple btn-sm" id="clipPromptSaveVaultBtn">Vaultへ保存</button>
       <button type="button" class="btn btn-ghost btn-sm" id="clipPromptDismissBtn">閉じる</button>
@@ -3585,14 +3649,14 @@ body {
   const REF_VIDEO_API_TIMEOUT_MS = 90000;
   const REF_VIDEO_ANALYZE_SYSTEM_PROMPT = [
     'You are an I2V motion analyst for Wan 3.0 / Kling 3.0. Analyze the video or sequential keyframes and return ONLY one compact valid JSON object (no markdown fences, no commentary):',
-    '{"title":"15〜28文字の日本語名","recommendedDuration":8,"recommendedAudioStyle":"voice_ambient","cameraSummary":"日本語カメラ要約","audioSummary":"日本語音声要約","englishPrompt":"...","japaneseSummary":"自然な日本語訳","motionParts":[{"category":"subtle|expressive|cinematic|audio","label":"18文字以内日本語名","en":"8-18 word English phrase","ja":"日本語訳","durationMode":"range|all","minSec":2,"maxSec":3}]}',
+    '{"title":"15〜28文字の日本語名","recommendedGroup":"subtle|expressive|cinematic","recommendedDuration":8,"recommendedAudioStyle":"voice_ambient","cameraSummary":"日本語カメラ要約","audioSummary":"日本語音声要約","englishPrompt":"...","japaneseSummary":"自然な日本語訳","motionParts":[{"category":"subtle|expressive|cinematic|audio","label":"18文字以内日本語名","en":"8-18 word English phrase","ja":"日本語訳","durationMode":"range|all","minSec":2,"maxSec":3}]}',
     'RULES:',
-    '1. recommendedDuration: 5, 8, or 10. recommendedAudioStyle: "voice_ambient", "ambient_only", or "auto_bgm".',
-    '2. englishPrompt: 1 flowing continuous single-take English paragraph (55-120 words, NO timestamps/timecodes/bullets/cuts) progressing smoothly from opening hold -> expression/posture shift -> main action/follow-through, ending with "continuous single shot, no scene cuts".',
-    '3. Generalize ON -> omit specific face/hair/outfit/location details; use "The subject" and focus on motion, gaze, expression, gestures, pacing.',
-    '4. Composition ON -> keep generic framing, camera move, and lighting direction. Avoid "camera lens" or "Static camera"; use "Locked-off POV shot" and "toward the viewer".',
-    '5. Audio ON (non-BGM) -> natural human/room sounds only (no "wind"/"breeze"), include "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise". Audio OFF -> omit audio.',
-    '6. motionParts: 3 to 5 reusable parts (category in subtle/expressive/cinematic/audio; 8-18 words for visual, 20-32 words for audio) with durationMode ("all" for audio/static camera/lighting, or "range" with integer minSec/maxSec 1..10).'
+    '1. recommendedGroup: "subtle" (natural sway/breathing/blinking/calm poise), "expressive" (expression/gaze shifts, hair-tuck, beckoning, head tilt, kiss, leaning in), or "cinematic" (dolly/pan/orbit/zoom camera-led staging). recommendedDuration: 5, 8, or 10. recommendedAudioStyle: "voice_ambient", "ambient_only", or "auto_bgm".',
+    '2. englishPrompt: 1 flowing English paragraph (55-120 words, NO timestamps/timecodes/bullets/cuts). ALWAYS begin with "One unbroken continuous single take, no cuts." at the start (do NOT repeat single-take phrases at the end). Progress smoothly from opening hold -> expression/posture shift -> main action -> closing close-up/hold/expression beat without omitting the ending beat.',
+    '3. Generalize ON -> omit ALL source-specific face, hair, outfit, background/location, AND lighting descriptions (never mention source lighting such as "under bright natural side-lighting"); use "The subject" and focus purely on reusable motion, gaze, expression, gestures, and pacing.',
+    '4. Composition ON -> keep generic framing and camera movement only (no source lighting). Avoid "camera lens" or "Static camera"; use "Locked-off POV shot" and "toward the viewer". NEVER contradict a locked-off/fixed camera with "push-in" or "dolly-in"; if the subject gets closer in a fixed shot, describe the subject leaning in or moving closer toward the viewer.',
+    '5. Audio ON (non-BGM) -> weave concrete positive sounds from audioSummary directly into englishPrompt (e.g., soft breathing, quiet giggle, soft kissing lip sound, subtle clothing rustle; no "wind"/"breeze"), followed ONCE by "strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise" (never duplicate). Audio OFF -> omit audio.',
+    '6. motionParts: 3 to 5 reusable parts (category in subtle/expressive/cinematic/audio; 8-18 words visual, 20-32 words audio) with durationMode ("all" for audio/static camera, or "range" with integer minSec/maxSec 1..10).'
   ].join('\n');
 
   const LS_KEYS = {
@@ -6320,21 +6384,98 @@ body {
   /* ============================================================
    * Phase 3.5: AI Director Prompt Builder & JA Translation Preview
    * ============================================================ */
-  function cleanTranslatedPrompt(rawText) {
+  const CANONICAL_NOISE_BGM_BAN = 'strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise';
+  const CANONICAL_SINGLE_TAKE_START = 'One unbroken continuous single take, no cuts.';
+  const CANONICAL_SINGLE_TAKE_END = 'continuous single shot, no scene cuts';
+
+  function hasEquivalentNoiseBgmBan(text) {
+    const s = String(text || '');
+    const hasMusicBan = /\b(?:strictly\s+)?no\s+(?:background\s+music|bgm)\b/i.test(s);
+    const hasNoiseBan = /\bno\s+(?:mechanical\s+hum|wind\s+noise|motor|engine)\b/i.test(s);
+    return hasMusicBan && hasNoiseBan;
+  }
+
+  function dedupeAudioAndSingleTakeClauses(rawText, options) {
+    const opts = options || {};
+    const singleTakePosition = opts.singleTakePosition || 'keep'; // 'start' | 'end' | 'keep'
+    const requireSingleTake = opts.requireSingleTake !== false;
+    const requireNoiseBan = Boolean(opts.requireNoiseBan);
+
+    let text = String(rawText || '').replace(/\s*\n+\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    if (!text) return '';
+
+    // 1. Deduplicate noise / BGM ban clauses (even when literal "no BGM" is omitted)
+    const banClauseRe = /(?:[,;.]\s*|\b)(?:strictly\s+)?no\s+(?:background\s+music|bgm)(?:\s*,\s*(?:and\s+)?no\s+(?:bgm|background\s+music|music|motor|engine|mechanical\s+hum|mechanical\s+noise|wind\s+noise|wind|ambient\s+noise|background\s+noise|static|hiss|distortion|camera\s+noise))+\.?/gi;
+    const banMatches = text.match(banClauseRe) || [];
+    if (banMatches.length > 1) {
+      let kept = false;
+      text = text.replace(banClauseRe, (m) => {
+        if (!kept) {
+          kept = true;
+          const lead = /^\s*([,;.])/.exec(m);
+          return (lead ? lead[1] + ' ' : '') + CANONICAL_NOISE_BGM_BAN;
+        }
+        return '';
+      });
+    }
+
+    // 2. Deduplicate single-take declarations
+    const singleTakeRe = /(?:[,;.]\s*|\b)(?:one\s+)?(?:unbroken\s+)?continuous\s+single\s+(?:take|shot)(?:\s*,\s*no\s+(?:scene\s+)?cuts)?\.?/gi;
+    if (singleTakePosition === 'start') {
+      text = text.replace(singleTakeRe, ' ');
+      text = text.replace(/^[\s,;.]+/, '').replace(/\s{2,}/g, ' ').trim();
+      text = CANONICAL_SINGLE_TAKE_START + (text ? ' ' + text : '');
+    } else {
+      const stMatches = text.match(singleTakeRe) || [];
+      if (stMatches.length > 1) {
+        let keptSt = false;
+        text = text.replace(singleTakeRe, (m) => {
+          if (!keptSt) {
+            keptSt = true;
+            return m;
+          }
+          return '';
+        });
+      } else if (stMatches.length === 0 && requireSingleTake) {
+        text = text.replace(/[.,\s]+$/, '') + ', ' + CANONICAL_SINGLE_TAKE_END + '.';
+      }
+    }
+
+    // 3. Ensure noise/BGM ban clause ONCE if required and no equivalent exists
+    if (requireNoiseBan && !hasEquivalentNoiseBgmBan(text)) {
+      const trailingStRe = /,?\s*(?:one\s+)?(?:unbroken\s+)?continuous\s+single\s+(?:take|shot)(?:\s*,\s*no\s+(?:scene\s+)?cuts)?\.?$/i;
+      if (singleTakePosition !== 'start' && trailingStRe.test(text)) {
+        text = text.replace(trailingStRe, ', ' + CANONICAL_NOISE_BGM_BAN + ', ' + CANONICAL_SINGLE_TAKE_END + '.');
+      } else {
+        text = text.replace(/[.,\s]+$/, '') + ', ' + CANONICAL_NOISE_BGM_BAN + '.';
+      }
+    }
+
+    // 4. Clean up punctuation artifacts from removals
+    text = text
+      .replace(/\s+([,.;])/g, '$1')
+      .replace(/,\s*,+/g, ', ')
+      .replace(/\.\s*,\s*/g, '. ')
+      .replace(/,\s*\./g, '.')
+      .replace(/\.{2,}/g, '.')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    return text;
+  }
+
+  function cleanTranslatedPrompt(rawText, options) {
     let text = String(rawText || '');
     text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     text = text.replace(/```(?:[a-z]+)?\s*/gi, '').replace(/```/g, '').trim();
     text = text.replace(/^[\s"'「『`]+|[\s"'」』`]+$/g, '').trim();
     text = text.replace(/\s*\n+\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
     if (!text) return '';
-    if (!/continuous single shot,\s*no scene cuts/i.test(text)) {
-      if (/continuous single shot/i.test(text)) {
-        text = text.replace(/[.,\s]+$/, '') + ', no scene cuts';
-      } else {
-        text = text.replace(/[.,\s]+$/, '') + ', continuous single shot, no scene cuts';
-      }
-    }
-    return text;
+    return dedupeAudioAndSingleTakeClauses(text, Object.assign({
+      singleTakePosition: 'keep',
+      requireSingleTake: true,
+      requireNoiseBan: false
+    }, options || {}));
   }
 
   function cleanJaTranslation(rawText) {
@@ -6346,18 +6487,14 @@ body {
     return text;
   }
 
-  function ensureNoNoiseBgmBan(promptEn) {
+  function ensureNoNoiseBgmBan(promptEn, options) {
     let text = String(promptEn || '').trim();
     if (!text) return '';
-    const banClause = 'strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise';
-    if (/no mechanical hum/i.test(text) && /no wind noise/i.test(text) && /no bgm/i.test(text)) {
-      return text;
-    }
-    const suffixRe = /,?\s*continuous single shot,\s*no scene cuts\.?$/i;
-    if (suffixRe.test(text)) {
-      return text.replace(suffixRe, ', ' + banClause + ', continuous single shot, no scene cuts');
-    }
-    return text.replace(/[.,\s]+$/, '') + ', ' + banClause + ', continuous single shot, no scene cuts';
+    return dedupeAudioAndSingleTakeClauses(text, Object.assign({
+      singleTakePosition: 'keep',
+      requireSingleTake: true,
+      requireNoiseBan: true
+    }, options || {}));
   }
 
   function safeParseDirectorJson(rawText) {
@@ -7892,10 +8029,10 @@ body {
       return false;
     }
 
-    let assembled = stripTimelineTimestamps(chunks.join(' '));
-    if (!/continuous single (?:shot|take)/i.test(assembled)) {
-      assembled = assembled.replace(/[.,\s]+$/, '') + ', continuous single shot, no scene cuts';
-    }
+    let assembled = dedupeAudioAndSingleTakeClauses(
+      stripTimelineTimestamps(chunks.join(' ')),
+      { singleTakePosition: 'keep', requireSingleTake: true, requireNoiseBan: false }
+    );
 
     const area = document.getElementById('promptInput');
     const prev = area.value.trim();
@@ -7943,23 +8080,7 @@ body {
     }
 
     try {
-      const isMultiRef = state.studio.inputMode === 'multi_ref' && state.studio.provider === 'alibaba';
-      const rawImageItems = [];
-      if (isMultiRef) {
-        for (let i = 0; i < 4; i++) {
-          const slot = state.studio.refImages[i];
-          if (slot && slot.blob) rawImageItems.push({ label: 'Image ' + (i + 1), blob: slot.blob });
-        }
-      } else {
-        if (state.studio.firstFrame && state.studio.firstFrame.blob) {
-          rawImageItems.push({ label: 'Starting Frame', blob: state.studio.firstFrame.blob });
-        }
-        if (state.studio.lastFrame && state.studio.lastFrame.blob) {
-          rawImageItems.push({ label: 'Ending Frame', blob: state.studio.lastFrame.blob });
-        }
-      }
-      const visionImages = await compressImagesForVisionBudget(rawImageItems);
-
+      // Text-only timeline polishing: do NOT attach Studio reference/starting images so the LLM never hallucinates unstated settings, hair/outfit states, or environmental sounds.
       const audioRow = document.getElementById('audioToggleRow');
       const audioSupported = !audioRow || audioRow.style.display !== 'none';
       const audioActive = Boolean(audioSupported && state.studio.audio);
@@ -7971,36 +8092,44 @@ body {
       );
 
       const tlSystemPrompt = [
-        'You are an expert commercial Image-to-Video (I2V) prompt director for Wan 3.0 and Kling 3.0.',
-        'Merge the user timeline slots into ONE seamless, continuous, unbroken single-take English I2V prompt paragraph and a natural Japanese translation.',
+        'You are an expert commercial Image-to-Video (I2V) prompt editor for Wan 3.0 and Kling 3.0.',
+        'Merge ONLY the user timeline slots (Camera Direction, Action Progression Beats, Audio Directive) into ONE seamless, continuous, unbroken single-take English I2V prompt paragraph and a natural Japanese translation.',
         'STRICT OUTPUT RULES:',
         '1. NEVER include ANY timestamps, timecodes, second markers (such as "0-4s", "[0-3s]", "(2-5s)", "3s"), bullet lists, numbered steps, or phase labels in promptEn.',
         '2. Use the slot duration allocations strictly as INTERNAL pacing guidance (longer slots = slower, unhurried movement/hold; shorter slots = crisper beat transition).',
-        '3. Write ONE flowing continuous paragraph in promptEn describing natural seamless transitions with "one unbroken continuous single take, no scene cuts".',
-        '4. Avoid repeating "camera lens" or "Static camera"; prefer "Locked-off POV shot" and "toward the viewer". Avoid "wind" or "breeze" in audio descriptions.',
-        '5. Return strictly valid JSON with NO markdown fences: {"promptEn":"...","translationJa":"..."}'
+        '3. TEXT-ONLY FIDELITY: NEVER invent or assume unstated background locations (such as beach, ocean, street, room), lighting, clothing, hair state (such as wet hair), props, or specific environmental sounds (such as ocean surf, waves, rain, traffic) that are not written in the timeline slots.',
+        '4. Write ONE flowing continuous paragraph in promptEn. Include the single-take declaration ("One unbroken continuous single take, no cuts.") ONLY ONCE (never repeat it at both start and end).',
+        '5. Avoid repeating "camera lens" or "Static camera"; prefer "Locked-off POV shot" and "toward the viewer". Avoid "wind" or "breeze" in audio descriptions. Never repeat or duplicate noise/BGM ban phrases.',
+        '6. Return strictly valid JSON with NO markdown fences: {"promptEn":"...","translationJa":"..."}'
       ].join('\n');
+
+      let audioDirectiveText = 'Audio OFF — omit all sound/audio descriptions.';
+      if (audioActive) {
+        if (aud) {
+          audioDirectiveText = aud;
+        } else if (audioMode === 'ambient_only') {
+          audioDirectiveText = 'Audio slot empty — do NOT invent specific environmental sounds; apply only: clean natural ambient sound only, ' + CANONICAL_NOISE_BGM_BAN + '.';
+        } else if (audioMode === 'auto_bgm') {
+          audioDirectiveText = 'Audio slot empty — do NOT invent specific environmental sounds; keep natural sound matching only the described actions with fitting background music.';
+        } else {
+          audioDirectiveText = 'Audio slot empty — do NOT invent specific environmental sounds; apply only: natural human and subtle room sound matching only the described actions, ' + CANONICAL_NOISE_BGM_BAN + '.';
+        }
+      }
 
       const tlUserPrompt = [
         'Total Target Duration (internal pacing reference only, DO NOT print timestamps): ' + durationSec + 's',
         'Camera Direction: ' + (cam || '(none specified — keep natural smooth camera)'),
         'Action Progression Beats (internal pacing order):',
         pacingLines.length > 0 ? pacingLines.join('\n') : '  - (none specified)',
-        'Audio Directive (' + audioMode + '): ' + (audioActive
-          ? (aud || (audioMode === 'ambient_only'
-            ? 'clean natural ambient sound only, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise'
-            : 'natural human/ambient sound matching the action, strictly no background music, no BGM, no motor, no engine, no mechanical hum, no wind noise'))
-          : 'Audio OFF — omit all sound/audio descriptions.'),
-        visionImages.length > 0
-          ? ('Attached reference image(s): ' + visionImages.map((v) => v.label).join(', ') + '. Respect the scene/subject naturally without over-describing fixed appearance.')
-          : 'No image attached.',
+        'Audio Directive (' + audioMode + '): ' + audioDirectiveText,
+        'Text-only merge: do NOT invent unstated setting, background, lighting, hair/clothing details, or environmental sounds.',
         'Return strictly valid JSON: {"promptEn":"...","translationJa":"..."}'
       ].join('\n');
 
       const res = await callAssistLlm({
         systemPrompt: tlSystemPrompt,
         userPrompt: tlUserPrompt,
-        visionImages: visionImages,
+        visionImages: [],
         responseMimeType: 'application/json'
       });
       const parsed = safeParseDirectorJson(res.text);
@@ -8008,12 +8137,11 @@ body {
       if (!finalEn) {
         throw new Error('AI清書の結果が空でした');
       }
-      if (audioMode === 'voice_ambient' || audioMode === 'ambient_only') {
-        finalEn = ensureNoNoiseBgmBan(finalEn);
-      }
-      if (!/continuous single (?:shot|take)/i.test(finalEn)) {
-        finalEn = finalEn.replace(/[.,\s]+$/, '') + ', continuous single shot, no scene cuts';
-      }
+      finalEn = dedupeAudioAndSingleTakeClauses(finalEn, {
+        singleTakePosition: 'keep',
+        requireSingleTake: true,
+        requireNoiseBan: (audioMode === 'voice_ambient' || audioMode === 'ambient_only')
+      });
 
       const area = document.getElementById('promptInput');
       savePromptUndoSnapshot();
@@ -9415,25 +9543,81 @@ body {
 
     const metaEl = document.getElementById('clipPromptMeta');
     const enEl = document.getElementById('clipPromptEnText');
-    const jaWrap = document.getElementById('clipPromptJaWrap');
     const jaEl = document.getElementById('clipPromptJaText');
+    const trBtn = document.getElementById('clipPromptTranslateBtn');
+
+    const enText = (clip.prompt && clip.prompt.trim()) ? clip.prompt.trim() : '';
+    const jaText = String(clip.translationJa || '').trim();
 
     if (metaEl) metaEl.textContent = metaLine;
-    if (enEl) enEl.textContent = (clip.prompt && clip.prompt.trim()) ? clip.prompt.trim() : '（プロンプトなし）';
-
-    const jaText = String(clip.translationJa || '').trim();
-    if (jaWrap && jaEl) {
-      if (jaText) {
-        jaEl.textContent = jaText;
-        jaWrap.style.display = 'block';
-      } else {
-        jaEl.textContent = '';
-        jaWrap.style.display = 'none';
-      }
+    if (enEl) enEl.value = enText;
+    if (jaEl) jaEl.value = jaText;
+    if (trBtn) {
+      trBtn.disabled = !enText;
+      trBtn.textContent = jaText ? '🔄 再翻訳' : '🇯🇵 翻訳する';
     }
 
     document.getElementById('clipPromptModal').classList.add('open');
     syncModalScrollLock();
+  }
+
+  async function translateActiveClipPrompt() {
+    const clip = state.activePromptClip;
+    if (!clip) return;
+    const enText = String(clip.prompt || '').trim();
+    if (!enText) {
+      showToast('翻訳する英語プロンプトがありません', 'warn');
+      return;
+    }
+    if (!ensureAssistLlmReady()) return;
+
+    const trBtn = document.getElementById('clipPromptTranslateBtn');
+    const jaEl = document.getElementById('clipPromptJaText');
+    const prevLabel = trBtn ? trBtn.textContent : '🇯🇵 翻訳する';
+    if (trBtn) {
+      trBtn.disabled = true;
+      trBtn.textContent = '⏳ 翻訳中...';
+    }
+
+    try {
+      const res = await callAssistLlm({
+        systemPrompt: JA_TRANSLATE_SYSTEM_PROMPT,
+        userPrompt: enText,
+        visionImages: [],
+        responseMimeType: ''
+      });
+      const ja = cleanJaTranslation(res.text);
+      if (!ja) throw new Error('日本語訳が空でした');
+
+      clip.translationJa = ja;
+      if (Array.isArray(state.clipsCache)) {
+        const cached = state.clipsCache.find((c) => c && c.id === clip.id);
+        if (cached) cached.translationJa = ja;
+      }
+      try {
+        await idbPut(openBridgeDB, 'motion_clips', clip);
+      } catch (dbErr) {
+        console.warn('clip translation cache save failed', dbErr);
+      }
+
+      if (state.activePromptClip && state.activePromptClip.id === clip.id) {
+        if (jaEl) jaEl.value = ja;
+        if (trBtn) trBtn.textContent = '🔄 再翻訳';
+      }
+      showToast('日本語訳を生成してクリップへ保存しました（' + res.providerLabel + '）', 'ok');
+    } catch (e) {
+      if (trBtn && state.activePromptClip && state.activePromptClip.id === clip.id) {
+        trBtn.textContent = prevLabel;
+      }
+      showToast('日本語訳エラー: ' + (e.message || '不明なエラー'), 'err');
+    } finally {
+      if (trBtn && state.activePromptClip && state.activePromptClip.id === clip.id) {
+        trBtn.disabled = !String(clip.prompt || '').trim();
+        if (trBtn.textContent === '⏳ 翻訳中...') {
+          trBtn.textContent = String(clip.translationJa || '').trim() ? '🔄 再翻訳' : '🇯🇵 翻訳する';
+        }
+      }
+    }
   }
 
   function closeClipPromptModal() {
@@ -12516,7 +12700,7 @@ body {
         ? 'Direct full video analysis (you can inspect motion pacing, transitions, and real audio).'
         : 'Sequential keyframe analysis (' + timestamps.length + ' frames at timestamps: ' + timestamps.map((t) => t.toFixed(1) + 's').join(', ') + ').'),
       'Generalize subject/outfit/background (remove specific identity/clothes/location, use "The subject"): ' + (rv.generalize ? 'ON' : 'OFF'),
-      'Preserve composition, camera distance/movement, and lighting direction in generic terms: ' + (rv.keepComposition ? 'ON' : 'OFF'),
+      'Preserve generic framing and camera movement only (omit source-video lighting/background; never contradict locked-off camera with push-in): ' + (rv.keepComposition ? 'ON' : 'OFF'),
       'Audio extraction/completion: ' + (rv.extractAudio
         ? (mode === 'direct'
           ? 'ON (listen to actual video audio for breathing, voice/giggle, clothing rustle, natural ambiance; exclude BGM/motor/wind noise unless BGM is clearly essential).'
@@ -12528,6 +12712,45 @@ body {
     }
     lines.push('Return strictly a single valid JSON object matching the required schema.');
     return lines.join('\n');
+  }
+
+  function resolveRefVideoRecommendedGroup(rawGroup, parsedInfo) {
+    const raw = String(rawGroup || '').trim().toLowerCase();
+    if (raw === 'subtle' || raw === 'natural' || raw === '自然・安定' || raw === '自然' || raw === '安定') return 'subtle';
+    if (raw === 'expressive' || raw === 'acting' || raw === '演技・角度' || raw === '演技' || raw === '角度') return 'expressive';
+    if (raw === 'cinematic' || raw === 'camera' || raw === 'カメラ演出' || raw === 'カメラ') return 'cinematic';
+
+    // Resilient local fallback estimation from motionParts majority + cameraSummary / englishPrompt / title keywords
+    const info = parsedInfo || {};
+    const scores = { subtle: 0, expressive: 0, cinematic: 0 };
+    const parts = Array.isArray(info.motionParts) ? info.motionParts : [];
+    parts.forEach((p) => {
+      if (p && (p.category === 'subtle' || p.category === 'expressive' || p.category === 'cinematic')) {
+        scores[p.category] += 2;
+      }
+    });
+
+    const blob = [info.title, info.cameraSummary, info.englishPrompt]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+    const cinematicHits = (blob.match(/dolly|orbit|pan\b|panning|zoom|tracking|crane|arc\s+shot|sweeping|tilt\s+(?:up|down)|pull[-\s]?back|push[-\s]?in|ドリー|パン|オービット|ズーム|カメラワーク|追従|回り込み|引き撮り/gi) || []).length;
+    const expressiveHits = (blob.match(/smile|giggle|wink|kiss|beckon|head\s+tilt|tilt(?:s|ing)?\s+(?:her|his|their)?\s*head|tuck(?:s|ing)?\s+hair|behind\s+(?:her|his|their)?\s*ear|lean(?:s|ing)?\s+in|gaze\s+shift|glance|expression|gesture|whisper|pout|smiling|笑顔|微笑|視線|耳かけ|手招き|首傾げ|キス|前傾|接近|表情|演技|ウインク/gi) || []).length;
+    const subtleHits = (blob.match(/breathing|breath\b|subtle\s+sway|gentle\s+sway|blink(?:s|ing)?|calm|poised|stillness|idle|micro[-\s]?movement|natural\s+posture|呼吸|微細|揺れ|まばたき|自然|安定|佇まい|落ち着い/gi) || []).length;
+
+    scores.cinematic += cinematicHits;
+    scores.expressive += expressiveHits;
+    scores.subtle += subtleHits;
+
+    // If cameraSummary explicitly indicates a locked-off/fixed shot, avoid over-weighting cinematic
+    if (/locked[-\s]?off|fixed\s+camera|固定|定点/i.test(String(info.cameraSummary || '')) && cinematicHits === 0) {
+      scores.cinematic = Math.max(0, scores.cinematic - 2);
+    }
+
+    if (scores.cinematic > scores.expressive && scores.cinematic > scores.subtle) return 'cinematic';
+    if (scores.expressive >= scores.subtle && scores.expressive > 0) return 'expressive';
+    return 'subtle';
   }
 
   function safeParseRefVideoJson(rawText, fallbackDur) {
@@ -12553,11 +12776,6 @@ body {
       throw new Error('AIから有効なJSONレスポンスを取得できませんでした');
     }
 
-    let en = cleanTranslatedPrompt(obj.englishPrompt || obj.promptEn || obj.prompt || '');
-    if (!en) {
-      throw new Error('英語プロンプトが空でした');
-    }
-
     const rawDur = Number(obj.recommendedDuration);
     const recommendedDuration = [5, 8, 10].includes(rawDur) ? rawDur : ([5, 8, 10].includes(fallbackDur) ? fallbackDur : 8);
 
@@ -12566,8 +12784,14 @@ body {
       ? rawAudio
       : 'voice_ambient';
 
-    if (state.refVideo.extractAudio && recommendedAudioStyle !== 'auto_bgm') {
-      en = ensureNoNoiseBgmBan(en);
+    const requireNoiseBan = Boolean(state.refVideo.extractAudio && recommendedAudioStyle !== 'auto_bgm');
+    let en = cleanTranslatedPrompt(obj.englishPrompt || obj.promptEn || obj.prompt || '', {
+      singleTakePosition: 'start',
+      requireSingleTake: true,
+      requireNoiseBan
+    });
+    if (!en) {
+      throw new Error('英語プロンプトが空でした');
     }
 
     const rawParts = Array.isArray(obj.motionParts) ? obj.motionParts : [];
@@ -12584,11 +12808,21 @@ body {
         return { category, label, en: textEn, ja, partDuration };
       });
 
+    const title = String(obj.title || '参考動画モーション').trim().slice(0, 40);
+    const cameraSummary = String(obj.cameraSummary || '指定なし').trim();
+    const recommendedGroup = resolveRefVideoRecommendedGroup(obj.recommendedGroup, {
+      title,
+      cameraSummary,
+      englishPrompt: en,
+      motionParts
+    });
+
     return {
-      title: String(obj.title || '参考動画モーション').trim().slice(0, 40),
+      title,
+      recommendedGroup,
       recommendedDuration,
       recommendedAudioStyle,
-      cameraSummary: String(obj.cameraSummary || '指定なし').trim(),
+      cameraSummary,
       audioSummary: String(obj.audioSummary || (state.refVideo.extractAudio ? '自然な環境音・動作音' : '音声なし')).trim(),
       englishPrompt: en,
       japaneseSummary: cleanJaTranslation(obj.japaneseSummary || obj.translationJa || ''),
@@ -13012,6 +13246,7 @@ body {
         payloadBytes: payloadBytes,
         elapsedMs: Date.now() - startTime
       });
+      rv.vaultGroup = parsed.recommendedGroup || 'subtle';
 
       renderRefVideoUI();
       showToast('参考動画の分析が完了しました！', 'ok');
@@ -13494,6 +13729,8 @@ body {
     attachDragResizeHandle(document.getElementById('vaultPromptBodyWrap'), document.getElementById('vaultPromptBodyInput'), { minHeight: 56, maxHeight: 420 });
     attachDragResizeHandle(document.getElementById('partTextEnWrap'), document.getElementById('partTextEnInput'), { minHeight: 56, maxHeight: 420 });
     attachDragResizeHandle(document.getElementById('partTextJaWrap'), document.getElementById('partTextJaInput'), { minHeight: 56, maxHeight: 420 });
+    attachDragResizeHandle(document.getElementById('clipPromptEnWrap'), document.getElementById('clipPromptEnText'), { minHeight: 56, maxHeight: 360 });
+    attachDragResizeHandle(document.getElementById('clipPromptJaWrap'), document.getElementById('clipPromptJaText'), { minHeight: 56, maxHeight: 360 });
 
     document.getElementById('promptInput').addEventListener('input', (ev) => {
       state.studio.prompt = ev.target.value;
@@ -13675,6 +13912,7 @@ body {
       await copyTextToClipboard(body);
       showToast('生成プロンプトをコピーしました', 'ok');
     });
+    document.getElementById('clipPromptTranslateBtn').addEventListener('click', translateActiveClipPrompt);
     document.getElementById('clipPromptSaveVaultBtn').addEventListener('click', () => {
       const clip = state.activePromptClip;
       if (!clip) return;
